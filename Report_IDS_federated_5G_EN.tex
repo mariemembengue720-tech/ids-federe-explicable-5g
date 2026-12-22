@@ -1,0 +1,1126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{xcolor}
+\usepackage{newunicodechar}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{λ}{\ensuremath{\lambda}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{τ}{\ensuremath{\tau}}
+\newunicodechar{φ}{\ensuremath{\phi}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\large Master 2 IMDS -- Research project\par}
+\vspace{3cm}
+{\LARGE\bfseries When Explanation Becomes a Defense\par}
+\vspace{0.6cm}
+{\Large Federated, Explainable and Adversarially Robust Intrusion Detection in 5G Networks, with a 6G Outlook\par}
+\vspace{3cm}
+{\large \textbf{Authors:}\par}
+\vspace{0.2cm}
+{\large Thilelli Hamdouni\\ Marieme Mbengue\\ Yasmine Mejrissi\par}
+\vspace{0.4cm}
+{\large \textbf{Supervisor:} Pascal Lorenz\par}
+\vfill
+{\large Academic year 2026--2027\par}
+\end{titlepage}
+
+\hypertarget{abstract}{%
+\section*{Abstract}\label{abstract}}
+\addcontentsline{toc}{section}{Abstract}
+
+AI-based intrusion detection systems (IDS) are increasingly deployed in 5G and future 6G networks, but they face three issues: privacy risks from centralized traffic data, opaque decisions, and vulnerability to adversarial attacks. This project studies a federated and explainable IDS in which SHAP explanations also act as a defense: the server computes the SHAP signature of each received model and excludes clients whose signature deviates from the others. We test this defense against a stealthy attacker that mimics honest explanations, compare it with a hybrid score that adds update direction, and extend it to the detection of adversarial flows on the client side. All experiments were coded and run in a Google Colab notebook on the 5G-NIDD dataset, collected on a real 5G network, with 10 simulated clients and 160 runs (10 random seeds per configuration, 5 for the stealthy attacker). We first show that two dataset columns (Seq and Offset) cause data leakage that alone yields 99.84\% accuracy. On the cleaned data, with 30\% malicious clients, poisoning raises undetected attacks from 0.44\% to 6.62\% without defense; SHAP filtering brings them back to 0.92\% and the hybrid score to 0.78\%. The hybrid score excludes 78\% of malicious clients for 1.2\% of honest clients, versus 60\% and 7.5\% for SHAP alone. The stealthy attacker evades both filters (at most 13\% of attackers excluded at λ = 1), but its camouflage almost cancels its attack: undetected attacks drop back to 0.6\%, close to the no-attack level. On the client side, perturbing 5 features makes 81\% of attack flows pass as benign; a detector based on SHAP signatures catches 99 to 100\% of them with 5.2\% false alarms, and remains more reliable than a raw-feature detector against an adaptive attacker.
+
+\textbf{Keywords:} 5G, 6G, intrusion detection, federated learning, explainable AI, SHAP, poisoning, adversarial attacks, MEC.
+
+\hypertarget{introduction}{%
+\clearpage
+\tableofcontents
+\clearpage
+\section{Introduction}\label{introduction}}
+
+\hypertarget{context}{%
+\subsection{Context}\label{context}}
+
+5G has turned the mobile network into a software infrastructure: virtualized functions, network slicing, multi-access edge computing (MEC) and an open radio access network with O-RAN. 6G extends this trend towards an ``AI-native'' network, in which learning models continuously drive network management and protection.
+
+This evolution widens the attack surface. The number of connected devices, the multiplication of open interfaces and the distribution of functions make classical signature-based security approaches insufficient. Machine-learning-based IDS have therefore become a central building block of 5G/6G network security.
+
+\hypertarget{motivation-three-limits-of-ai-based-ids}{%
+\subsection{Motivation: three limits of AI-based IDS}\label{motivation-three-limits-of-ai-based-ids}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Privacy.} A centralized IDS requires collecting traffic from many sites on a single server. These data are sensitive for operators and subscribers alike.
+\item
+  \textbf{Interpretability.} A neural network flags an attack without saying why. An operator can neither check the decision nor automate it with confidence.
+\item
+  \textbf{Robustness.} AI models can be fooled: an attacker can poison training or slightly modify its traffic to evade detection.
+\end{enumerate}
+
+Federated learning mitigates the first limit: each site trains the model locally and only shares parameters, which reduces data exposure without removing it. Explainable AI addresses the second. But federated learning makes the third worse, because the server never sees the data and therefore cannot check whether a client is honest.
+
+\hypertarget{research-question}{%
+\subsection{Research question}\label{research-question}}
+
+Recent work already combines federated learning and explainability for intrusion detection in 6G (Tsiakalos and Tsiakalos, 2025), without integrating a defense against adversarial attacks, which the authors themselves cite as a limitation. Other work shows the impact of these attacks on AI applications in the O-RAN architecture (Sapavath et al., 2023), without proposing any protection.
+
+This report therefore asks the following question:
+
+\begin{quote}
+\textbf{Can the SHAP explanations produced by a federated IDS serve as a defense mechanism against poisoning in a 5G network, and does this defense remain reliable against an attacker who knows it?}
+\end{quote}
+
+\textbf{Scope of this work.} This report addresses both levels of defense of our initial proposal: on the server side, filtering clients that poison federated learning (Sections 5.1 to 5.8 and 7.2 to 7.6); on the client side, detecting at the MEC level the flows modified by adversarial attacks (Sections 5.9 and 7.7). The experiments use a real 5G network: 6G is only mentioned as a future application context, not validated experimentally. All figures in this report come from the attached Colab notebook, which contains the code and the outputs of every experiment.
+
+\hypertarget{contributions}{%
+\subsection{Contributions}\label{contributions}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Data leakage revealed in 5G-NIDD.} The Seq and Offset columns alone yield 99.84\% accuracy, and 52\% of the records are contradictory. We propose a cleaning protocol.
+\item
+  \textbf{A federated and explainable IDS} evaluated on the cleaned data, with 10 clients holding heterogeneous (non-IID) data.
+\item
+  \textbf{SHAP-based filtering of malicious clients}, where exact Shapley values are computed \textbf{by the server} on a reference set. Clients transmit nothing more than in standard federated learning: the filtering adds no data exposure.
+\item
+  \textbf{A ``stealthy'' attacker} that poisons the model while mimicking the explanations of honest clients, and a measurement of the trade-off it faces between stealth and effectiveness.
+\item
+  \textbf{A hybrid score} combining explanations and update direction. It excludes more malicious clients and six times fewer honest clients than SHAP alone, but does not resist the stealthy attacker better.
+\item
+  \textbf{Client-side detection of adversarial flows} at the MEC level, based on the SHAP signature of each flow, evaluated against a constrained attack and an adaptive attacker, and compared with a detector on raw features.
+\end{enumerate}
+
+\hypertarget{outline}{%
+\subsection{Outline}\label{outline}}
+
+Section 2 presents the 5G/6G security context. Section 3 introduces the necessary background: federated learning, SHAP and attacks against models. Section 4 reviews related work and positions our contribution. Section 5 describes the proposed method, Section 6 the experimental protocol and Section 7 the results. Section 8 discusses limitations and future work, before the conclusion.
+
+\hypertarget{context-security-of-5g6g-networks}{%
+\section{Context: security of 5G/6G networks}\label{context-security-of-5g6g-networks}}
+
+\hypertarget{a-software-based-distributed-network}{%
+\subsection{A software-based, distributed network}\label{a-software-based-distributed-network}}
+
+5G relies on three evolutions that change the nature of security:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Network function virtualization (NFV) and software-defined networking (SDN).} Core network functions become software running on generic servers. A software flaw can therefore affect the network itself.
+\item
+  \textbf{Multi-access edge computing (MEC).} Part of the processing is moved close to the antennas to reduce latency. MEC sites are numerous, distributed and sometimes less protected than a data center.
+\item
+  \textbf{Open radio access network (O-RAN).} O-RAN splits the base station into interoperable components and introduces intelligent controllers (RIC) that host AI applications, the xApps and rApps. These applications become targets themselves.
+\end{itemize}
+
+6G pushes this logic further. It aims at an ``AI-native'' network, able to configure and protect itself, with very low latency for critical uses (autonomous vehicles, industry, healthcare). Ericsson's white paper on 6G security (2024) stresses that trust in these automated functions, including AI, becomes a security issue in its own right.
+
+\hypertarget{main-threats}{%
+\subsection{Main threats}\label{main-threats}}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Threat
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Example
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Consequence
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Denial of service (DoS/DDoS) & UDP, SYN, ICMP or HTTP floods; slow attacks such as Slowloris & Exhaustion of radio, core or MEC resources \\
+Reconnaissance & Port scans (SYN, TCP connect, UDP) & Preparation of a targeted attack \\
+Compromised connected devices & IoT botnets & Large-scale distributed attacks \\
+Attacks against AI models & Training poisoning, adversarial examples & Fooled IDS or wrong automated decisions \\
+\end{longtable}
+\endgroup
+
+The first two categories are exactly those contained in the 5G-NIDD dataset used in this work. The last one is at the heart of our contribution.
+
+\hypertarget{ai-based-ids-and-their-limits}{%
+\subsection{AI-based IDS and their limits}\label{ai-based-ids-and-their-limits}}
+
+A network IDS analyzes traffic, usually as flows, and decides whether it is benign or malicious. Learning models (decision trees, random forests, neural networks) reach very high detection rates on benchmark datasets. On 5G-NIDD, the dataset authors report about 99.5\% multiclass accuracy with a multilayer perceptron (Samarakoon et al., 2022). Section 7.1 shows that these figures must be interpreted with caution.
+
+These figures hide three problems already mentioned in the introduction: data centralization, opaque decisions and fragility against an adversary. Chinnasamy et al.~(2025) illustrate the value of AI-based IDS/IPS for protecting 6G networks; Sapavath et al.~(2023) show, on an O-RAN testbed, that small adversarial perturbations applied to the inputs of an interference-classification xApp strongly reduce its accuracy. An IDS that performs well under normal conditions is therefore not necessarily reliable against an attacker who targets it.
+
+\hypertarget{background}{%
+\section{Background}\label{background}}
+
+\hypertarget{federated-learning}{%
+\subsection{Federated learning}\label{federated-learning}}
+
+Federated learning (McMahan et al., 2017) lets several clients train a shared model without sharing their data. In our case, a client is a network site, for instance an MEC server attached to a base station. Each training round proceeds as follows:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The server sends the current global model to the clients.
+\item
+  Each client trains it on its local traffic for a few epochs.
+\item
+  Each client sends back its updated model, never its data.
+\item
+  The server aggregates the received models into a new global model.
+\end{enumerate}
+
+The reference aggregation rule, FedAvg, is an average weighted by each client's number of examples:
+
+\[
+w^{t+1} = \sum_{k=1}^{K} \frac{n_k}{n} \, w_k^{t+1}
+\]
+
+where \(K\) is the number of clients, \(n_k\) the number of examples of client \(k\) and \(n\) the total. This average is simple and effective, but it trusts every client: a single malicious client can distort the global model.
+
+\textbf{Robust aggregation.} To limit this risk, several rules replace the average. The coordinate-wise median and the trimmed mean (Yin et al., 2018) ignore extreme values. Krum (Blanchard et al., 2017) keeps the model closest to the others. FLTrust (Cao et al., 2021) compares each update with the one computed by the server on a small trusted dataset. These methods rely on the geometry of the parameters and lose effectiveness when honest clients' data are highly heterogeneous (the so-called \emph{non-IID} setting).
+
+\hypertarget{explainable-ai-and-shap}{%
+\subsection{Explainable AI and SHAP}\label{explainable-ai-and-shap}}
+
+Explainable AI (XAI) gathers methods that make a model's decisions understandable. SHAP (\emph{SHapley Additive exPlanations}, Lundberg and Lee, 2017) assigns each input feature a contribution to the prediction, inspired by the Shapley value from cooperative game theory. For a feature \(i\) in the feature set \(F\):
+
+\[
+\phi_i = \sum_{S \subseteq F \setminus \{i\}} \frac{|S|! \, (|F| - |S| - 1)!}{|F|!} \left[ f(S \cup \{i\}) - f(S) \right]
+\]
+
+In plain words, \(\phi_i\) measures what feature \(i\) adds to the prediction on average, over all possible combinations of the other features. The sum of the contributions plus a base value gives back exactly the prediction, which makes the explanation consistent.
+
+Exact computation requires evaluating the model on \(2^d\) coalitions and quickly becomes too expensive as the number \(d\) of features grows. Model-specific approximations are therefore used: TreeSHAP for trees (fast and exact), DeepSHAP or GradientSHAP for neural networks, KernelSHAP for any model (slow).
+
+\textbf{Why SHAP can serve as a defense.} SHAP values summarize how a model ``reasons''. A poisoned model, for instance one trained with flipped labels, relies on different features, or weights them differently, than a healthy model. Its explanations therefore deviate from those of honest models, even when its parameters look similar.
+
+\hypertarget{attacks-against-learning-models}{%
+\subsection{Attacks against learning models}\label{attacks-against-learning-models}}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Attack type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+When
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Attacker's goal
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Example
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Data poisoning & Training & Degrade the global model & Label flipping: a client labels its attacks as benign traffic \\
+Model poisoning & Training & Degrade or hijack the global model & Forged or amplified updates (Fang et al., 2020) \\
+Backdoor & Training & Make the model ignore a specific pattern & A trigger makes an attack invisible (Bagdasaryan et al., 2020) \\
+Evasion (adversarial examples) & Inference & Pass an attack off as benign traffic & Small perturbation of a flow's features \\
+\end{longtable}
+\endgroup
+
+In a federated IDS, poisoning is particularly dangerous: a single compromised MEC site is enough to send malicious updates. The server cannot inspect its data and must judge the client on what it sends.
+
+\textbf{The adaptive attacker.} A defense is only convincing if it withstands an attacker who knows it. Yet explanations themselves can be manipulated: Slack et al.~(2020) show that a model can be built to produce misleading LIME and SHAP explanations while keeping a biased behavior. A defense based solely on SHAP must therefore be tested against this kind of adversary.
+
+\hypertarget{related-work-and-positioning}{%
+\section{Related work and positioning}\label{related-work-and-positioning}}
+
+Recent literature has already combined federated learning, explainability and defense, but never all three against an attacker who knows the defense. We organize prior work into three families.
+
+\hypertarget{federated-and-explainable-ids}{%
+\subsection{Federated and explainable IDS}\label{federated-and-explainable-ids}}
+
+Tsiakalos and Tsiakalos (2025) propose a self-protection framework for 6G that combines edge detectors, a federated learning layer and an SLA-aware policy engine, with graduated isolation at the slice level. Explainability is used to justify decisions; defense against adversarial attacks remains future work explicitly cited by the authors.
+
+Other works follow the same path in neighboring contexts. Fazzolari et al.~(2025) propose a decentralized IDS based on a multilayer perceptron and SHAP, with a method (Fed-SHAP) to build a shared background set for explanations. Taheri et al.~(2025) apply a federated and explainable IDS to connected vehicles and use SHAP to help spot anomalies coming from corrupted clients. Gholamrezazadeh and Montazerolghaem (2026) archive the SHAP values of each client and each round to track how the role of features evolves.
+
+\hypertarget{explanations-as-a-defense-mechanism}{%
+\subsection{Explanations as a defense mechanism}\label{explanations-as-a-defense-mechanism}}
+
+\textbf{Against federated poisoning.} SHERPA (Sandeepa et al., 2024) is the approach closest to ours: it computes the SHAP attributions of client models and clusters them to isolate poisoners, with the advantage of justifying each exclusion. It assumes, however, an attacker who does not try to fool the explanations.
+
+\textbf{Against adversarial examples.} Fidel et al.~(2019) detect adversarial inputs using SHAP values computed on the internal layers of a neural network. Sharma et al.~(2025) transfer the idea to IoT intrusion detection with SHAP ``attribution fingerprints'' that separate clean from perturbed traffic.
+
+\hypertarget{attacks-against-network-ai-and-against-explanations}{%
+\subsection{Attacks against network AI and against explanations}\label{attacks-against-network-ai-and-against-explanations}}
+
+Sapavath et al.~(2023) show experimentally, on an O-RAN testbed, that a slight perturbation of the data shared within the RIC is enough to degrade an interference-classification xApp, without proposing a countermeasure. Slack et al.~(2020) show that post hoc explanations such as LIME and SHAP can be fooled. This last result is decisive for us: it means that a SHAP-based defense inherits a weakness that must be evaluated.
+
+\hypertarget{summary-and-positioning}{%
+\subsection{Summary and positioning}\label{summary-and-positioning}}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Work
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Context
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Federated learning
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Explanations (XAI)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Explanations used as defense
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Adaptive attacker evaluated
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Tsiakalos and Tsiakalos, 2025 & 6G & Yes & Yes & No & No \\
+Sapavath et al., 2023 & O-RAN & No & No & No & No (attacks only) \\
+Fazzolari et al., 2025 & Generic IDS & Yes & Yes (SHAP) & No & No \\
+Taheri et al., 2025 & Connected vehicles & Yes & Yes (SHAP) & Partly (helps spotting) & No \\
+Sandeepa et al., 2024 (SHERPA) & Future networks & Yes & Yes (SHAP) & Yes, against poisoning & No \\
+Fidel et al., 2019 & Computer vision & No & Yes (SHAP) & Yes, against evasion & No \\
+Sharma et al., 2025 & IoT IDS & No & Yes (SHAP) & Yes, against evasion & No \\
+\textbf{This work} & \textbf{Real 5G (5G-NIDD)} & \textbf{Yes} & \textbf{Yes (SHAP)} & \textbf{Yes, against poisoning and evasion} & \textbf{Yes (stealthy attacker)} \\
+\end{longtable}
+\endgroup
+
+The table reflects our reading of these works; the last column means that none of them, to our knowledge, evaluates an attacker specifically designed to fool the explanations.
+
+Our work therefore does not claim to invent the use of SHAP as a defense. It starts from SHERPA and federated explainable IDS, transfers them to a real 5G network, then adds what they lack: a test against an adaptive attacker and a hybrid score whose actual contribution we measure.
+
+\hypertarget{proposed-method}{%
+\section{Proposed method}\label{proposed-method}}
+
+The server judges each client on two complementary cues: how its model explains its decisions, and the direction of its update. A client is aggregated only if it looks honest on both.
+
+\hypertarget{overall-architecture}{%
+\subsection{Overall architecture}\label{overall-architecture}}
+
+The system comprises \(K\) clients and an aggregation server:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The clients} are edge/MEC sites attached to base stations. Each observes its own traffic, extracts network flows and locally trains a classifier (benign or attack type).
+\item
+  \textbf{The server} orchestrates federated learning. It holds a small labeled and trusted \textbf{reference set} \(D_{\text{ref}}\), about 1\% of the data. This set can come from test traffic generated by the operator itself.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,
+  box2/.style={draw=gray!70!black, rounded corners=3pt, align=center, minimum height=1.1cm, minimum width=3.4cm, inner sep=3pt, fill=white},
+  box/.style={draw=gray!70!black, rounded corners=3pt, align=center, minimum height=1.1cm, text width=3.3cm, fill=white},
+  arr/.style={-{Stealth[length=2.2mm]}, semithick, gray!70!black}]
+  % clients
+  \node[box] (c1) at (0,0) {\textbf{MEC site 1}\\{\footnotesize local traffic and MLP}};
+  \node[box] (c2) at (0,-1.6) {\textbf{MEC site 2}\\{\footnotesize local traffic and MLP}};
+  \node (dots) at (0,-2.95) {$\vdots$};
+  \node[box] (ck) at (0,-4.3) {\textbf{MEC site $K$}\\{\footnotesize local traffic and MLP}};
+  \node[box, draw=red!70!black, fill=red!8, very thick] (mal) at (0,-6.0) {\textbf{Malicious client}\\{\footnotesize poisons its updates}};
+  % serveur
+  \node[box, text width=8.1cm] (in) at (7.75,0) {Received models $w_k$ and reference set $D_{\text{ref}}$};
+  \node[box2, minimum height=1.5cm] (s1) at (5.55,-1.9) {\textbf{\footnotesize Signal 1: explanations}\\{\footnotesize SHAP signature $e_k$ on $D_{\text{ref}}$}\\{\footnotesize distance to the median}};
+  \node[box2, minimum height=1.5cm] (s2) at (9.95,-1.9) {\textbf{\footnotesize Signal 2: update}\\{\footnotesize compared with the trusted}\\{\footnotesize update $\Delta_{\text{ref}}$}};
+  \node[box, text width=4.2cm, draw=blue!70!black, fill=blue!8, very thick] (score) at (7.75,-4.0) {\textbf{Hybrid score $s_k$}\\{\footnotesize $\alpha\, z(\text{XAI}) + (1-\alpha)\, z(\text{UPD})$}};
+  \node[box2, draw=red!70!black, fill=red!8, very thick] (excl) at (5.55,-6.0) {\textbf{\footnotesize $s_k > \tau$: client excluded}\\{\footnotesize justification stored}};
+  \node[box2, draw=green!50!black, fill=green!8, very thick] (agg) at (9.95,-6.0) {\textbf{\footnotesize $s_k \le \tau$: client aggregated}\\{\footnotesize FedAvg $\rightarrow$ global model}};
+  \coordinate (hd) at (7.75,0.95);
+  \begin{scope}[on background layer]
+    \node[draw=gray!70!black, rounded corners=4pt, fit=(hd)(in)(s1)(s2)(score)(excl)(agg), inner sep=8pt] (srv) {};
+  \end{scope}
+  \node[anchor=north west, font=\bfseries\small] at (srv.north west) {Aggregation server};
+  % flèches
+  \foreach \c in {c1,c2,ck,mal} \draw[arr] (\c.east) -- (\c.east -| srv.west);
+  \node[font=\footnotesize, above] at ($(c1.east)!0.5!(c1.east -| srv.west)$) {$w_k$};
+  \draw[arr] (in.south -| s1) -- (s1.north);
+  \draw[arr] (in.south -| s2) -- (s2.north);
+  \draw[arr] (s1.south) -- (score.north west);
+  \draw[arr] (s2.south) -- (score.north east);
+  \draw[arr] (score.south west) -- (excl.north);
+  \draw[arr] (score.south east) -- (agg.north);
+  \draw[arr] (agg.south) -- ++(0,-0.75) -| (mal.south) node[pos=0.25, below, font=\footnotesize] {global model $w^{(t+1)}$ sent back to all clients for the next round};
+\end{tikzpicture}
+\caption{Server-side filtering architecture: a client is aggregated only if it passes both signals.}
+\label{fig:architecture}
+\end{figure}
+
+The received models are evaluated on the reference set with two independent signals; only the hybrid score decides whether a client is aggregated or excluded.
+
+\hypertarget{detection-model}{%
+\subsection{Detection model}\label{detection-model}}
+
+The classifier is a multilayer perceptron (MLP): it aggregates naturally by parameter averaging and, with only 10 input features, its Shapley values can be computed exactly, without approximation. It is also the model that achieves the best multiclass accuracy in the original 5G-NIDD paper.
+
+\hypertarget{signal-1-distance-between-explanations}{%
+\subsection{Signal 1: distance between explanations}\label{signal-1-distance-between-explanations}}
+
+At each round, for each received client model \(w_k\), the server computes SHAP values on \(D_{\text{ref}}\). It derives an \textbf{explanation signature} \(e_k\): for each class, the mean absolute SHAP value of each feature. With \(C\) classes and \(d\) features, \(e_k\) is a vector of size \(C \times d\).
+
+This choice has an important advantage: \textbf{the explanations are computed by the server}, from the model the client sends anyway. The client transmits no additional information about its data: the filtering adds no leakage beyond the known leakage of federated learning itself, whose updates can already reveal part of the local data (Zhu et al., 2019).
+
+The server then computes a robust central signature, the coordinate-wise median of the \(e_k\), and the distance of each client to this center:
+
+\[
+d_k^{XAI} = \left\| \, e_k - \operatorname{med}(e_1, \dots, e_K) \, \right\|_2
+\]
+
+Unlike the mean, the median is not shifted by a minority of malicious clients. Used alone, this signal follows the spirit of SHERPA; it serves as a baseline in our experiments.
+
+\hypertarget{the-stealthy-attacker}{%
+\subsection{The stealthy attacker}\label{the-stealthy-attacker}}
+
+To test this defense, we build a malicious client that knows it. It pursues two goals at once: poisoning the model, for instance by learning to classify its attacks as benign traffic, and keeping explanations close to those of the global model it receives. Its loss function combines both goals:
+
+\[
+\mathcal{L}_{stealth} = \mathcal{L}_{poison}(w) + \lambda \, \left\| \, a(w) - a(w^{t}) \, \right\|_2^2
+\]
+
+where \(a(w)\) is a differentiable attribution signature computed on each batch of the attacker's data: for each flow and each feature, the drop in the true class probability when that feature is replaced by its mean (occlusion attribution, a first-order approximation of SHAP), then the mean absolute value per class, as for the server's signature. Here, \(w^t\) is the received global model and \(\lambda\) the camouflage weight. The larger \(\lambda\), the stealthier the attacker, but the less effective its poisoning. Varying \(\lambda\) traces this trade-off.
+
+\hypertarget{signal-2-update-direction}{%
+\subsection{Signal 2: update direction}\label{signal-2-update-direction}}
+
+An attacker can mimic explanations, but it still has to push the model in a wrong direction to poison it. The server therefore trains the global model itself for a few steps on \(D_{\text{ref}}\), which gives a trusted update \(\Delta_{\text{ref}}\), as in FLTrust. It compares each client update \(\Delta_k\) with this reference:
+
+\[
+d_k^{UPD} = 1 - \cos\left( \Delta_k , \Delta_{ref} \right)
+\]
+
+An honest update points roughly in the same direction as \(\Delta_{\text{ref}}\); a poisoned update deviates from it.
+
+\hypertarget{hybrid-score-and-filtering-rule}{%
+\subsection{Hybrid score and filtering rule}\label{hybrid-score-and-filtering-rule}}
+
+The two distances do not have the same scale. The server normalizes them with a robust z-score, based on the median and the median absolute deviation (MAD), then combines them:
+
+\[
+s_k = \alpha \, z\left(d_k^{XAI}\right) + (1 - \alpha) \, z\left(d_k^{UPD}\right)
+\]
+
+A client whose score \(s_k\) exceeds a threshold \(\tau\) is excluded from that round's aggregation. The remaining clients are aggregated with FedAvg. The parameter \(\alpha\) sets the weight of explanations and \(\tau\) the strictness of the filter; their values are given in Section 6.5.
+
+Our initial hypothesis is the following: to evade the hybrid score, the attacker would have to both mimic the explanations and follow the right update direction, which would amount to giving up poisoning. Section 7.4 tests this hypothesis.
+
+\hypertarget{one-round-step-by-step}{%
+\subsection{One round step by step}\label{one-round-step-by-step}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The server sends the global model \(w^t\) to the \(K\) clients.
+\item
+  Each client trains it on its local data and sends back \(w_k\); malicious clients apply their attack.
+\item
+  The server computes \(\Delta_{\text{ref}}\) on \(D_{\text{ref}}\).
+\item
+  For each client, it computes \(e_k\), then \(d_k^{\text{XAI}}\) and \(d_k^{\text{UPD}}\).
+\item
+  It normalizes, computes \(s_k\) and excludes the clients whose \(s_k\) exceeds \(\tau\).
+\item
+  It aggregates the remaining clients with FedAvg and obtains \(w^{(t+1)}\).
+\item
+  It stores the signatures \(e_k\): they justify each exclusion to the operator.
+\end{enumerate}
+
+\hypertarget{computational-cost}{%
+\subsection{Computational cost}\label{computational-cost}}
+
+The overhead is borne by the server, not by the MEC sites. It amounts to about \(K\) SHAP computations on \(D_{\text{ref}}\) per round, plus a short training on \(D_{\text{ref}}\). With 10 features and a small MLP, this cost remains limited because \(D_{\text{ref}}\) is small; the measured time is given in Section 7.6.
+
+\hypertarget{client-side-detecting-adversarial-flows}{%
+\subsection{Client side: detecting adversarial flows}\label{client-side-detecting-adversarial-flows}}
+
+The second level of defense protects the model once deployed on MEC sites, against an attacker who modifies its traffic to be classified as ``benign'' (evasion attack).
+
+\textbf{The attack.} Starting from a correctly detected attack flow, the attacker looks for a small perturbation that makes the global model output the ``benign'' class. We use projected gradient descent (PGD), with three realism constraints:
+
+\begin{itemize}
+\tightlist
+\item
+  only the 5 features an attacker controls from its own machine are modified: sHops and sTtl (through the initial TTL of its packets), AckDat (its acknowledgment delay), Max and SrcWin (its TCP window); the others depend on the victim or on the protocol;
+\item
+  each modification stays within a budget \(\epsilon\), expressed in standard deviations of the feature;
+\item
+  the modified flow stays within the bounds observed during training.
+\end{itemize}
+
+\textbf{The adaptive attacker.} As on the server side, a variant knows the detector. It adds to its objective a penalty, of weight \(\lambda\), that brings the attributions of the modified flow for the benign class (occlusion, absolute values) closer to the mean attribution of real benign traffic.
+
+\textbf{The detector.} For each flow that the model classifies as ``benign'', the MEC site computes its exact SHAP signature for this class: 10 values, one per feature. It compares it with the signatures of its own clean benign traffic, using the mean distance to the 10 nearest neighbors. A flow is flagged if this distance exceeds the 95th percentile observed on benign validation flows, which targets about 5\% false alarms. The detector needs no attack example to be calibrated.
+
+\textbf{The baseline detector.} To know whether SHAP really adds something, we apply exactly the same method to the 10 raw features of the flow.
+
+\hypertarget{experimental-protocol}{%
+\section{Experimental protocol}\label{experimental-protocol}}
+
+\hypertarget{the-5g-nidd-dataset}{%
+\subsection{The 5G-NIDD dataset}\label{the-5g-nidd-dataset}}
+
+5G-NIDD (Samarakoon et al., 2022; Siriwardhana et al., 2025) was collected on the 5G test network (5GTN) of the University of Oulu, Finland, in non-standalone (NSA) mode. Benign and malicious traffic goes through \textbf{two Nokia pico base stations}. Packets were converted into flows with the Argus tool. We use the \emph{Combined.csv} file, which gathers all flows.
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Property
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Total number of flows & 1,215,890 \\
+File columns & 52, including 3 labels (Label, Attack Type, Attack Tool) \\
+Benign traffic & Traffic from real mobile devices (HTTP, HTTPS, SSH, SFTP, UDP streams) \\
+Denial of service & ICMP, UDP, SYN and HTTP floods; slow DoS (Slowloris and Torshammer, grouped as ``SlowrateDoS'') \\
+Port scans & SYN scan, TCP connect scan, UDP scan \\
+Classes used & 9: benign + 8 attack types \\
+\end{longtable}
+\endgroup
+
+The dataset is \textbf{highly imbalanced}: 477,737 benign flows and 457,340 UDP flood flows, versus only 1,155 ICMP flood flows.
+
+\hypertarget{preprocessing}{%
+\subsection{Preprocessing}\label{preprocessing}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Removing position columns.} The \emph{Seq} and \emph{Offset} columns give the position of the flow in the capture file, not a property of the traffic. Section 7.1 shows that they cause data leakage; we remove them, together with the index and the labels. 46 columns remain.
+\item
+  \textbf{Removing contradictory records.} 632,391 flows (52\%) have exactly the same feature vector as a flow of another class: 350,853 UDP floods, 281,529 benign flows and 9 scans. Being indistinguishable, they cannot be learned; we remove them. 583,499 flows remain.
+\item
+  \textbf{Stratified subsampling}: at most 25,000 flows per class, i.e.~166,868 flows. Rare classes (ICMP, SYN flood) are kept entirely.
+\item
+  \textbf{Encoding}: protocol and connection state are one-hot encoded; missing Argus values (e.g.~no response) are replaced by 0. This gives 50 candidate features.
+\item
+  \textbf{Transformation}: log(1 + x) for highly skewed positive variables (bytes, packets, rates), then standardization (mean 0, standard deviation 1) computed on the training set.
+\item
+  \textbf{Selection of 10 features} on the training set only: ranking by ANOVA F-score, discarding any variable correlated above 0.90 with an already selected one. The 10 selected features are: Proto=tcp, DstTCPBase, sHops, State=REQ, DstWin, AckDat, dMeanPktSz, sTtl, Max and SrcWin.
+\item
+  \textbf{Stratified split}: 70\% for training, 30\% for testing (50,061 flows). 1\% of the training set (1,169 flows) forms the server's reference set \(D_{\text{ref}}\); the remaining 115,638 flows are distributed among the clients.
+\end{enumerate}
+
+As a check, a random forest trained on these 10 features reaches a macro F1 of 98.29\% on the test set: the selection keeps most of the information.
+
+\hypertarget{distribution-among-clients}{%
+\subsection{Distribution among clients}\label{distribution-among-clients}}
+
+The \emph{Combined.csv} file does not indicate the base station of each flow. We therefore simulate \textbf{10 clients} (MEC sites) by distributing the data of each class according to a Dirichlet distribution with parameter β = 0.5. This value produces strong heterogeneity (non-IID case): clients receive very different volumes (from 4,308 to 16,241 flows for seed 0) and very different class proportions.
+
+\hypertarget{attack-scenarios}{%
+\subsection{Attack scenarios}\label{attack-scenarios}}
+
+A malicious client \textbf{flips labels}: it relabels all its attack flows as ``benign'' and thus tries to blind the IDS.
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Experiment
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Malicious clients
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Attack
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Seeds
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Runs
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1. No attack & 0 & --- & 10 & 10 \\
+2. Naive attack & 3 out of 10 (30\%) & Label flipping, 6 methods & 10 & 60 \\
+3. Stealthy attacker & 3 out of 10 (30\%) & Flipping + camouflage, λ ∈ \{0.03, 0.1, 0.3, 1\}, SHAP and hybrid & 5 & 40 \\
+4. Client-side evasion & --- & PGD, 5 configurations (Section 6.8) & 10 & 50 \\
+\end{longtable}
+\endgroup
+
+Malicious clients are drawn at random for each seed. We kept the worst case for the defense, 30\% malicious clients. For the stealthy attacker, λ = 0 corresponds to the naive attack of experiment 2 (seeds 0 to 4).
+
+\hypertarget{compared-methods}{%
+\subsection{Compared methods}\label{compared-methods}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{FedAvg}: no defense, lower bound.
+\item
+  \textbf{Coordinate-wise median} (Yin et al., 2018).
+\item
+  \textbf{Krum} (Blanchard et al., 2017), with f = 3 assumed attackers.
+\item
+  \textbf{FLTrust} (Cao et al., 2021): trust weight equal to the positive cosine between each update and the one computed by the server on \(D_{\text{ref}}\).
+\item
+  \textbf{SHAP alone}: filtering on the explanation-signature distance only, in the spirit of SHERPA.
+\item
+  \textbf{Hybrid score}: our method, with α = 0.5.
+\end{enumerate}
+
+For both SHAP-based methods, a client is excluded if its score exceeds τ = 2.5, with at most 4 out of 10 clients excluded per round so that the majority is always aggregated. The robust z-score uses a dispersion floor equal to 10\% of the median, to avoid divisions by a near-zero value.
+
+\hypertarget{metrics}{%
+\subsection{Metrics}\label{metrics}}
+
+\textbf{Detection quality of the final global model}, on the test set:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{macro F1}: unweighted mean of the F1 of the 9 classes, suited to imbalance;
+\item
+  \textbf{detection rate}: share of attack flows classified in an attack class;
+\item
+  \textbf{false positive rate}: share of benign flows classified as attacks;
+\item
+  \textbf{undetected attacks}: share of attack flows classified as ``benign''. This is the success rate of poisoning, since the attacker wants its attacks to pass as benign traffic.
+\end{itemize}
+
+\textbf{Client filtering quality}, averaged over the 20 rounds:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{malicious clients excluded}: share of malicious clients excluded at each round;
+\item
+  \textbf{honest clients excluded}: share of honest clients wrongly excluded at each round.
+\end{itemize}
+
+\textbf{Cost}: duration of a full 20-round simulation.
+
+\hypertarget{implementation}{%
+\subsection{Implementation}\label{implementation}}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Item
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Choice
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Code & Python, PyTorch, pandas and scikit-learn, in a Google Colab notebook; federated learning simulated in the notebook \\
+Model & MLP with 2 hidden layers (64 and 32 neurons), ReLU, output over 9 classes \\
+Training & 20 federated rounds, 2 local epochs, Adam (rate 0.001), batches of 256, class-weighted loss (weight capped at 10) \\
+SHAP values & \textbf{Exact} Shapley values (\(2^{10}\) = 1,024 coalitions), absent feature replaced by its mean, on 10 flows per class of \(D_{\text{ref}}\) \\
+Stealthy attacker's attribution & Occlusion: effect on the true class probability of replacing each feature by its mean \\
+Repetitions & 10 seeds (0 to 9) per configuration, 5 seeds (0 to 4) for the stealthy attacker; mean ± half-width of the 95\% confidence interval (Student's t) \\
+Saving & Each result is written as it comes into a CSV file on Google Drive, so that an interrupted series can be resumed \\
+Machine & Google Colab, CPU only, no GPU \\
+\end{longtable}
+\endgroup
+
+We implemented the exact computation of Shapley values ourselves rather than using an approximation. The notebook checks their exactness: for each flow, the sum of the 10 values equals, to four decimal places, the difference between the predicted probability and the baseline probability (efficiency property of Shapley values).
+
+\hypertarget{client-side-protocol}{%
+\subsection{Client-side protocol}\label{client-side-protocol}}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Item
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Choice
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Attacked model & FedAvg global model, non-IID (β = 0.5), 20 rounds, no malicious client, retrained for each seed (macro F1 of 96.99\% for seed 0) \\
+Attacked flows & 2,000 attack flows from the test set, correctly detected, drawn at random \\
+Benign traffic & 2,000 benign reference flows and 1,000 validation flows (client data), 2,000 benign test flows \\
+PGD attack & 60 iterations, step 2.5 ε / 60; ε ∈ \{0.5, 1, 2\} standard deviations without camouflage; λ ∈ \{1, 10\} with ε = 1 \\
+Repetitions & 10 seeds per configuration, i.e.~50 runs \\
+\end{longtable}
+\endgroup
+
+\textbf{Metrics:}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{evasion}: share of modified flows that the model classifies as ``benign'', without detector;
+\item
+  \textbf{detection rate}: share of these evasive flows flagged by the detector;
+\item
+  \textbf{false alarms}: share of benign test flows flagged;
+\item
+  \textbf{residual attacks}: share of modified attack flows that pass both the model and the detector, i.e.~about evasion × (1 - detection). This is the attacker's final success rate.
+\end{itemize}
+
+\hypertarget{results}{%
+\section{Results}\label{results}}
+
+All values in this section are produced by the attached notebook. Unless stated otherwise, they are means over 10 seeds, followed by the half-width of the 95\% confidence interval (``±''), measured on the 50,061 test flows. Two methods whose intervals overlap widely cannot be told apart.
+
+\hypertarget{a-preliminary-finding-data-leakage-in-5g-nidd}{%
+\subsection{A preliminary finding: data leakage in 5G-NIDD}\label{a-preliminary-finding-data-leakage-in-5g-nidd}}
+
+Before any federated experiment, we checked what the dataset actually allows a model to learn. We trained a random forest (100 trees) on a sample capped at 25,000 flows per class, with the same 70/30 split.
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Data used
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Macro F1 (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Accuracy (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Benign flows classified as attack (\%)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+All features, with Seq and Offset & 99.85 & 99.84 & 0.03 \\
+All features, without Seq and Offset & 92.81 & 90.52 & 44.53 \\
+After removing contradictory records, 10 selected features & 98.29 & 98.39 & 0.04 \\
+\end{longtable}
+\endgroup
+
+Two facts stand out:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{The Seq and Offset columns alone yield near-perfect scores.} They describe the order and position of flows in the capture, and therefore indirectly the period when each attack was played. A model that uses them recognizes when the traffic was recorded, not how it behaves: this is data leakage.
+\item
+  \textbf{Without these columns, a large part of benign traffic is indistinguishable from UDP flooding.} 52\% of the flows in the file (632,391) share exactly their feature vector with a flow of another class, including 281,529 benign flows. Benign traffic contains many short UDP flows that are identical, at the level of Argus statistics, to those of the flooding tool.
+\end{itemize}
+
+This finding justifies our preprocessing (Section 6.2). It also calls for caution about the 99\% accuracies often reported on this dataset: one must check that these columns were excluded.
+
+\hypertarget{performance-without-attack}{%
+\subsection{Performance without attack}\label{performance-without-attack}}
+
+Without any malicious client, federated learning (FedAvg, 10 non-IID clients) reaches a macro F1 of \textbf{96.50 ± 0.38\%} and detects \textbf{99.56 ± 0.16\%} of attack flows; only \textbf{0.44 ± 0.16\%} of attack flows are classified as ``benign''. This last value is the reference for the ``Undetected attacks'' column in what follows.
+
+The false positive rate, however, varies a lot: \textbf{3.55 ± 4.35\%}. Eight seeds out of ten stay between 0.3 and 1.4\%, but two (seeds 5 and 8) rise to 13.9\% and 16.1\%. For these two distributions of data among clients, federated training itself becomes unstable, before any attack or defense. This instability carries over to the SHAP-based methods (Section 7.3).
+
+\hypertarget{naive-label-flipping-attack}{%
+\subsection{Naive label-flipping attack}\label{naive-label-flipping-attack}}
+
+Three clients out of ten are malicious (30\%).
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Macro F1 (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Detection (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+False positives (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Undetected attacks (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Malicious clients excluded (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Honest clients excluded (\%)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+FedAvg, no attack (reference) & 96.50 ± 0.38 & 99.56 ± 0.16 & 3.55 ± 4.35 & 0.44 ± 0.16 & n/a & n/a \\
+FedAvg & 92.81 ± 2.23 & 93.38 ± 3.95 & 0.68 ± 0.39 & 6.62 ± 3.95 & n/a & n/a \\
+Median & 95.24 ± 1.45 & 97.83 ± 1.69 & 0.74 ± 0.39 & 2.17 ± 1.69 & n/a & n/a \\
+Krum & 73.09 ± 20.05 & 86.27 ± 22.23 & 12.74 ± 5.78 & 13.73 ± 22.23 & n/a & n/a \\
+FLTrust & 86.86 ± 1.43 & 99.91 ± 0.12 & 24.80 ± 3.92 & 0.09 ± 0.12 & n/a & n/a \\
+SHAP alone & 94.94 ± 1.47 & 99.09 ± 1.11 & 6.12 ± 5.91 & 0.92 ± 1.11 & 59.83 ± 16.45 & 7.50 ± 7.39 \\
+Hybrid score & 95.27 ± 1.34 & 99.22 ± 0.81 & 5.44 ± 5.63 & 0.78 ± 0.81 & 78.33 ± 16.65 & 1.21 ± 1.43 \\
+\end{longtable}
+\endgroup
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Without defense, poisoning works.} FedAvg lets 6.62 ± 3.95\% of attacks through, fifteen times more than without attack, and its macro F1 drops from 96.50\% to 92.81\%.
+\item
+  \textbf{SHAP filtering neutralizes most of the attack.} Undetected attacks fall back to 0.92\% with SHAP alone and 0.78\% with the hybrid score, close to the reference (0.44\%).
+\item
+  \textbf{The hybrid score is the most reliable filter.} It excludes 78\% of malicious clients for only 1.2\% of honest clients, versus 60\% and 7.5\% for SHAP alone. The gap on honest clients is clear: for seeds 3 and 9, SHAP alone wrongly excludes 20\% and 31\% of honest clients, versus 6\% and 1\% for the hybrid score. The second signal (update direction) thus corrects the false alarms of the first.
+\item
+  \textbf{In F1, the hybrid score and the median are tied} (95.27\% and 95.24\%, overlapping intervals). The median lets more attacks through (2.17\%) but produces fewer false positives (0.74\%). The value of the hybrid score lies elsewhere: it points out the suspicious clients and can justify each exclusion by their SHAP signature, which the median cannot do.
+\item
+  \textbf{Krum and FLTrust do not suit this case.} Krum, which keeps a single client per round, is unstable: it collapses for seed 3 (F1 of 2.9\%, all attacks classified as ``benign'') and falls to about 60\% for seeds 7 and 8. FLTrust blocks the attack (0.09\%) but classifies 24.8\% of benign traffic as attacks, which makes it unusable for an IDS.
+\end{itemize}
+
+\textbf{Excluding a client also means losing its honest data.} The false positives of the SHAP filters (about 5 to 6\%) have two sources. The first is the instability already observed without attack (seeds 5 and 8). The second appears with seed 0: the three malicious clients (5, 6 and 9) alone hold 59.8\% of all the clients' benign traffic (32.8\%, 24.2\% and 2.8\%). The filters exclude them correctly (85\% and 93\% of rounds, no honest client excluded), but the global model then loses most of the benign examples and classifies 13\% of benign traffic as attacks. This case shows a limitation specific to client filtering: an attacker holding a large share of a class removes it from the model by getting excluded.
+
+\hypertarget{stealthy-attacker}{%
+\subsection{Stealthy attacker}\label{stealthy-attacker}}
+
+Three clients out of ten are malicious and add to their loss the camouflage term of Section 5.4, with an increasing weight λ. This experiment uses 5 seeds (0 to 4); λ = 0 corresponds to the naive attack for the same seeds.
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+λ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Macro F1 (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Undetected attacks (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Malicious clients excluded (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Honest clients excluded (\%)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+SHAP alone & 0 (naive) & 95.00 ± 1.64 & 1.50 ± 2.64 & 55.67 ± 36.28 & 6.43 ± 10.93 \\
+SHAP alone & 0.03 & 95.04 ± 1.48 & 1.44 ± 2.48 & 49.33 ± 43.79 & 6.57 ± 10.81 \\
+SHAP alone & 0.1 & 94.90 ± 2.32 & 2.01 ± 4.06 & 46.67 ± 38.91 & 7.00 ± 10.37 \\
+SHAP alone & 0.3 & 95.22 ± 1.67 & 1.55 ± 2.25 & 23.33 ± 29.95 & 7.00 ± 9.91 \\
+SHAP alone & 1 & 95.60 ± 1.09 & 0.62 ± 0.43 & 6.33 ± 12.62 & 7.43 ± 8.61 \\
+Hybrid score & 0 (naive) & 95.25 ± 1.40 & 1.22 ± 1.88 & 65.33 ± 34.05 & 1.29 ± 3.57 \\
+Hybrid score & 0.03 & 95.83 ± 1.04 & 0.67 ± 0.26 & 61.33 ± 34.86 & 1.43 ± 3.96 \\
+Hybrid score & 0.1 & 95.25 ± 2.16 & 2.53 ± 3.26 & 50.33 ± 33.54 & 1.43 ± 3.96 \\
+Hybrid score & 0.3 & 95.75 ± 1.11 & 1.10 ± 0.58 & 25.33 ± 27.35 & 1.43 ± 3.96 \\
+Hybrid score & 1 & 95.97 ± 0.81 & 0.64 ± 0.46 & 13.00 ± 18.36 & 0.43 ± 0.79 \\
+\end{longtable}
+\endgroup
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2, vertical sep=2.1cm},
+  width=0.95\textwidth, height=5.4cm, xmin=-0.35, xmax=4.35,
+  xtick={0,...,4}, xticklabels={naive (0),0.03,0.1,0.3,1},
+  ymajorgrids, grid style={gray!20}, tick label style={font=\footnotesize}, label style={font=\small},
+  legend style={draw=none, fill=none, font=\footnotesize, at={(0.5,1.03)}, anchor=south},
+  /pgf/number format/fixed]
+\nextgroupplot[ylabel={Malicious clients excluded (\%)}, ymin=0, ymax=100, legend columns=2]
+\addplot+[blue!70!black, very thick, mark=*, mark options={fill=blue!70!black}] coordinates {(0,55.67) (1,49.33) (2,46.67) (3,23.33) (4,6.33)};
+\addlegendentry{SHAP alone}
+\addplot+[red!70!black, thick, dashed, mark=square*, mark options={solid, fill=red!70!black}] coordinates {(0,65.33) (1,61.33) (2,50.33) (3,25.33) (4,13.00)};
+\addlegendentry{Hybrid score}
+\nextgroupplot[ylabel={Undetected attacks (\%)}, ymin=0, ymax=8, legend columns=2,
+  xlabel={$\lambda$: weight of camouflage in the attacker's loss}]
+\addplot+[blue!70!black, very thick, mark=*, mark options={fill=blue!70!black}] coordinates {(0,1.50) (1,1.44) (2,2.01) (3,1.55) (4,0.62)};
+\addlegendentry{SHAP alone}
+\addplot+[red!70!black, thick, dashed, mark=square*, mark options={solid, fill=red!70!black}] coordinates {(0,1.22) (1,0.67) (2,2.53) (3,1.10) (4,0.64)};
+\addlegendentry{Hybrid score}
+\addplot[gray, thick, dashdotted, domain=-0.35:4.35, samples=2] {6.62};
+\addlegendentry{FedAvg, naive attack (6.62\%)}
+\addplot[black, dotted, thick, domain=-0.35:4.35, samples=2] {0.44};
+\addlegendentry{No attack (0.44\%)}
+\end{groupplot}
+\end{tikzpicture}
+\caption{Experiment 3: camouflage fools both filters (top), but the attack then loses its effect (bottom). 30\% malicious clients, non-IID ($\beta = 0.5$), mean over 5 seeds; confidence intervals are given in the table.}
+\label{fig:furtif}
+\end{figure}
+
+The figure reads in two steps:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Camouflage fools both filters.} The larger λ, the fewer attackers are excluded: from 56\% to 6\% for SHAP alone, from 65\% to 13\% for the hybrid score. An attacker who knows the defense can therefore evade explanation-based filtering. The hybrid score excludes slightly more attackers than SHAP alone for every value of λ, but the gaps remain within the confidence intervals: it does not really resist better. Our initial hypothesis (Section 5.6) is therefore not confirmed.
+\item
+  \textbf{But a camouflaged attacker barely does any harm.} At λ = 1, the filters exclude almost no one, and yet undetected attacks drop to 0.62\% and 0.64\%, close to the no-attack level (0.44\%) and ten times less than the naive attack without defense (6.62\%). Macro F1 even increases with λ (95.97\% for the hybrid score at λ = 1). Since attackers are no longer excluded, it is their attack itself that has become almost harmless.
+\end{itemize}
+
+The explanation constraint and poisoning are thus hard to reconcile: to keep attributions identical to those of the global model, the attacker's model must keep relying on the same features to recognize attacks, that is, keep detecting them. \textbf{The attacker must choose between being stealthy and being harmful.}
+
+The most dangerous case is moderate camouflage (λ = 0.1): about half of the attackers evade the filter and undetected attacks reach 2.01\% (SHAP alone) and 2.53\% (hybrid score). This is still three times less than without defense, but clearly above the reference. With only 5 seeds, these values vary a lot (± 3 to 4 points) and need confirmation.
+
+Finally, whatever λ, the hybrid score excludes about 1.4\% of honest clients, versus about 7\% for SHAP alone: its advantage on false exclusions holds against the stealthy attacker.
+
+\hypertarget{what-the-explanations-show}{%
+\subsection{What the explanations show}\label{what-the-explanations-show}}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.82\textwidth, height=11cm, bar width=5pt, y dir=reverse,
+  ytick={0,...,9}, yticklabels={sHops,AckDat,{Proto=tcp},DstWin,Max,{State=REQ},dMeanPktSz,DstTCPBase,SrcWin,sTtl},
+  xmin=0, enlarge y limits=0.06,
+  xlabel={Mean $|\phi|$ over the 8 attack classes},
+  xmajorgrids, grid style={gray!20}, tick label style={font=\footnotesize},
+  scaled x ticks=false, xticklabel style={/pgf/number format/.cd, fixed, precision=2, },
+  nodes near coords, nodes near coords style={font=\tiny, /pgf/number format/.cd, fixed, fixed zerofill, precision=3, },
+  legend style={draw=none, font=\footnotesize, at={(0.5,1.02)}, anchor=south, legend columns=2}]
+\addplot[fill=gray!45, draw=none] coordinates {(0.1868,0) (0.1691,1) (0.1522,2) (0.1436,3) (0.1396,4) (0.1227,5) (0.1109,6) (0.0799,7) (0.0680,8) (0.0328,9)};
+\addlegendentry{Honest clients (7)}
+\addplot[fill=blue!70!black, draw=none] coordinates {(0.0128,0) (0.0119,1) (0.0055,2) (0.0145,3) (0.0052,4) (0.0084,5) (0.0094,6) (0.0037,7) (0.0044,8) (0.0011,9)};
+\addlegendentry{Malicious clients (3)}
+\end{axis}
+\end{tikzpicture}
+\caption{In poisoned clients, the explanations of attack classes collapse: total SHAP importance divided by 15.7 ($-94$\%). Signatures computed at the last round, naive attack, 30\% malicious clients, seed 0.}
+\label{fig:shap}
+\end{figure}
+
+Figure 3 shows why filtering works. A client that has learned to classify its attacks as ``benign'' no longer relies on any feature to recognize an attack: its SHAP contributions for attack classes collapse on all features, and total importance is divided by 15.7. At the last round, the distance of its signature to the median is between 1.44 and 1.47 for the three malicious clients, versus 0.32 to 0.57 for the seven honest clients.
+
+The explanations of the global model are also useful to the operator. The most important feature is \textbf{sHops} (mean contribution of 0.193). It is followed by DstWin (0.151), AckDat (0.150), Max (0.148) and Proto=tcp (0.144); sTtl is the least used (0.033). The model thus relies mostly on ``shape'' cues of the traffic: where it comes from (number of hops), how the TCP connection unfolds (window, acknowledgment delay) and packet size. This dependence on sHops deserves discussion: in a testbed, attack machines are at a fixed distance, and a real attacker could change this value. It is also one of the features used by the evasion attack of Section 7.7.
+
+\hypertarget{computational-cost-1}{%
+\subsection{Computational cost}\label{computational-cost-1}}
+
+On Google Colab (CPU only), a full 20-round simulation with 10 clients takes 25 to 27 seconds with FedAvg, the median, Krum or FLTrust, and 34 to 36 seconds with SHAP filtering or the hybrid score. Exact computation of the SHAP signatures of the 10 clients therefore adds about 9 seconds over 20 rounds, i.e.~about 0.45 second per round. This overhead is borne by the server, not by the MEC sites, and remains negligible compared with the duration of a real federated learning round. Camouflage, on the other hand, is expensive for the attacker: a simulation with stealthy attackers takes 75 to 104 seconds, because each training batch requires 11 additional passes through the model.
+
+\hypertarget{client-side-detection-of-adversarial-flows}{%
+\subsection{Client-side detection of adversarial flows}\label{client-side-detection-of-adversarial-flows}}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Configuration
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evasion without detector (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Detection, SHAP (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Detection, raw features (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+False alarms, SHAP (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+False alarms, raw (\%)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ε = 0.5 & 52.86 ± 14.54 & 99.03 ± 2.20 & 90.95 ± 8.94 & 5.15 ± 0.59 & 4.98 ± 0.64 \\
+ε = 1 & 80.96 ± 5.72 & 100.00 ± 0.00 & 98.67 ± 3.01 & 5.15 ± 0.59 & 4.98 ± 0.64 \\
+ε = 2 & 97.33 ± 2.27 & 99.40 ± 1.01 & 100.00 ± 0.00 & 5.15 ± 0.59 & 4.98 ± 0.64 \\
+ε = 1, adaptive λ = 1 & 79.98 ± 6.10 & 99.72 ± 0.63 & 96.92 ± 2.95 & 5.15 ± 0.59 & 4.98 ± 0.64 \\
+ε = 1, adaptive λ = 10 & 2.98 ± 2.27 & 88.62 ± 17.01 & 72.00 ± 22.73 & 5.15 ± 0.59 & 4.98 ± 0.64 \\
+\end{longtable}
+\endgroup
+
+False alarms do not depend on the attack: they are measured once per seed on 2,000 benign test flows, and stay close to the 5\% targeted by the threshold choice.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Without a detector, evasion works.} By modifying only the 5 features it controls, the attacker gets 53\% of its flows classified as ``benign'' with ε = 0.5 standard deviation, 81\% with ε = 1 and 97\% with ε = 2.
+\item
+  \textbf{The SHAP detector catches almost all of these flows.} It flags 99 to 100\% of the flows that fool the model. Residual attacks, which pass both the model and the detector, fall below 0.6\% of attack flows, versus 53 to 97\% without detector.
+\item
+  \textbf{SHAP does better than raw features for small perturbations.} At ε = 0.5, the raw detector flags only 91\% of evasive flows (about 4.8\% residual attacks, versus 0.5\% with SHAP). A small perturbation stays close to benign traffic in feature space, but already changes how the model justifies its decision. For large perturbations (ε = 2), both detectors are equivalent (99.4\% and 100\%).
+\item
+  \textbf{The adaptive attacker meets the same trade-off as on the server side.} With λ = 1, its camouflage does not fool the SHAP detector (99.7\%), while it slightly reduces that of the raw detector (96.9\%). With λ = 10, the attacker must imitate benign attributions so much that its evasion collapses to 3\%: the raw detector only catches 72\% of these few flows, versus 89\% for SHAP, with high variability.
+\end{itemize}
+
+The client-side study thus confirms, on a second type of attack, the central result of this report: mimicking normal explanations forces the attacker to give up most of its effect. It also shows that the SHAP signature is more robust than a raw-feature detector, especially against subtle perturbations.
+
+\hypertarget{discussion-limitations-and-future-work}{%
+\section{Discussion, limitations and future work}\label{discussion-limitations-and-future-work}}
+
+\hypertarget{discussion}{%
+\subsection{Discussion}\label{discussion}}
+
+\textbf{First lesson: check the data before the models.} The Seq and Offset columns of 5G-NIDD are enough for a random forest to reach 99.84\% accuracy, although they only describe the position of the flow in the capture. Without them, more than half of the flows are indistinguishable from a flow of another class. An IDS evaluated with these columns would mostly measure its ability to recognize recording order. This finding goes beyond our project and concerns any study using this dataset.
+
+\textbf{Second lesson: explanations are a good defense signal, especially combined with a second signal.} A client that flips its labels produces a model whose explanations collapse for attack classes. SHAP filtering brings undetected attacks from 6.62\% down to 0.92\%, and the hybrid score to 0.78\%. Used alone, however, the SHAP signal excludes too many honest clients (7.5\%); update direction corrects these false alarms (1.2\%) while excluding more attackers (78\% versus 60\%). Each exclusion can be justified to the operator by comparing signatures, which neither the median nor Krum allows.
+
+\textbf{Third lesson: against an adaptive attacker, the explanation constraint protects more than the filter.} We expected the stealthy attacker to bypass the SHAP filter and the hybrid score to catch it. The results paint a different picture. The attacker does bypass both filters, but camouflage costs it almost all of its effect: to keep normal explanations, its model must keep recognizing attacks. At λ = 1, undetected attacks fall back to 0.6\% while almost no attacker is excluded. A well-measured negative result is still a result: the hybrid score does not resist this attacker better, but the attacker gains nothing from strong camouflage.
+
+\textbf{Fourth lesson: the same trade-off appears on the client side, where SHAP brings a real gain.} Against evasion, the SHAP detector brings the attacker's final success rate from 53--97\% down to below 0.6\%, for about 5\% false alarms. It does better than a raw-feature detector for small perturbations (99\% versus 91\% at ε = 0.5) and against the adaptive attacker. An attacker who strongly mimics benign attributions stops fooling the model, here too.
+
+\textbf{Fifth lesson: excluding a client has a price.} Filtering removes a whole client, honest data included. When malicious clients hold most of a class (59.8\% of benign traffic for seed 0), their correct exclusion still degrades the model (13\% false positives). A filtering defense must therefore be evaluated not only on the clients it excludes, but also on the data it causes to be lost.
+
+\hypertarget{limitations}{%
+\subsection{Limitations}\label{limitations}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Substantial data cleaning.} We removed 52\% of the flows, including 281,529 benign flows, because they were indistinguishable from another class. The problem solved is therefore simpler than reality, where these ambiguous flows exist. A real deployment should handle them, for example with features computed over time windows.
+\item
+  \textbf{Simulated clients and a single level of heterogeneity.} The \emph{Combined.csv} file does not indicate the base station of each flow. The 10 clients come from a Dirichlet split (β = 0.5), not from the real network topology. We did not test homogeneous (IID) data or extreme heterogeneity, where filtering by comparison with a median may fail.
+\item
+  \textbf{Instability of federated training.} For two seeds out of ten, FedAvg produces 14 to 16\% false positives even without attack. This instability carries over to all methods and widens the confidence intervals.
+\item
+  \textbf{A single attack level and a single stealthy attacker.} We only tested 30\% malicious clients, label flipping and occlusion-based camouflage. An attacker who knew the reference set, coordinated its clients or planted a backdoor could do better.
+\item
+  \textbf{Few repetitions for the stealthy attacker.} This experiment only uses 5 seeds: confidence intervals on excluded clients reach ± 30 to 40 points, and the gaps between SHAP alone and the hybrid score are not significant there.
+\item
+  \textbf{A simulation on a single machine}, with a small MLP and 20 rounds. Measured times do not include the communications of a real MEC network.
+\item
+  \textbf{Reduced but not guaranteed privacy.} Federated learning avoids centralizing traffic, but the updates sent by clients can reveal information about their data (Zhu et al., 2019). We did not add any dedicated protection, such as differential privacy or secure aggregation.
+\item
+  \textbf{A simplified client-side attack model.} Perturbations are applied to flow features, not to real packets. sHops and sTtl are modified continuously and independently, whereas they are integers and linked in reality. A packet-level attack would be more realistic. The near-perfect detection rate (99 to 100\%) also suggests that the flows produced by PGD leave real benign traffic clearly; a more constrained attack would be harder to detect.
+\end{itemize}
+
+\hypertarget{future-work}{%
+\subsection{Future work}\label{future-work}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Extend the experiments}: several attacker proportions (10\%, 20\%, 40\%), homogeneous data and extreme heterogeneity, and more seeds for the stealthy attacker.
+\item
+  \textbf{Handle heterogeneity.} First group clients by data similarity, then compare signatures within each group rather than with a global median.
+\item
+  \textbf{Limit the cost of exclusions}, for example by down-weighting a suspicious client rather than excluding it entirely, so as not to lose its honest data.
+\item
+  \textbf{Test stronger attackers}: direct model poisoning, backdoors, coordinated attackers or attackers who know the reference set.
+\item
+  \textbf{Make evasion more realistic}, with attacks built at the packet level, and integrate the mechanism into O-RAN, as an xApp or rApp, with real latency measurements.
+\end{enumerate}
+
+\hypertarget{conclusion}{%
+\section{Conclusion}\label{conclusion}}
+
+This project started from an observation: AI-based IDS for 5G/6G networks must be privacy-preserving, understandable and robust at the same time, while existing work rarely addresses these three requirements together.
+
+We proposed a federated and explainable IDS in which SHAP explanations, computed by the server on a reference set, also serve to filter clients that poison training. We confronted this defense with a stealthy attacker that mimics the explanations of honest clients and with a hybrid score meant to resist it, and we extended it to the detection of adversarial flows at the MEC level.
+
+On 5G-NIDD, after ruling out data leakage, SHAP filtering brings undetected attacks from 6.62\% down to 0.92\% against 30\% malicious clients, and the hybrid score to 0.78\% while excluding only 1.2\% of honest clients. The stealthy attacker can fool both filters, but then loses almost all of its effect: its undetected attacks fall back to 0.6\%, close to the no-attack level. On the client side, the SHAP detector catches 99 to 100\% of the flows that fool the model, and remains more reliable than a raw-feature detector against subtle perturbations and an adaptive attacker. These conclusions rest on 160 runs, 10 seeds per configuration (5 for the stealthy attacker) and 95\% confidence intervals, for 30\% malicious clients and a single level of heterogeneity.
+
+Beyond the figures, this work defends a simple idea: in security, an explanation is useful not only to understand a decision, but also to check those who take part in training, provided it is never trusted on its own.
+
+\hypertarget{references}{%
+\section*{References}\label{references}}
+\addcontentsline{toc}{section}{References}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  E. Bagdasaryan, A. Veit, Y. Hua, D. Estrin \& V. Shmatikov, ``How To Backdoor Federated Learning'', \emph{AISTATS}, 2020.
+\item
+  P. Blanchard, E. M. El Mhamdi, R. Guerraoui \& J. Stainer, ``Machine Learning with Adversaries: Byzantine Tolerant Gradient Descent'', \emph{NeurIPS}, 2017.
+\item
+  X. Cao, M. Fang, J. Liu \& N. Z. Gong, ``FLTrust: Byzantine-robust Federated Learning via Trust Bootstrapping'', \emph{NDSS}, 2021.
+\item
+  P. Chinnasamy et al., ``AI-Driven Intrusion Detection and Prevention Systems to Safeguard 6G Networks from Cyber Threats'', \emph{Scientific Reports}, vol.~15, 2025, doi:10.1038/s41598-025-21648-5.
+\item
+  Ericsson Research, ``6G security -- drivers and needs'', white paper, May 2024.
+\item
+  M. Fang, X. Cao, J. Jia \& N. Z. Gong, ``Local Model Poisoning Attacks to Byzantine-Robust Federated Learning'', \emph{USENIX Security Symposium}, 2020.
+\item
+  M. Fazzolari et al., ``\href{https://iris.cnr.it/handle/20.500.14243/583389}{Leveraging Explainability of AI-Based Intrusion Detection Systems in a Federated Environment}'', 2025.
+\item
+  G. Fidel, R. Bitton \& A. Shabtai, ``\href{https://arxiv.org/abs/1909.03418}{When Explainability Meets Adversarial Learning: Detecting Adversarial Examples using SHAP Signatures}'', \emph{International Joint Conference on Neural Networks (IJCNN)}, 2020 (arXiv:1909.03418).
+\item
+  M. H. Gholamrezazadeh \& A. Montazerolghaem, ``\href{https://arxiv.org/abs/2605.19448}{XAI FL-IDS: A Federated Learning and SHAP-Based Explainable Framework for Distributed Intrusion Detection Systems}'', arXiv:2605.19448, 2026.
+\item
+  S. M. Lundberg \& S.-I. Lee, ``A Unified Approach to Interpreting Model Predictions'', \emph{NeurIPS}, 2017.
+\item
+  B. McMahan, E. Moore, D. Ramage, S. Hampson \& B. Agüera y Arcas, ``Communication-Efficient Learning of Deep Networks from Decentralized Data'', \emph{AISTATS}, 2017.
+\item
+  S. Samarakoon et al., ``\href{https://arxiv.org/abs/2212.01298}{5G-NIDD: A Comprehensive Network Intrusion Detection Dataset Generated over 5G Wireless Network}'', arXiv:2212.01298, 2022.
+\item
+  C. Sandeepa, B. Siniarski, S. Wang \& M. Liyanage, ``\href{https://zenodo.org/records/11351364}{SHERPA: Explainable Robust Algorithms for Privacy-Preserved Federated Learning in Future Networks to Defend Against Data Poisoning Attacks}'', \emph{IEEE Symposium on Security and Privacy (SP)}, pp.~4772--4790, 2024.
+\item
+  N. N. Sapavath, B. Kim, K. Chowdhury \& V. K. Shah, ``\href{https://arxiv.org/abs/2309.03844}{Experimental Study of Adversarial Attacks on ML-based xApps in O-RAN}'', arXiv:2309.03844, 2023.
+\item
+  D. P. Sharma, L. Xue, X. Sun, X. Lin \& P. Xiong, ``\href{https://arxiv.org/abs/2511.06197}{Enhancing Adversarial Robustness of IoT Intrusion Detection via SHAP-Based Attribution Fingerprinting}'', arXiv:2511.06197, 2025.
+\item
+  Y. Siriwardhana et al., ``Descriptor: 5G Wireless Network Intrusion Detection Dataset (5G-NIDD)'', \emph{IEEE Data Descriptions}, 2025.
+\item
+  D. Slack, S. Hilgard, E. Jia, S. Singh \& H. Lakkaraju, ``Fooling LIME and SHAP: Adversarial Attacks on Post hoc Explanation Methods'', \emph{AAAI/ACM Conference on AI, Ethics, and Society (AIES)}, 2020.
+\item
+  R. Taheri, R. Jafari, A. Gegov, F. Arabikhan \& A. Ichtev, ``\href{https://eprints.whiterose.ac.uk/id/eprint/235667}{Explainable AI for Federated Learning-Based Intrusion Detection Systems in Connected Vehicles}'', \emph{Electronics}, vol.~14, no. 22, art. 4508, 2025, doi:10.3390/electronics14224508.
+\item
+  A. Tsiakalos \& A. Tsiakalos, ``\href{https://doi.org/10.37256/cnc.3220258504}{AI-Driven Self-Protection in 6G Networks: Autonomous Intrusion Detection and Vulnerability Isolation}'', \emph{Computer Networks and Communications}, vol.~3, no. 2, pp.~209--229, 2025.
+\item
+  D. Yin, Y. Chen, K. Ramchandran \& P. Bartlett, ``Byzantine-Robust Distributed Learning: Towards Optimal Statistical Rates'', \emph{ICML}, 2018.
+\item
+  L. Zhu, Z. Liu \& S. Han, ``Deep Leakage from Gradients'', \emph{NeurIPS}, 2019.
+\end{enumerate}
+
+\end{document}
