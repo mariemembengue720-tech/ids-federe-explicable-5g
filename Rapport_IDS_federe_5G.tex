@@ -1,0 +1,2626 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{babel}
+\babelprovide[import, main]{french}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{xcolor}
+\usepackage{newunicodechar}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\parskip}{0.5em}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{λ}{\ensuremath{\lambda}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{τ}{\ensuremath{\tau}}
+\newunicodechar{φ}{\ensuremath{\phi}}
+\newunicodechar{Δ}{\ensuremath{\Delta}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}
+\newunicodechar{−}{\ensuremath{-}}
+\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{′}{\ensuremath{'}}
+\newunicodechar{ᵉ}{\textsuperscript{e}}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{±}{\ensuremath{\pm}}
+\newunicodechar{×}{\ensuremath{\times}}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\footnotesize}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}\definecolor{shadecolor}{RGB}{244,245,247}\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\large Master 2 IMDS -- Projet de recherche\par}
+\vspace{3cm}
+{\LARGE\bfseries Quand l'explication devient une défense\par}
+\vspace{0.6cm}
+{\Large Détection d'intrusion fédérée, explicable et robuste aux attaques adversariales dans les réseaux 5G, avec une ouverture vers la 6G\par}
+\vspace{3cm}
+{\large \textbf{Auteures :}\par}
+\vspace{0.2cm}
+{\large Thilelli Hamdouni\\ Marieme Mbengue\\ Yasmine Mejrissi\par}
+\vspace{0.4cm}
+{\large \textbf{Encadrant :} Pascal Lorenz\par}
+\vfill
+{\large Année universitaire 2026--2027\par}
+\end{titlepage}
+
+\hypertarget{ruxe9sumuxe9}{%
+\section*{Résumé}\label{ruxe9sumuxe9}}
+\addcontentsline{toc}{section}{Résumé}
+
+Les systèmes de détection d'intrusion (IDS) fondés sur l'intelligence artificielle sont de plus en plus déployés dans les réseaux 5G et, demain, 6G. Ils se heurtent à trois limites : la centralisation des données de trafic menace la confidentialité, leurs décisions sont difficiles à interpréter, et les modèles eux-mêmes sont vulnérables aux attaques adversariales.
+
+Ce projet étudie un IDS fondé sur l'apprentissage fédéré (FL) et l'IA explicable (XAI), dans lequel les explications SHAP servent aussi de mécanisme de défense : le serveur calcule la signature SHAP de chaque modèle reçu et écarte les clients dont la signature s'éloigne de celle des autres. Nous confrontons cette défense à un attaquant furtif qui imite les explications des clients honnêtes, nous la comparons à un score hybride qui ajoute la direction des mises à jour, et nous l'étendons côté client à la détection des flux adversariaux.
+
+Toutes les expériences ont été programmées et exécutées dans un notebook Google Colab, sur le jeu de données 5G-NIDD collecté sur un réseau 5G réel, avec 10 clients simulés et 320 exécutions (10 graines aléatoires par configuration). Nous montrons d'abord que deux colonnes du jeu de données (Seq et Offset) provoquent une fuite de données qui suffit à atteindre 99,84 \% d'exactitude. Sur les données nettoyées, avec 30 \% de clients malveillants, l'empoisonnement fait passer les attaques non détectées de 0,44 \% à 6,62 \% sans défense ; le filtrage SHAP les ramène à 0,92 \% et le score hybride à 0,78 \%. Le score hybride exclut 78 \% des clients malveillants pour 1,2 \% de clients honnêtes, contre 60 \% et 7,5 \% pour SHAP seul. Avec 10 \% ou 20 \% de clients malveillants, les deux filtres maintiennent les attaques non détectées au niveau sans attaque, et le score hybride exclut 97 \% des attaquants. L'attaquant furtif trompe les deux filtres (24 \% d'attaquants exclus au plus à λ = 1), mais son camouflage annule presque son attaque : ses attaques non détectées retombent à 0,5 \%, au niveau sans attaque. Côté client, une perturbation de 5 caractéristiques fait passer 81 \% des flux d'attaque pour du trafic bénin ; un détecteur fondé sur les signatures SHAP en rattrape 99 à 100 \%, pour 5,2 \% de fausses alertes, et reste plus fiable qu'un détecteur sur les caractéristiques brutes face à un attaquant adaptatif.
+
+\textbf{Mots-clés :} 5G, 6G, détection d'intrusion, apprentissage fédéré, IA explicable, SHAP, empoisonnement, attaques adversariales, MEC.
+
+\hypertarget{abstract}{%
+\section*{Abstract}\label{abstract}}
+\addcontentsline{toc}{section}{Abstract}
+
+AI-based intrusion detection systems (IDS) are increasingly deployed in 5G and future 6G networks, but they face three issues: privacy risks from centralized traffic data, opaque decisions, and vulnerability to adversarial attacks. This project studies a federated and explainable IDS in which SHAP explanations also act as a defense: the server computes the SHAP signature of each received model and excludes clients whose signature deviates from the others. We test this defense against a stealthy attacker that mimics honest explanations, compare it with a hybrid score that adds update direction, and extend it to the detection of adversarial flows on the client side. All experiments were coded and run in a Google Colab notebook on the 5G-NIDD dataset, collected on a real 5G network, with 10 simulated clients and 320 runs (10 random seeds per configuration). We first show that two dataset columns (Seq and Offset) cause data leakage that alone yields 99.84\% accuracy. On the cleaned data, with 30\% malicious clients, poisoning raises undetected attacks from 0.44\% to 6.62\% without defense; SHAP filtering brings them back to 0.92\% and the hybrid score to 0.78\%. The hybrid score excludes 78\% of malicious clients for 1.2\% of honest clients, versus 60\% and 7.5\% for SHAP alone. With 10\% or 20\% malicious clients, both filters keep undetected attacks at the no-attack level, and the hybrid score excludes 97\% of attackers. The stealthy attacker evades both filters (at most 24\% of attackers excluded at λ = 1), but its camouflage almost cancels its attack: undetected attacks drop back to 0.5\%, the no-attack level. On the client side, perturbing 5 features makes 81\% of attack flows pass as benign; a detector based on SHAP signatures catches 99 to 100\% of them with 5.2\% false alarms, and remains more reliable than a raw-feature detector against an adaptive attacker.
+
+\textbf{Keywords:} 5G, 6G, intrusion detection, federated learning, explainable AI, SHAP, poisoning, adversarial attacks, MEC.
+
+\hypertarget{introduction}{%
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\section{Introduction}\label{introduction}}
+
+\hypertarget{contexte}{%
+\subsection{Contexte}\label{contexte}}
+
+La 5G a transformé le réseau mobile en une infrastructure logicielle : fonctions virtualisées, découpage en tranches (\emph{network slicing}), calcul en périphérie (MEC) et ouverture de l'accès radio avec O-RAN. La 6G prolonge ce mouvement vers un réseau « nativement IA », où des modèles d'apprentissage pilotent en continu la gestion et la protection du réseau.
+
+Cette évolution élargit la surface d'attaque. Le nombre d'objets connectés, la multiplication des interfaces ouvertes et la distribution des fonctions rendent les approches de sécurité classiques, fondées sur des signatures, insuffisantes. Les IDS à base d'apprentissage automatique sont donc devenus une brique centrale de la sécurité des réseaux 5G/6G.
+
+\hypertarget{motivation-trois-limites-des-ids-uxe0-base-dia}{%
+\subsection{Motivation : trois limites des IDS à base d'IA}\label{motivation-trois-limites-des-ids-uxe0-base-dia}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{La confidentialité.} Un IDS centralisé exige de rapatrier le trafic de nombreux sites vers un serveur unique. Ces données sont sensibles pour les opérateurs comme pour les abonnés.
+\item
+  \textbf{L'interprétabilité.} Un réseau de neurones signale une attaque sans dire pourquoi. Un opérateur ne peut ni vérifier la décision ni l'automatiser en confiance.
+\item
+  \textbf{La robustesse.} Les modèles d'IA peuvent être trompés : un attaquant peut empoisonner l'apprentissage ou modifier légèrement son trafic pour échapper à la détection.
+\end{enumerate}
+
+L'apprentissage fédéré atténue la première limite : chaque site entraîne le modèle localement et ne partage que des paramètres, ce qui réduit l'exposition des données sans la supprimer. L'IA explicable répond à la deuxième. Mais l'apprentissage fédéré aggrave la troisième, car le serveur ne voit jamais les données et ne peut donc pas vérifier si un client est honnête.
+
+\hypertarget{probluxe9matique}{%
+\subsection{Problématique}\label{probluxe9matique}}
+
+Des travaux récents combinent déjà apprentissage fédéré et explicabilité pour la détection d'intrusion en 6G (Tsiakalos et Tsiakalos, 2025), sans intégrer la défense contre les attaques adversariales, que les auteurs citent eux-mêmes comme une limite. D'autres travaux montrent l'impact de ces attaques sur des applications d'IA en architecture O-RAN (Sapavath et al., 2023), sans proposer de protection.
+
+Ce rapport pose donc la question suivante :
+
+\begin{quote}
+\textbf{Les explications SHAP produites par un IDS fédéré peuvent-elles servir de mécanisme de défense contre l'empoisonnement dans un réseau 5G, et cette défense reste-t-elle fiable face à un attaquant qui la connaît ?}
+\end{quote}
+
+\textbf{Périmètre de ce travail.} Ce rapport traite les deux niveaux de défense de notre proposition initiale : côté serveur, filtrer les clients qui empoisonnent l'apprentissage fédéré (sections 5.1 à 5.8 et 8.2 à 8.6) ; côté client, détecter au niveau du MEC les flux modifiés par des attaques adversariales (sections 5.9 et 8.7). Les expériences portent sur un réseau 5G réel : la 6G n'est évoquée que comme cadre d'application futur, non validé expérimentalement. Tous les résultats chiffrés de ce rapport proviennent du notebook Colab joint, qui contient le code et les sorties de chaque expérience.
+
+\hypertarget{contributions}{%
+\subsection{Contributions}\label{contributions}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Une fuite de données mise en évidence dans 5G-NIDD.} Les colonnes Seq et Offset suffisent à obtenir 99,84 \% d'exactitude, et 52 \% des enregistrements sont contradictoires. Nous proposons un protocole de nettoyage.
+\item
+  \textbf{Un IDS fédéré et explicable} évalué sur ces données nettoyées, avec 10 clients aux données hétérogènes (non-IID).
+\item
+  \textbf{Un filtrage des clients malveillants fondé sur SHAP}, où les valeurs de Shapley exactes sont calculées \textbf{par le serveur} sur un jeu de référence. Les clients ne transmettent rien de plus qu'en apprentissage fédéré classique : le filtrage n'ajoute aucune exposition des données.
+\item
+  \textbf{Un attaquant « furtif »} qui empoisonne le modèle tout en imitant les explications des clients honnêtes, et la mesure du compromis qu'il subit entre discrétion et efficacité.
+\item
+  \textbf{Un score hybride} combinant explications et direction des mises à jour. Il exclut davantage de clients malveillants et six fois moins de clients honnêtes que SHAP seul, mais ne résiste pas mieux à l'attaquant furtif.
+\item
+  \textbf{Une détection côté client des flux adversariaux} au niveau du MEC, fondée sur la signature SHAP de chaque flux, évaluée face à une attaque contrainte et à un attaquant adaptatif, et comparée à un détecteur sur les caractéristiques brutes.
+\end{enumerate}
+
+\hypertarget{organisation-du-rapport}{%
+\subsection{Organisation du rapport}\label{organisation-du-rapport}}
+
+La section 2 présente le contexte de sécurité 5G/6G. La section 3 introduit les notions nécessaires : apprentissage fédéré, SHAP et attaques contre les modèles. La section 4 dresse l'état de l'art et situe notre travail. La section 5 décrit la méthode proposée, la section 6 le protocole expérimental et la section 7 sa mise en œuvre dans le notebook. La section 8 présente les résultats, la section 9 les discute avec les limites et les perspectives, et la section 10 revient sur la démarche suivie et les difficultés rencontrées, avant la conclusion. Les annexes rassemblent les sigles, les résultats détaillés graine par graine, des figures complémentaires et les instructions pour reproduire les expériences.
+
+\hypertarget{contexte-la-suxe9curituxe9-des-ruxe9seaux-5g6g}{%
+\section{Contexte : la sécurité des réseaux 5G/6G}\label{contexte-la-suxe9curituxe9-des-ruxe9seaux-5g6g}}
+
+\hypertarget{un-ruxe9seau-devenu-logiciel-et-distribuuxe9}{%
+\subsection{Un réseau devenu logiciel et distribué}\label{un-ruxe9seau-devenu-logiciel-et-distribuuxe9}}
+
+La 5G repose sur trois évolutions qui changent la nature de la sécurité :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{La virtualisation des fonctions réseau (NFV) et le réseau défini par logiciel (SDN).} Les fonctions du cœur de réseau deviennent des logiciels exécutés sur des serveurs génériques. Une faille logicielle peut donc toucher le réseau lui-même.
+\item
+  \textbf{Le calcul en périphérie (MEC, \emph{Multi-access Edge Computing}).} Une partie du traitement est déplacée au plus près des antennes pour réduire la latence. Les sites MEC sont nombreux, distribués et parfois moins protégés qu'un centre de données.
+\item
+  \textbf{L'ouverture de l'accès radio (O-RAN).} O-RAN découpe la station de base en composants interopérables et introduit des contrôleurs intelligents (RIC) qui hébergent des applications d'IA, les xApps et rApps. Ces applications deviennent elles-mêmes des cibles.
+\end{itemize}
+
+La 6G pousse cette logique plus loin. Elle vise un réseau « nativement IA », capable de s'auto-configurer et de s'auto-protéger, et une latence très faible pour des usages critiques (véhicules autonomes, industrie, santé). Le livre blanc d'Ericsson sur la sécurité 6G (2024) souligne que la confiance dans ces fonctions automatisées, y compris dans l'IA, devient un enjeu de sécurité à part entière.
+
+\hypertarget{architecture-et-muxe9canismes-de-suxe9curituxe9-de-la-5g}{%
+\subsection{Architecture et mécanismes de sécurité de la 5G}\label{architecture-et-muxe9canismes-de-suxe9curituxe9-de-la-5g}}
+
+Un réseau 5G se compose de trois grands domaines :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Le réseau d'accès radio (RAN)}, formé des stations de base (gNB) qui relient les terminaux au réseau.
+\item
+  \textbf{Le cœur de réseau (5GC)}, organisé en architecture orientée services (SBA) : chaque fonction (authentification, gestion de la mobilité, gestion des sessions, plan utilisateur) est un service logiciel qui communique avec les autres par des interfaces web.
+\item
+  \textbf{Les réseaux de données} auxquels les abonnés accèdent, dont les serveurs MEC placés en périphérie.
+\end{enumerate}
+
+Les premiers déploiements, comme le réseau de test sur lequel 5G-NIDD a été collecté, fonctionnent en mode \textbf{non autonome (NSA)} : la radio est en 5G, mais le cœur de réseau et la signalisation de contrôle s'appuient encore sur la 4G. Le mode \textbf{autonome (SA)} utilise un cœur 5G complet.
+
+La spécification 3GPP TS 33.501 définit l'architecture de sécurité de la 5G. Elle renforce nettement la 4G : authentification mutuelle du terminal et du réseau (5G-AKA ou EAP-AKA′), identifiant permanent de l'abonné chiffré avant d'être transmis (SUCI), protection en intégrité et en confidentialité de la signalisation et du plan utilisateur, et passerelle de sécurité entre opérateurs (SEPP). Ces mécanismes protègent l'identité des abonnés et les échanges entre fonctions du réseau.
+
+Ils ne règlent pas tout. Un terminal correctement authentifié peut très bien inonder un serveur de requêtes, balayer les ports d'une machine ou participer à un botnet : son trafic est légitime du point de vue de l'authentification, mais malveillant par son comportement. C'est le rôle d'un système de détection d'intrusion (IDS) de repérer ces comportements à partir du trafic lui-même. C'est aussi pourquoi un IDS doit être placé au plus près du trafic, donc en périphérie.
+
+\hypertarget{le-mec-un-lieu-naturel-pour-la-duxe9tection}{%
+\subsection{Le MEC, un lieu naturel pour la détection}\label{le-mec-un-lieu-naturel-pour-la-duxe9tection}}
+
+Le calcul en périphérie offre trois avantages à un IDS :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{La réactivité.} Le trafic est analysé là où il entre dans le réseau, sans aller-retour vers un centre de données lointain. Une inondation peut être détectée et filtrée avant d'atteindre le cœur.
+\item
+  \textbf{Le volume.} Un site MEC ne voit qu'une partie du trafic, celle de ses stations de base. Rapatrier tout le trafic de tous les sites vers un serveur central serait coûteux en bande passante.
+\item
+  \textbf{La confidentialité.} Le trafic reste sur le site qui l'a observé.
+\end{itemize}
+
+En contrepartie, chaque site ne voit qu'une fraction des attaques possibles : un site peut n'avoir jamais observé d'inondation ICMP, un autre aucun balayage UDP. Un modèle entraîné sur un seul site détecte donc mal les attaques qu'il n'a jamais vues. L'apprentissage fédéré répond exactement à cette tension : chaque site garde son trafic, mais tous bénéficient d'un modèle commun qui a « vu » les attaques de tous les sites (section 3.1).
+
+\hypertarget{principales-menaces}{%
+\subsection{Principales menaces}\label{principales-menaces}}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Menace
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Exemple
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Conséquence
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Déni de service (DoS/DDoS) & Inondations UDP, SYN, ICMP ou HTTP ; attaques lentes de type Slowloris & Saturation des ressources radio, du cœur ou des serveurs MEC \\
+Reconnaissance & Balayage de ports (SYN, TCP connect, UDP) & Préparation d'une attaque ciblée \\
+Compromission d'objets connectés & Botnets d'objets IoT & Attaques distribuées à grande échelle \\
+Attaques contre les modèles d'IA & Empoisonnement de l'apprentissage, exemples adversariaux & IDS trompé ou décisions automatiques erronées \\
+\end{longtable}
+\endgroup
+
+Les deux premières catégories sont précisément celles que contient le jeu de données 5G-NIDD utilisé dans ce travail. Le tableau suivant décrit les huit types d'attaques qu'il contient.
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Attaque
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Famille
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Principe
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Flux dans 5G-NIDD
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+UDPFlood & Déni de service volumétrique & Envoi massif de datagrammes UDP pour saturer la bande passante et la cible & 457 340 \\
+HTTPFlood & Déni de service applicatif & Requêtes HTTP en rafale qui épuisent les ressources d'un serveur web & 140 812 \\
+SlowrateDoS & Déni de service lent & Connexions maintenues ouvertes le plus longtemps possible (Slowloris, Torshammer) pour épuiser le serveur avec peu de trafic & 73 124 \\
+TCPConnectScan & Reconnaissance & Ouverture complète de connexions TCP sur une suite de ports & 20 052 \\
+SYNScan & Reconnaissance & Envoi de paquets SYN sans terminer la connexion (balayage « semi-ouvert ») & 20 043 \\
+UDPScan & Reconnaissance & Sondage des ports UDP d'une machine & 15 906 \\
+SYNFlood & Déni de service & Ouverture de nombreuses connexions TCP à moitié, qui remplissent la table de connexions de la cible & 9 721 \\
+ICMPFlood & Déni de service & Inondation de messages ICMP (\emph{ping}) & 1 155 \\
+\end{longtable}
+\endgroup
+
+La dernière catégorie de menaces, les attaques contre les modèles d'IA, est au cœur de notre contribution.
+
+\hypertarget{les-ids-uxe0-base-dia-et-leurs-limites}{%
+\subsection{Les IDS à base d'IA et leurs limites}\label{les-ids-uxe0-base-dia-et-leurs-limites}}
+
+Un IDS réseau analyse le trafic et décide s'il est bénin ou malveillant. On distingue trois approches :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{La détection par signatures} compare le trafic à une base de motifs d'attaques connues. Elle est précise mais ne reconnaît pas une attaque nouvelle.
+\item
+  \textbf{La détection d'anomalies} apprend le comportement normal et signale tout écart. Elle peut repérer une attaque inconnue, mais produit souvent beaucoup de fausses alertes.
+\item
+  \textbf{La classification supervisée} apprend à partir d'exemples étiquetés à reconnaître chaque type d'attaque. C'est l'approche de ce travail.
+\end{itemize}
+
+Le trafic est le plus souvent résumé sous forme de \textbf{flux} : un flux regroupe les paquets échangés entre deux adresses et deux ports pendant une connexion, et il est décrit par des statistiques (durée, nombre de paquets et d'octets dans chaque sens, tailles moyennes, fenêtres TCP, drapeaux, etc.). 5G-NIDD a été converti en flux avec l'outil Argus, qui produit une cinquantaine de caractéristiques par flux.
+
+Les modèles d'apprentissage (arbres de décision, forêts aléatoires, réseaux de neurones) atteignent des taux de détection très élevés sur les jeux de données de référence. Sur 5G-NIDD, les auteurs du jeu de données rapportent environ 99,5 \% d'exactitude en classification multiclasse avec un perceptron multicouche (Samarakoon et al., 2022). La section 8.1 montre qu'il faut interpréter ces chiffres avec prudence.
+
+\textbf{Les pièges de l'évaluation.} Sommer et Paxson (2010) ont été parmi les premiers à souligner que l'apprentissage automatique appliqué à la détection d'intrusion réseau souffre de difficultés propres : coût élevé des erreurs, trafic très variable, rareté des données réalistes. Arp et al.~(2022) ont analysé trente articles de grandes conférences de sécurité et montré que des biais méthodologiques y sont fréquents, notamment le \emph{data snooping} (une information qui ne serait pas disponible en conditions réelles fuit dans l'entraînement) et les corrélations parasites (le modèle apprend un artefact de la collecte plutôt que le phénomène étudié). Ces deux pièges éclairent directement la fuite de données que nous avons trouvée dans 5G-NIDD (section 8.1).
+
+\textbf{Trois problèmes au-delà des chiffres.} Les scores élevés masquent aussi les trois problèmes évoqués en introduction : la centralisation des données, l'opacité des décisions et la fragilité face à un adversaire. Chinnasamy et al.~(2025) illustrent l'intérêt des IDS/IPS à base d'IA pour protéger les réseaux 6G ; Sapavath et al.~(2023) montrent, sur un banc d'essai O-RAN, que de petites perturbations adversariales appliquées aux entrées d'une xApp de classification d'interférences réduisent fortement sa précision. Un IDS performant en conditions normales n'est donc pas forcément fiable face à un attaquant qui le cible.
+
+\hypertarget{vers-la-6g-un-ruxe9seau-qui-se-protuxe8ge-lui-muxeame}{%
+\subsection{Vers la 6G : un réseau qui se protège lui-même}\label{vers-la-6g-un-ruxe9seau-qui-se-protuxe8ge-lui-muxeame}}
+
+La 6G prévoit d'intégrer l'IA à toutes les couches du réseau : gestion des ressources radio, orchestration des tranches, détection et réponse aux attaques. Trois conséquences concernent directement notre sujet :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{La détection devient distribuée et automatique.} Des détecteurs placés en périphérie prennent des décisions sans intervention humaine, ce qui renforce le besoin de les comprendre et de les contrôler.
+\item
+  \textbf{L'IA devient une surface d'attaque.} Un attaquant peut viser le modèle de détection lui-même, en empoisonnant son apprentissage ou en façonnant son trafic pour l'éviter.
+\item
+  \textbf{La confiance doit être vérifiable.} Un opérateur doit pouvoir justifier une décision automatique, par exemple l'exclusion d'un site ou le blocage d'un flux.
+\end{itemize}
+
+Notre travail ne porte pas sur un réseau 6G, qui n'existe pas encore, mais sur ces trois questions, étudiées sur un réseau 5G réel.
+
+\hypertarget{notions-fondamentales}{%
+\section{Notions fondamentales}\label{notions-fondamentales}}
+
+\hypertarget{lapprentissage-fuxe9duxe9ruxe9}{%
+\subsection{L'apprentissage fédéré}\label{lapprentissage-fuxe9duxe9ruxe9}}
+
+L'apprentissage fédéré (McMahan et al., 2017) permet à plusieurs clients d'entraîner un modèle commun sans partager leurs données. Dans notre cas, un client est un site réseau, par exemple un serveur MEC associé à une station de base. Chaque tour d'apprentissage se déroule ainsi :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Le serveur envoie le modèle global courant aux clients.
+\item
+  Chaque client l'entraîne sur son trafic local pendant quelques époques.
+\item
+  Chaque client renvoie son modèle mis à jour, jamais ses données.
+\item
+  Le serveur agrège les modèles reçus pour obtenir le nouveau modèle global.
+\end{enumerate}
+
+L'agrégation de référence, FedAvg, est une moyenne pondérée par le nombre d'exemples de chaque client :
+
+\[
+w^{t+1} = \sum_{k=1}^{K} \frac{n_k}{n} \, w_k^{t+1}
+\]
+
+où K est le nombre de clients, \(n_k\) le nombre d'exemples du client k et n le total. Cette moyenne est simple et efficace, mais elle fait confiance à tous les clients : un seul client malveillant peut déformer le modèle global.
+
+\textbf{Les défis de l'apprentissage fédéré.} La synthèse de Kairouz et al.~(2021) recense les principaux problèmes ouverts du domaine. Trois concernent ce travail :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{L'hétérogénéité des données (non-IID).} Les clients n'observent pas le même trafic : un site voit surtout des inondations UDP, un autre surtout du trafic web. Les modèles locaux tirent alors dans des directions différentes, ce qui ralentit et déstabilise l'apprentissage.
+\item
+  \textbf{La confidentialité.} Ne pas partager les données ne suffit pas : les mises à jour envoyées par un client peuvent révéler une partie de ses données (Zhu et al., 2019).
+\item
+  \textbf{La robustesse.} Le serveur ne voit jamais les données des clients et ne peut donc pas vérifier qu'ils sont honnêtes.
+\end{itemize}
+
+\textbf{Simuler l'hétérogénéité.} Pour étudier l'effet de données non-IID, Hsu et al.~(2019) proposent de répartir les exemples de chaque classe entre les clients selon une loi de Dirichlet de paramètre β. Pour chaque classe c, on tire un vecteur de proportions \((p_{c,1}, \dots, p_{c,K})\) selon \(\mathrm{Dir}(\beta, \dots, \beta)\), puis on attribue au client k une part \(p_{c,k}\) des exemples de la classe c.~Quand β est grand (par exemple 100), les proportions sont presque égales et les données presque homogènes ; quand β est petit (0,5 ou 0,1), quelques clients reçoivent l'essentiel de chaque classe. Nous utilisons β = 0,5, une hétérogénéité forte mais réaliste.
+
+\textbf{Agrégations robustes.} Pour limiter le risque d'empoisonnement, plusieurs règles remplacent la moyenne :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{La médiane coordonnée par coordonnée} (Yin et al., 2018) prend, pour chaque paramètre, la valeur médiane parmi les K clients. Un client isolé ne peut pas déplacer une médiane, mais l'information des clients minoritaires honnêtes est aussi perdue.
+\item
+  \textbf{Krum} (Blanchard et al., 2017) attribue à chaque client un score égal à la somme des distances au carré entre sa mise à jour et ses \(K - f - 2\) plus proches voisins, où f est le nombre d'attaquants supposé, puis retient la mise à jour de plus petit score. Krum ne garde donc qu'un seul client par tour.
+\item
+  \textbf{FLTrust} (Cao et al., 2021) suppose que le serveur dispose d'un petit jeu de données de confiance. Il calcule sa propre mise à jour \(\Delta_0\) et donne à chaque client un poids égal au cosinus positif entre sa mise à jour et \(\Delta_0\) : \(\mathrm{TS}_k = \max(0, \cos(\Delta_k, \Delta_0))\). Les mises à jour sont aussi ramenées à la norme de \(\Delta_0\).
+\item
+  \textbf{FLAME} (Nguyen et al., 2022) regroupe les mises à jour par clustering, écrête leur norme puis ajoute un bruit calibré, pour éliminer les portes dérobées sans dégrader le modèle.
+\end{itemize}
+
+Ces méthodes s'appuient sur la géométrie des paramètres et perdent en efficacité quand les données des clients honnêtes sont très hétérogènes : deux clients honnêtes peuvent alors avoir des mises à jour aussi différentes qu'un client honnête et un client malveillant.
+
+\hypertarget{lia-explicable-et-shap}{%
+\subsection{L'IA explicable et SHAP}\label{lia-explicable-et-shap}}
+
+L'IA explicable (XAI) regroupe les méthodes qui rendent compréhensibles les décisions d'un modèle. On distingue les modèles interprétables par construction (arbres de décision peu profonds, modèles linéaires) et les explications \emph{post hoc}, calculées après coup pour un modèle quelconque. Parmi ces dernières, LIME (Ribeiro et al., 2016) approche localement le modèle par un modèle linéaire autour de l'exemple à expliquer, et SHAP (\emph{SHapley Additive exPlanations}, Lundberg et Lee, 2017) attribue à chaque caractéristique une contribution fondée sur la valeur de Shapley.
+
+\textbf{La valeur de Shapley.} En théorie des jeux coopératifs, Shapley (1953) a proposé une manière de partager le gain d'une coalition de joueurs entre ses membres. Appliquée à un modèle, les « joueurs » sont les caractéristiques d'entrée et le « gain » est la prédiction. Pour une caractéristique i parmi l'ensemble F des caractéristiques :
+
+\[
+\phi_i = \sum_{S \subseteq F \setminus \{i\}} \frac{|S|! \, (|F| - |S| - 1)!}{|F|!} \left[ f(S \cup \{i\}) - f(S) \right]
+\]
+
+où f(S) est la prédiction du modèle quand seules les caractéristiques de S sont connues. En clair, \(\phi_i\) mesure en moyenne ce que la caractéristique i ajoute à la prédiction, sur toutes les combinaisons possibles des autres caractéristiques.
+
+La valeur de Shapley est la seule attribution qui respecte quatre propriétés :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Efficacité} : la somme des contributions est égale à la différence entre la prédiction et une prédiction de référence, \(\sum_i \phi_i = f(F) - f(\emptyset)\). Le notebook vérifie cette propriété (section 7.4).
+\item
+  \textbf{Symétrie} : deux caractéristiques qui jouent exactement le même rôle reçoivent la même contribution.
+\item
+  \textbf{Joueur nul} : une caractéristique qui ne change jamais la prédiction reçoit une contribution nulle.
+\item
+  \textbf{Additivité} : l'explication d'une somme de modèles est la somme de leurs explications.
+\end{enumerate}
+
+\textbf{Rendre une caractéristique « absente ».} Un modèle a besoin de toutes ses entrées. Pour évaluer f(S), il faut donc remplacer les caractéristiques hors de S par une valeur de référence. Nous utilisons la moyenne de chaque caractéristique, qui vaut 0 après standardisation. C'est un choix simple et transparent ; d'autres choix (moyenne sur un échantillon de référence, valeurs conditionnelles) donneraient des valeurs un peu différentes.
+
+\textbf{Calcul exact ou approché.} Le calcul exact demande d'évaluer le modèle sur \[2^d\] coalitions et devient vite trop coûteux quand le nombre d de caractéristiques augmente. On utilise alors des approximations adaptées au modèle : TreeSHAP pour les arbres (rapide et exact), DeepSHAP ou GradientSHAP pour les réseaux de neurones, KernelSHAP pour un modèle quelconque (lent). Avec nos 10 caractéristiques, il n'y a que \(2^{10}\) = 1 024 coalitions : le calcul exact est possible et c'est celui que nous utilisons.
+
+\textbf{Une approximation rapide : l'occultation.} L'attribution par occultation mesure l'effet du retrait d'une seule caractéristique : \(a_i = f(F) - f(F \setminus \{i\})\). Elle ne demande que d + 1 évaluations du modèle et elle est différentiable, ce qui permet de l'utiliser dans une fonction de perte. C'est l'outil de notre attaquant furtif (section 5.4).
+
+\textbf{Pourquoi SHAP peut servir de défense.} Les valeurs SHAP résument la manière dont un modèle « raisonne ». Un modèle empoisonné, par exemple entraîné avec des étiquettes inversées, s'appuie sur d'autres caractéristiques ou avec d'autres poids qu'un modèle sain. Ses explications s'écartent donc de celles des modèles honnêtes, même quand ses paramètres semblent proches.
+
+\hypertarget{les-attaques-contre-les-moduxe8les-dapprentissage}{%
+\subsection{Les attaques contre les modèles d'apprentissage}\label{les-attaques-contre-les-moduxe8les-dapprentissage}}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Type d'attaque
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Moment
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Objectif de l'attaquant
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Exemple
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Empoisonnement des données & Entraînement & Dégrader le modèle global & Inversion d'étiquettes : un client étiquette ses attaques comme du trafic bénin (Tolpegin et al., 2020) \\
+Empoisonnement du modèle & Entraînement & Dégrader ou détourner le modèle global & Mises à jour falsifiées ou amplifiées (Fang et al., 2020) \\
+Porte dérobée (\emph{backdoor}) & Entraînement & Faire ignorer un motif précis & Un déclencheur rend une attaque invisible (Bagdasaryan et al., 2020) \\
+Évasion (exemples adversariaux) & Inférence & Faire passer une attaque pour du trafic bénin & Petite perturbation des caractéristiques d'un flux \\
+\end{longtable}
+\endgroup
+
+\textbf{L'empoisonnement en apprentissage fédéré.} Dans un IDS fédéré, l'empoisonnement est particulièrement dangereux : il suffit qu'un site MEC soit compromis pour qu'il transmette des mises à jour malveillantes. Le serveur ne peut pas inspecter ses données et doit juger le client sur ce qu'il envoie. Tolpegin et al.~(2020) ont étudié l'inversion d'étiquettes en apprentissage fédéré : même une faible proportion de participants malveillants fait chuter nettement la précision et le rappel, et l'attaque peut viser seulement certaines classes. C'est exactement notre scénario : les clients malveillants réétiquettent leurs attaques comme « bénin » pour rendre l'IDS aveugle à ces attaques.
+
+\textbf{L'évasion.} Une attaque d'évasion modifie une entrée au moment de l'inférence pour tromper un modèle déjà entraîné. Formellement, l'attaquant cherche une perturbation δ, de taille bornée par ε, qui fait changer la décision du modèle :
+
+\[
+\max_{\|\delta\|_\infty \le \varepsilon} \; \mathcal{L}\big(f(x + \delta), y\big)
+\]
+
+où \(\mathcal{L}\) est la perte du modèle et y la vraie classe. Goodfellow et al.~(2015) proposent la méthode FGSM, qui fait un seul pas dans la direction du signe du gradient : \(x' = x + \varepsilon \, \mathrm{sign}(\nabla_x \mathcal{L})\). Madry et al.~(2018) la répètent en plusieurs petits pas, en ramenant à chaque fois la perturbation dans la boule de rayon ε : c'est la méthode PGD (\emph{Projected Gradient Descent}), aujourd'hui la référence pour évaluer la robustesse d'un modèle, et celle que nous utilisons. Carlini et Wagner (2017) proposent une attaque par optimisation, plus coûteuse, qui trouve des perturbations encore plus petites.
+
+Dans notre cas, l'attaquant veut qu'un flux d'attaque soit classé « bénin ». Il minimise donc la perte vers la classe cible (attaque ciblée) plutôt que de maximiser la perte vers la vraie classe.
+
+\textbf{Le réalisme des attaques contre les IDS.} Apruzzese et al.~(2022) soulignent que beaucoup de travaux sur les attaques adversariales contre les IDS réseau supposent un attaquant irréaliste, qui connaît tout du détecteur ou qui peut modifier librement n'importe quelle caractéristique. En pratique, un attaquant ne contrôle que certaines propriétés de son trafic (taille des paquets, délais, nombre de sauts apparent), et il doit garder une attaque fonctionnelle. Nous en tenons compte en limitant la perturbation à cinq caractéristiques jugées contrôlables, dans des bornes réalistes (section 5.9), tout en reconnaissant que l'attaque reste appliquée aux caractéristiques et non aux paquets (section 9.2).
+
+\textbf{Les modèles de menace.} On distingue l'attaquant en \textbf{boîte blanche}, qui connaît le modèle et ses paramètres, l'attaquant en \textbf{boîte grise}, qui en connaît une partie (l'architecture, les caractéristiques), et l'attaquant en \textbf{boîte noire}, qui ne peut qu'interroger le modèle. En apprentissage fédéré, un client malveillant reçoit le modèle global à chaque tour : il est naturellement en boîte blanche vis-à-vis de ce modèle. Notre attaquant furtif et notre attaquant adaptatif côté client sont donc des attaquants en boîte blanche, le cas le plus défavorable pour la défense.
+
+\textbf{L'attaquant adaptatif.} Une défense n'est convaincante que si elle résiste à un attaquant qui la connaît. Or les explications elles-mêmes peuvent être manipulées : Slack et al.~(2020) montrent qu'un modèle peut être construit pour produire des explications LIME et SHAP trompeuses tout en gardant un comportement biaisé. Une défense fondée uniquement sur SHAP doit donc être testée face à ce type d'adversaire.
+
+\hypertarget{uxe9tat-de-lart-et-positionnement}{%
+\section{État de l'art et positionnement}\label{uxe9tat-de-lart-et-positionnement}}
+
+La littérature récente a déjà associé apprentissage fédéré, explicabilité et défense, mais jamais les trois ensemble face à un attaquant qui connaît la défense. Nous organisons les travaux en cinq familles.
+
+\hypertarget{ids-fuxe9duxe9ruxe9s}{%
+\subsection{IDS fédérés}\label{ids-fuxe9duxe9ruxe9s}}
+
+L'apprentissage fédéré a été largement appliqué à la détection d'intrusion, en particulier pour l'Internet des objets. Mármol Campos et al.~(2022) en proposent une revue et une évaluation expérimentale : ils montrent que l'hétérogénéité des données entre clients est le facteur qui pèse le plus sur la qualité du modèle fédéré, et que les choix d'agrégation et de répartition des données doivent être évalués avec soin. Ce constat rejoint le nôtre : l'instabilité de FedAvg pour certaines répartitions des données (section 8.2) vient de cette hétérogénéité.
+
+\hypertarget{ids-fuxe9duxe9ruxe9s-et-explicables}{%
+\subsection{IDS fédérés et explicables}\label{ids-fuxe9duxe9ruxe9s-et-explicables}}
+
+Tsiakalos et Tsiakalos (2025) proposent un cadre d'auto-protection pour la 6G qui associe des détecteurs en périphérie, une couche d'apprentissage fédéré et un moteur de politiques tenant compte des accords de niveau de service (SLA), avec une isolation progressive au niveau des tranches. L'explicabilité y sert à justifier les décisions ; la défense contre les attaques adversariales reste une perspective explicitement citée par les auteurs.
+
+D'autres travaux suivent la même voie dans des contextes voisins. Fazzolari et al.~(2025) proposent un IDS décentralisé fondé sur un perceptron multicouche et SHAP, avec une méthode (Fed-SHAP) pour construire un jeu de référence commun aux explications. Taheri et al.~(2025) appliquent un IDS fédéré et explicable aux véhicules connectés et utilisent SHAP pour aider à repérer des anomalies provenant de clients corrompus. Gholamrezazadeh et Montazerolghaem (2026) archivent les valeurs SHAP de chaque client et de chaque tour pour suivre l'évolution du rôle des caractéristiques.
+
+\hypertarget{duxe9fenses-contre-lempoisonnement-fuxe9duxe9ruxe9}{%
+\subsection{Défenses contre l'empoisonnement fédéré}\label{duxe9fenses-contre-lempoisonnement-fuxe9duxe9ruxe9}}
+
+Les défenses contre l'empoisonnement fédéré se répartissent en trois groupes :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Les agrégations robustes} (médiane, moyenne tronquée, Krum) limitent l'influence des valeurs extrêmes sans désigner explicitement les clients malveillants (Yin et al., 2018 ; Blanchard et al., 2017).
+\item
+  \textbf{Les approches fondées sur la confiance}, comme FLTrust (Cao et al., 2021), comparent chaque client à une référence calculée par le serveur.
+\item
+  \textbf{Les approches par détection et filtrage} cherchent à identifier les clients malveillants pour les exclure. Tolpegin et al.~(2020) repèrent les participants qui inversent leurs étiquettes en projetant leurs mises à jour dans un espace de faible dimension, où ils se séparent des participants honnêtes. FLAME (Nguyen et al., 2022) regroupe les mises à jour par clustering avant de les écrêter et de les bruiter.
+\end{itemize}
+
+Ces défenses travaillent toutes sur les \textbf{paramètres} ou les \textbf{mises à jour} des modèles. Elles ne disent pas pourquoi un client est suspect, en termes compréhensibles par un opérateur. Fang et al.~(2020) ont en outre montré que des attaques construites pour ces défenses peuvent les contourner.
+
+\hypertarget{les-explications-comme-muxe9canisme-de-duxe9fense}{%
+\subsection{Les explications comme mécanisme de défense}\label{les-explications-comme-muxe9canisme-de-duxe9fense}}
+
+\textbf{Contre l'empoisonnement fédéré.} SHERPA (Sandeepa et al., 2024) est l'approche la plus proche de la nôtre : elle calcule les attributions SHAP des modèles clients puis les regroupe par clustering pour isoler les empoisonneurs, avec l'avantage de justifier l'exclusion de chaque client. Elle suppose toutefois un attaquant qui ne cherche pas à tromper les explications.
+
+\textbf{Contre les exemples adversariaux.} Fidel et al.~(2020) détectent les entrées adversariales à partir des valeurs SHAP calculées sur les couches internes d'un réseau de neurones. Sharma et al.~(2025) transposent l'idée aux IDS de l'Internet des objets avec des « empreintes d'attribution » SHAP qui distinguent le trafic propre du trafic perturbé.
+
+\hypertarget{attaques-contre-lia-des-ruxe9seaux-et-contre-les-explications}{%
+\subsection{Attaques contre l'IA des réseaux et contre les explications}\label{attaques-contre-lia-des-ruxe9seaux-et-contre-les-explications}}
+
+Sapavath et al.~(2023) démontrent expérimentalement, sur un banc O-RAN, qu'une perturbation légère des données partagées au sein du RIC suffit à dégrader une xApp de classification d'interférences, sans proposer de contre-mesure. Slack et al.~(2020) montrent de leur côté que les explications post hoc comme LIME et SHAP peuvent être trompées. Ce dernier résultat est décisif pour nous : il signifie qu'une défense fondée sur SHAP hérite d'une faiblesse qu'il faut évaluer.
+
+Du côté de l'évasion, Apruzzese et al.~(2022) rappellent que les attaques contre les IDS réseau doivent rester réalistes : contrôle partiel des caractéristiques, contraintes du protocole, connaissance limitée du détecteur. Arp et al.~(2022) montrent enfin que des biais d'évaluation peuvent faire paraître un détecteur bien meilleur qu'il ne l'est : c'est l'un des points de départ de notre analyse de 5G-NIDD.
+
+\hypertarget{synthuxe8se-et-positionnement}{%
+\subsection{Synthèse et positionnement}\label{synthuxe8se-et-positionnement}}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Travail
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contexte
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Apprentissage fédéré
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Explications (XAI)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Explications utilisées comme défense
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Attaquant adaptatif évalué
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Tsiakalos et Tsiakalos, 2025 & 6G & Oui & Oui & Non & Non \\
+Sapavath et al., 2023 & O-RAN & Non & Non & Non & Non (attaques seulement) \\
+Mármol Campos et al., 2022 & IDS IoT & Oui & Non & Non & Non \\
+Tolpegin et al., 2020 & Apprentissage fédéré & Oui & Non & Non (filtrage sur les mises à jour) & Non \\
+Nguyen et al., 2022 (FLAME) & Apprentissage fédéré & Oui & Non & Non (clustering des mises à jour) & En partie \\
+Fazzolari et al., 2025 & IDS générique & Oui & Oui (SHAP) & Non & Non \\
+Taheri et al., 2025 & Véhicules connectés & Oui & Oui (SHAP) & En partie (aide au repérage) & Non \\
+Sandeepa et al., 2024 (SHERPA) & Réseaux futurs & Oui & Oui (SHAP) & Oui, contre l'empoisonnement & Non \\
+Fidel et al., 2020 & Vision par ordinateur & Non & Oui (SHAP) & Oui, contre l'évasion & Non \\
+Sharma et al., 2025 & IDS IoT & Non & Oui (SHAP) & Oui, contre l'évasion & Non \\
+\textbf{Ce travail} & \textbf{5G réelle (5G-NIDD)} & \textbf{Oui} & \textbf{Oui (SHAP)} & \textbf{Oui, contre l'empoisonnement et l'évasion} & \textbf{Oui (attaquant furtif)} \\
+\end{longtable}
+\endgroup
+
+Le tableau reflète notre lecture de ces travaux. Pour FLAME, « en partie » signifie que les auteurs évaluent des attaquants qui adaptent leurs mises à jour à la défense, mais pas des attaquants qui imitent des explications. La dernière colonne signifie qu'aucun de ces travaux n'évalue, à notre connaissance, un attaquant conçu pour tromper spécifiquement les explications.
+
+Notre travail ne prétend donc pas inventer l'usage de SHAP comme défense. Il part de SHERPA et des IDS fédérés explicables, les transpose à un réseau 5G réel, puis ajoute ce qui leur manque : un test face à un attaquant adaptatif et un score hybride dont nous mesurons l'apport réel.
+
+\hypertarget{muxe9thode-proposuxe9e}{%
+\section{Méthode proposée}\label{muxe9thode-proposuxe9e}}
+
+Le serveur juge chaque client sur deux indices complémentaires : la manière dont son modèle explique ses décisions, et la direction de sa mise à jour. Un client n'est agrégé que s'il paraît honnête selon les deux.
+
+\hypertarget{architecture-guxe9nuxe9rale}{%
+\subsection{Architecture générale}\label{architecture-guxe9nuxe9rale}}
+
+Le système comprend K clients et un serveur d'agrégation :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Les clients} sont des sites Edge/MEC rattachés aux stations de base. Chacun observe son propre trafic, extrait des flux réseau et entraîne localement un classifieur (bénin ou type d'attaque).
+\item
+  \textbf{Le serveur} orchestre l'apprentissage fédéré. Il détient un petit \textbf{jeu de référence} \(D_{\text{ref}}\), étiqueté et de confiance, qui représente environ 1 \% des données. Ce jeu peut provenir de trafic de test produit par l'opérateur lui-même.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,
+  box2/.style={draw=gray!70!black, rounded corners=3pt, align=center, minimum height=1.1cm, minimum width=3.4cm, inner sep=3pt, fill=white},
+  box/.style={draw=gray!70!black, rounded corners=3pt, align=center, minimum height=1.1cm, text width=3.3cm, fill=white},
+  arr/.style={-{Stealth[length=2.2mm]}, semithick, gray!70!black}]
+  % clients
+  \node[box] (c1) at (0,0) {\textbf{Site MEC 1}\\{\footnotesize trafic local et MLP}};
+  \node[box] (c2) at (0,-1.6) {\textbf{Site MEC 2}\\{\footnotesize trafic local et MLP}};
+  \node (dots) at (0,-2.95) {$\vdots$};
+  \node[box] (ck) at (0,-4.3) {\textbf{Site MEC $K$}\\{\footnotesize trafic local et MLP}};
+  \node[box, draw=red!70!black, fill=red!8, very thick] (mal) at (0,-6.0) {\textbf{Client malveillant}\\{\footnotesize empoisonne ses mises à jour}};
+  % serveur
+  \node[box, text width=8.1cm] (in) at (7.75,0) {Modèles reçus $w_k$ et jeu de référence $D_{\text{ref}}$};
+  \node[box2, minimum height=1.5cm] (s1) at (5.55,-1.9) {\textbf{\footnotesize Signal 1 : explications}\\{\footnotesize signature SHAP $e_k$ sur $D_{\text{ref}}$}\\{\footnotesize distance à la médiane}};
+  \node[box2, minimum height=1.5cm] (s2) at (9.95,-1.9) {\textbf{\footnotesize Signal 2 : mise à jour}\\{\footnotesize comparée à la mise à jour}\\{\footnotesize de confiance $\Delta_{\text{ref}}$}};
+  \node[box, text width=4.2cm, draw=blue!70!black, fill=blue!8, very thick] (score) at (7.75,-4.0) {\textbf{Score hybride $s_k$}\\{\footnotesize $\alpha\, z(\text{XAI}) + (1-\alpha)\, z(\text{UPD})$}};
+  \node[box2, draw=red!70!black, fill=red!8, very thick] (excl) at (5.55,-6.0) {\textbf{\footnotesize $s_k > \tau$ : client exclu}\\{\footnotesize justification archivée}};
+  \node[box2, draw=green!50!black, fill=green!8, very thick] (agg) at (9.95,-6.0) {\textbf{\footnotesize $s_k \le \tau$ : client agrégé}\\{\footnotesize FedAvg $\rightarrow$ modèle global}};
+  \coordinate (hd) at (7.75,0.95);
+  \begin{scope}[on background layer]
+    \node[draw=gray!70!black, rounded corners=4pt, fit=(hd)(in)(s1)(s2)(score)(excl)(agg), inner sep=8pt] (srv) {};
+  \end{scope}
+  \node[anchor=north west, font=\bfseries\small] at (srv.north west) {Serveur d'agrégation};
+  % flèches
+  \foreach \c in {c1,c2,ck,mal} \draw[arr] (\c.east) -- (\c.east -| srv.west);
+  \node[font=\footnotesize, above] at ($(c1.east)!0.5!(c1.east -| srv.west)$) {$w_k$};
+  \draw[arr] (in.south -| s1) -- (s1.north);
+  \draw[arr] (in.south -| s2) -- (s2.north);
+  \draw[arr] (s1.south) -- (score.north west);
+  \draw[arr] (s2.south) -- (score.north east);
+  \draw[arr] (score.south west) -- (excl.north);
+  \draw[arr] (score.south east) -- (agg.north);
+  \draw[arr] (agg.south) -- ++(0,-0.75) -| (mal.south) node[pos=0.25, below, font=\footnotesize] {modèle global $w^{(t+1)}$ renvoyé à tous les clients pour le tour suivant};
+\end{tikzpicture}
+\caption{Architecture du filtrage côté serveur : un client n'est agrégé que s'il passe les deux signaux.}
+\label{fig:architecture}
+\end{figure}
+
+Les modèles reçus sont évalués sur le jeu de référence selon deux signaux indépendants ; seul le score hybride décide si un client est agrégé ou exclu.
+
+\hypertarget{moduxe8le-de-duxe9tection}{%
+\subsection{Modèle de détection}\label{moduxe8le-de-duxe9tection}}
+
+Le classifieur est un perceptron multicouche (MLP) : il s'agrège naturellement par moyenne de paramètres et avec seulement 10 caractéristiques d'entrée, ses valeurs de Shapley peuvent être calculées exactement, sans approximation. C'est aussi le modèle qui obtient la meilleure exactitude multiclasse dans l'article d'origine de 5G-NIDD.
+
+\hypertarget{signal-1-la-distance-entre-explications}{%
+\subsection{Signal 1 : la distance entre explications}\label{signal-1-la-distance-entre-explications}}
+
+À chaque tour, pour chaque modèle client \(w_k\) reçu, le serveur calcule les valeurs SHAP sur \(D_{\text{ref}}\). Il en tire une \textbf{signature d'explication} \(e_k\) : pour chaque classe, la moyenne des valeurs absolues de SHAP de chaque caractéristique. Avec C classes et d caractéristiques, \(e_k\) est un vecteur de taille C × d.
+
+Ce choix a un avantage important : \textbf{les explications sont calculées par le serveur}, à partir du modèle que le client envoie de toute façon. Le client ne transmet aucune information supplémentaire sur ses données : le filtrage n'ajoute aucune fuite à celles, connues, de l'apprentissage fédéré lui-même, dont les mises à jour peuvent déjà révéler une partie des données locales (Zhu et al., 2019).
+
+Le serveur calcule ensuite une signature centrale robuste, la médiane coordonnée par coordonnée des \(e_k\), et la distance de chaque client à ce centre :
+
+\[
+d_k^{XAI} = \left\| \, e_k - \operatorname{med}(e_1, \dots, e_K) \, \right\|_2
+\]
+
+La médiane, contrairement à la moyenne, n'est pas déplacée par une minorité de clients malveillants. Utilisé seul, ce signal reproduit l'esprit de SHERPA ; il sert de référence dans nos expériences.
+
+\hypertarget{lattaquant-furtif}{%
+\subsection{L'attaquant furtif}\label{lattaquant-furtif}}
+
+Pour tester cette défense, nous construisons un client malveillant qui la connaît. Il poursuit deux buts à la fois : empoisonner le modèle, par exemple en apprenant à classer ses attaques comme du trafic bénin, et garder des explications proches de celles du modèle global qu'il reçoit. Sa fonction de perte combine ces deux objectifs :
+
+\[
+\mathcal{L}_{furtif} = \mathcal{L}_{empoisonnement}(w) + \lambda \, \left\| \, a(w) - a(w^{t}) \, \right\|_2^2
+\]
+
+où a(w) est une signature d'attribution différentiable, calculée sur chaque lot de données de l'attaquant : pour chaque flux et chaque caractéristique, la baisse de probabilité de la vraie classe quand on remplace cette caractéristique par sa moyenne (attribution par occultation, une approximation au premier ordre de SHAP), puis la moyenne des valeurs absolues par classe, comme pour la signature du serveur. Ici, \[w^t\] le modèle global reçu et λ le poids du camouflage. Plus λ est grand, plus l'attaquant est discret, mais moins son empoisonnement est efficace. Faire varier λ permet de tracer ce compromis.
+
+\hypertarget{signal-2-la-direction-de-la-mise-uxe0-jour}{%
+\subsection{Signal 2 : la direction de la mise à jour}\label{signal-2-la-direction-de-la-mise-uxe0-jour}}
+
+Un attaquant peut imiter des explications, mais il doit quand même pousser le modèle dans une mauvaise direction pour l'empoisonner. Le serveur entraîne donc lui-même le modèle global quelques pas sur \(D_{\text{ref}}\), ce qui donne une mise à jour de confiance \(\Delta_{\text{ref}}\), comme dans FLTrust. Il compare chaque mise à jour client \(\Delta_k\) à cette référence :
+
+\[
+d_k^{UPD} = 1 - \cos\left( \Delta_k , \Delta_{ref} \right)
+\]
+
+Une mise à jour honnête va globalement dans le même sens que \(\Delta_{\text{ref}}\) ; une mise à jour empoisonnée s'en écarte.
+
+\hypertarget{le-score-hybride-et-la-ruxe8gle-de-filtrage}{%
+\subsection{Le score hybride et la règle de filtrage}\label{le-score-hybride-et-la-ruxe8gle-de-filtrage}}
+
+Les deux distances n'ont pas la même échelle. Le serveur les normalise par un z-score robuste, fondé sur la médiane et l'écart absolu médian (MAD), puis les combine :
+
+\[
+s_k = \alpha \, z\left(d_k^{XAI}\right) + (1 - \alpha) \, z\left(d_k^{UPD}\right)
+\]
+
+Un client dont le score \(s_k\) dépasse un seuil τ est exclu de l'agrégation de ce tour. Les clients retenus sont agrégés par FedAvg. Le paramètre α règle le poids des explications et τ la sévérité du filtre ; leurs valeurs sont données à la section 6.5.
+
+Notre hypothèse de départ est la suivante : pour échapper au score hybride, l'attaquant devrait à la fois imiter les explications et suivre la bonne direction de mise à jour, ce qui reviendrait à renoncer à empoisonner. La section 8.4 teste cette hypothèse.
+
+\hypertarget{duxe9roulement-dun-tour}{%
+\subsection{Déroulement d'un tour}\label{duxe9roulement-dun-tour}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Le serveur envoie le modèle global \[w^t\] aux K clients.
+\item
+  Chaque client l'entraîne sur ses données locales et renvoie \(w_k\) ; les clients malveillants appliquent leur attaque.
+\item
+  Le serveur calcule \(\Delta_{\text{ref}}\) sur \(D_{\text{ref}}\).
+\item
+  Pour chaque client, il calcule \(e_k\), puis \(d_k^{\text{XAI}}\) et \(d_k^{\text{UPD}}\).
+\item
+  Il normalise, calcule \(s_k\) et exclut les clients dont \(s_k\) dépasse τ.
+\item
+  Il agrège les clients restants par FedAvg et obtient \(w^{(t+1)}\).
+\item
+  Il conserve les signatures \(e_k\) : elles justifient chaque exclusion auprès de l'opérateur.
+\end{enumerate}
+
+\hypertarget{couxfbt-de-calcul}{%
+\subsection{Coût de calcul}\label{couxfbt-de-calcul}}
+
+Le surcoût est supporté par le serveur, pas par les sites MEC. Il est d'environ K calculs SHAP sur \(D_{\text{ref}}\) par tour, plus un court entraînement sur \(D_{\text{ref}}\). Avec 10 caractéristiques et un petit MLP, ce coût reste limité car \(D_{\text{ref}}\) est petit ; le temps mesuré est donné à la section 8.6.
+
+\hypertarget{volet-cuxf4tuxe9-client-duxe9tection-des-flux-adversariaux}{%
+\subsection{Volet côté client : détection des flux adversariaux}\label{volet-cuxf4tuxe9-client-duxe9tection-des-flux-adversariaux}}
+
+Le second niveau de défense protège le modèle une fois déployé sur les sites MEC, contre un attaquant qui modifie son trafic pour être classé « bénin » (attaque par évasion).
+
+\textbf{L'attaque.} Partant d'un flux d'attaque correctement détecté, l'attaquant cherche une petite perturbation qui fait passer le modèle global à la classe « bénin ». Nous utilisons la descente de gradient projetée (PGD), avec trois contraintes de réalisme :
+
+\begin{itemize}
+\tightlist
+\item
+  seules les 5 caractéristiques qu'un attaquant contrôle depuis sa machine sont modifiées : sHops et sTtl (via le TTL initial de ses paquets), AckDat (son délai d'acquittement), Max et SrcWin (sa fenêtre TCP) ; les autres dépendent de la victime ou du protocole ;
+\item
+  chaque modification reste dans un budget ε, exprimé en écarts-types de la caractéristique ;
+\item
+  le flux modifié reste dans les bornes observées à l'entraînement.
+\end{itemize}
+
+\textbf{L'attaquant adaptatif.} Comme côté serveur, une variante connaît le détecteur. Elle ajoute à son objectif une pénalité, de poids λ, qui rapproche les attributions du flux modifié pour la classe « bénin » (par occultation, en valeur absolue) de l'attribution moyenne du trafic bénin réel.
+
+\textbf{Le détecteur.} Pour chaque flux que le modèle classe « bénin », le site MEC calcule sa signature SHAP exacte pour cette classe : 10 valeurs, une par caractéristique. Il la compare aux signatures de son propre trafic bénin propre, par la distance moyenne aux 10 plus proches voisins. Un flux est signalé si cette distance dépasse le 95e centile observé sur des flux bénins de validation, ce qui vise environ 5 \% de fausses alertes. Le détecteur n'a besoin d'aucun exemple d'attaque pour être réglé.
+
+\textbf{Le détecteur de référence.} Pour savoir si SHAP apporte réellement quelque chose, nous appliquons exactement la même méthode aux 10 caractéristiques brutes du flux.
+
+\hypertarget{protocole-expuxe9rimental}{%
+\section{Protocole expérimental}\label{protocole-expuxe9rimental}}
+
+\hypertarget{le-jeu-de-donnuxe9es-5g-nidd}{%
+\subsection{Le jeu de données 5G-NIDD}\label{le-jeu-de-donnuxe9es-5g-nidd}}
+
+5G-NIDD (Samarakoon et al., 2022 ; Siriwardhana et al., 2025) a été collecté sur le réseau de test 5G (5GTN) de l'Université d'Oulu, en Finlande, en mode non autonome (NSA). Le trafic bénin et malveillant passe par \textbf{deux stations de base} pico Nokia. Les paquets ont été convertis en flux avec l'outil Argus. Nous utilisons le fichier \emph{Combined.csv}, qui regroupe tous les flux.
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Caractéristique
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Valeur
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Nombre total de flux & 1 215 890 \\
+Colonnes du fichier & 52, dont 3 étiquettes (Label, Attack Type, Attack Tool) \\
+Trafic bénin & Trafic de vrais terminaux mobiles (HTTP, HTTPS, SSH, SFTP, flux UDP) \\
+Déni de service & Inondations ICMP, UDP, SYN et HTTP ; DoS lent (Slowloris et Torshammer, regroupés sous « SlowrateDoS ») \\
+Balayage de ports & SYN scan, TCP connect scan, UDP scan \\
+Classes utilisées & 9 : bénin + 8 types d'attaques \\
+\end{longtable}
+\endgroup
+
+Le jeu est \textbf{fortement déséquilibré} : 477 737 flux bénins et 457 340 flux d'inondation UDP, contre seulement 1 155 flux d'inondation ICMP.
+
+\hypertarget{pruxe9traitement}{%
+\subsection{Prétraitement}\label{pruxe9traitement}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Retrait des colonnes de position.} Les colonnes \emph{Seq} et \emph{Offset} indiquent la position du flux dans le fichier de capture, pas une propriété du trafic. La section 8.1 montre qu'elles provoquent une fuite de données ; nous les retirons, ainsi que l'index et les étiquettes. Il reste 46 colonnes.
+\item
+  \textbf{Retrait des enregistrements contradictoires.} 632 391 flux (52 \%) ont exactement le même vecteur de caractéristiques qu'un flux d'une autre classe : 350 853 inondations UDP, 281 529 flux bénins et 9 balayages. Indiscernables, ils ne peuvent pas être appris ; nous les retirons. Il reste 583 499 flux.
+\item
+  \textbf{Sous-échantillonnage stratifié} : au plus 25 000 flux par classe, soit 166 868 flux. Les classes rares (ICMP, SYN flood) sont conservées en entier.
+\item
+  \textbf{Encodage} : le protocole et l'état de connexion sont encodés en variables binaires (one-hot) ; les valeurs manquantes d'Argus (par exemple, pas de réponse) sont remplacées par 0. On obtient 50 caractéristiques candidates.
+\item
+  \textbf{Transformation} : log(1 + x) pour toutes les variables positives dont les valeurs dépassent 1 (octets, paquets, débits, nombre de sauts, etc.), puis standardisation (moyenne 0, écart-type 1) calculée sur l'entraînement.
+\item
+  \textbf{Sélection de 10 caractéristiques} sur l'entraînement uniquement : classement par score F d'ANOVA, en écartant toute variable corrélée à plus de 0,90 avec une variable déjà retenue. Les 10 caractéristiques retenues sont : Proto=tcp, DstTCPBase, sHops, State=REQ, DstWin, AckDat, dMeanPktSz, sTtl, Max et SrcWin.
+\item
+  \textbf{Découpage stratifié} : 70 \% pour l'entraînement, 30 \% pour le test (50 061 flux). 1 \% de l'entraînement (1 169 flux) forme le jeu de référence \(D_{\text{ref}}\) du serveur ; les 115 638 flux restants sont répartis entre les clients.
+\end{enumerate}
+
+Comme contrôle, une forêt aléatoire entraînée sur ces 10 caractéristiques atteint un F1 macro de 98,29 \% sur le test : la sélection conserve l'essentiel de l'information.
+
+\hypertarget{ruxe9partition-entre-clients}{%
+\subsection{Répartition entre clients}\label{ruxe9partition-entre-clients}}
+
+Le fichier \emph{Combined.csv} n'indique pas la station de base de chaque flux. Nous simulons donc \textbf{10 clients} (sites MEC) en répartissant les données de chaque classe selon une loi de Dirichlet de paramètre β = 0,5. Cette valeur produit une forte hétérogénéité (cas non-IID) : les clients reçoivent des volumes très différents (de 4 308 à 16 241 flux pour la graine 0) et des proportions de classes très différentes.
+
+\hypertarget{scuxe9narios-dattaque}{%
+\subsection{Scénarios d'attaque}\label{scuxe9narios-dattaque}}
+
+Un client malveillant \textbf{inverse les étiquettes} : il réétiquette tous ses flux d'attaque comme « bénin » et cherche ainsi à rendre l'IDS aveugle.
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Expérience
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Clients malveillants
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Attaque
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Graines
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Exécutions
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1. Sans attaque & 0 & --- & 10 & 10 \\
+2. Attaque naïve & 1, 2 ou 3 sur 10 (10, 20 ou 30 \%) & Inversion d'étiquettes, 6 méthodes & 10 & 180 \\
+3. Attaquant furtif & 3 sur 10 (30 \%) & Inversion + camouflage, λ ∈ \{0,03 ; 0,1 ; 0,3 ; 1\}, SHAP et hybride & 10 & 80 \\
+4. Évasion côté client & --- & PGD, 5 configurations (section 6.8) & 10 & 50 \\
+\end{longtable}
+\endgroup
+
+Les clients malveillants sont tirés au hasard pour chaque graine. Pour l'attaquant furtif, nous avons retenu le cas le plus défavorable pour la défense, 30 \% de clients malveillants ; la valeur λ = 0 correspond à l'attaque naïve de l'expérience 2 avec 30 \% de clients malveillants (mêmes graines 0 à 9).
+
+\hypertarget{muxe9thodes-comparuxe9es}{%
+\subsection{Méthodes comparées}\label{muxe9thodes-comparuxe9es}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{FedAvg} : aucune défense, borne basse.
+\item
+  \textbf{Médiane} coordonnée par coordonnée (Yin et al., 2018).
+\item
+  \textbf{Krum} (Blanchard et al., 2017), avec f = 3 attaquants supposés.
+\item
+  \textbf{FLTrust} (Cao et al., 2021) : poids de confiance égal au cosinus positif entre chaque mise à jour et celle calculée par le serveur sur \(D_{\text{ref}}\).
+\item
+  \textbf{SHAP seul} : filtrage sur la seule distance entre signatures d'explication, dans l'esprit de SHERPA.
+\item
+  \textbf{Score hybride} : notre méthode, avec α = 0,5.
+\end{enumerate}
+
+Pour les deux méthodes à base de SHAP, un client est exclu si son score dépasse τ = 2,5, dans la limite de 4 clients exclus sur 10 par tour, pour que la majorité soit toujours agrégée. Le z-score robuste utilise un plancher de dispersion égal à 10 \% de la médiane, pour éviter les divisions par une valeur presque nulle.
+
+\hypertarget{muxe9triques}{%
+\subsection{Métriques}\label{muxe9triques}}
+
+\textbf{Qualité de détection du modèle global final}, sur le jeu de test :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{F1 macro} : moyenne non pondérée du F1 des 9 classes, adaptée au déséquilibre ;
+\item
+  \textbf{taux de détection} : part des flux d'attaque classés dans une classe d'attaque ;
+\item
+  \textbf{taux de faux positifs} : part des flux bénins classés comme attaque ;
+\item
+  \textbf{attaques non détectées} : part des flux d'attaque classés « bénin ». C'est le taux de succès de l'empoisonnement, puisque l'attaquant cherche à faire passer ses attaques pour du trafic bénin.
+\end{itemize}
+
+\textbf{Qualité du filtrage des clients}, moyennée sur les 20 tours :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{clients malveillants exclus} : part des clients malveillants exclus à chaque tour ;
+\item
+  \textbf{clients honnêtes exclus} : part des clients honnêtes exclus à tort à chaque tour.
+\end{itemize}
+
+\textbf{Coût} : durée d'une simulation complète de 20 tours.
+
+\hypertarget{choix-techniques}{%
+\subsection{Choix techniques}\label{choix-techniques}}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Élément
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Choix
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Code & Python, PyTorch, pandas et scikit-learn, dans un notebook Google Colab ; apprentissage fédéré simulé dans le notebook \\
+Modèle & MLP à 2 couches cachées (64 et 32 neurones), ReLU, sortie sur 9 classes \\
+Entraînement & 20 tours fédérés, 2 époques locales, Adam (taux 0,001), lots de 256, perte pondérée par classe (poids plafonné à 10) \\
+Valeurs SHAP & Valeurs de Shapley \textbf{exactes} (\(2^{10}\) = 1 024 coalitions), caractéristique absente remplacée par sa moyenne, sur 10 flux par classe de \(D_{\text{ref}}\) \\
+Attribution de l'attaquant furtif & Occultation : effet sur la probabilité de la vraie classe du remplacement de chaque caractéristique par sa moyenne \\
+Répétitions & 10 graines (0 à 9) par configuration ; moyenne ± demi-largeur de l'intervalle de confiance à 95 \% (loi de Student) \\
+Sauvegarde & Chaque résultat est écrit au fur et à mesure dans un fichier CSV sur Google Drive, ce qui permet de reprendre une série interrompue \\
+Machine & Google Colab, processeur seul, sans carte graphique \\
+\end{longtable}
+\endgroup
+
+Nous avons programmé nous-mêmes le calcul exact des valeurs de Shapley plutôt que d'utiliser une approximation. Le notebook vérifie leur exactitude (section 7.4) : pour chaque flux, la somme des 10 valeurs est égale, au dix-millième près, à la différence entre la probabilité prédite et la probabilité de référence (propriété d'efficacité des valeurs de Shapley).
+
+\hypertarget{protocole-du-volet-cuxf4tuxe9-client}{%
+\subsection{Protocole du volet côté client}\label{protocole-du-volet-cuxf4tuxe9-client}}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Élément
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Choix
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Modèle attaqué & Modèle global FedAvg, non-IID (β = 0,5), 20 tours, sans client malveillant, ré-entraîné pour chaque graine (F1 macro de 96,99 \% pour la graine 0) \\
+Flux attaqués & 2 000 flux d'attaque du jeu de test, correctement détectés, tirés au hasard \\
+Trafic bénin & 2 000 flux bénins de référence et 1 000 de validation (données des clients), 2 000 flux bénins de test \\
+Attaque PGD & 60 itérations, pas de 2,5 ε / 60 ; ε ∈ \{0,5 ; 1 ; 2\} écarts-types sans camouflage ; λ ∈ \{1 ; 10\} avec ε = 1 \\
+Répétitions & 10 graines par configuration, soit 50 exécutions \\
+\end{longtable}
+\endgroup
+
+\textbf{Métriques :}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{évasion} : part des flux modifiés que le modèle classe « bénin », sans détecteur ;
+\item
+  \textbf{taux de détection} : part de ces flux évasifs que le détecteur signale ;
+\item
+  \textbf{fausses alertes} : part des flux bénins de test signalés ;
+\item
+  \textbf{attaques résiduelles} : part des flux d'attaque modifiés qui passent à la fois le modèle et le détecteur, soit environ évasion × (1 - détection). C'est le taux de réussite final de l'attaquant.
+\end{itemize}
+
+\hypertarget{mise-en-ux153uvre}{%
+\section{Mise en œuvre}\label{mise-en-ux153uvre}}
+
+Ce chapitre explique comment la méthode et le protocole ont été programmés. Tout le code se trouve dans un seul notebook Google Colab, \texttt{IDS\_federe\_explicable\_5G.ipynb}, publié avec ses sorties dans le dépôt GitHub du projet. Les extraits ci-dessous viennent directement de ce notebook ; certains ont été raccourcis (lignes d'affichage retirées) pour la lisibilité.
+
+\hypertarget{organisation-du-notebook}{%
+\subsection{Organisation du notebook}\label{organisation-du-notebook}}
+
+Le notebook suit l'ordre du protocole. La figure 2 en donne la structure et le tableau suivant le rôle de chaque groupe de cellules.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.45cm and 0.5cm,
+  box/.style={draw, rounded corners=3pt, fill=#1, align=center, font=\footnotesize, minimum width=3.6cm, minimum height=0.95cm, inner sep=3pt},
+  box/.default={gray!8}, arr/.style={-{Stealth[length=2mm]}, thick, gray!70!black}]
+\node[box=blue!8] (a) {1. Données\\ lecture de Combined.csv,\\ fuite et contradictions};
+\node[box=blue!8, right=of a] (b) {2. Préparation\\ échantillonnage, encodage,\\ sélection de 10 caractéristiques};
+\node[box=blue!8, right=of b] (c) {3. Modèle\\ MLP 10-64-32-9,\\ entraînement, évaluation};
+\node[box=orange!12, below=of c] (d) {4. Fédéré\\ Dirichlet, FedAvg,\\ fonction \texttt{simulation}};
+\node[box=orange!12, left=of d] (e) {5. Défenses\\ médiane, Krum, FLTrust,\\ SHAP exact, score hybride};
+\node[box=orange!12, left=of e] (f) {6. Expériences serveur\\ 190 simulations,\\ attaquant furtif (80)};
+\node[box=green!10, below=of f] (g) {7. Volet client\\ PGD, détecteur kNN\\ sur signatures SHAP (50)};
+\node[box=green!10, right=of g] (h) {8. Analyses\\ fuite de données,\\ signatures des clients};
+\node[box=green!10, right=of h] (i) {9. Récapitulatif\\ 320 exécutions,\\ moyennes et IC à 95\,\%};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
+\draw[arr] (d) -- (e); \draw[arr] (e) -- (f); \draw[arr] (f) -- (g);
+\draw[arr] (g) -- (h); \draw[arr] (h) -- (i);
+\end{tikzpicture}
+\caption{Structure du notebook : les cellules suivent l'ordre du protocole, des données brutes au récapitulatif des 320 exécutions.}
+\label{fig:notebook}
+\end{figure}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Étape
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contenu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Durée sur Colab
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Données & Montage du Drive, lecture des 1 215 890 flux, retrait des colonnes de position, détection des enregistrements contradictoires & environ 1 min \\
+Préparation & Sous-échantillonnage, encodage, transformation logarithmique, découpages, sélection ANOVA & quelques secondes \\
+Modèle & Normalisation, tenseurs PyTorch, MLP, fonctions \texttt{entrainer} et \texttt{evaluer} & instantané \\
+Fédéré & Répartition de Dirichlet, test FedAvg sur 20 tours, fonction \texttt{simulation} & environ 30 s par simulation \\
+Défenses & Valeurs de Shapley exactes, signatures, filtrage SHAP et score hybride & environ 35 s par simulation \\
+Expériences serveur & 19 configurations × 10 graines (10, 20 et 30 \% d'attaquants), puis attaquant furtif : 4 valeurs de λ × 2 méthodes × 10 graines & environ 1 h 45, puis environ 2 h \\
+Volet client & Modèle fédéré, SHAP exact par flux, PGD, détecteur kNN, 5 configurations × 10 graines & environ 7 min \\
+Analyses & Forêt aléatoire avec et sans Seq/Offset, signatures des clients au dernier tour & environ 1,5 min \\
+Récapitulatif & Relecture des 3 fichiers CSV et calcul des moyennes et intervalles de confiance & instantané \\
+\end{longtable}
+\endgroup
+
+\hypertarget{pruxe9paration-des-donnuxe9es}{%
+\subsection{Préparation des données}\label{pruxe9paration-des-donnuxe9es}}
+
+\textbf{Repérer les enregistrements contradictoires.} Deux flux sont contradictoires s'ils ont exactement les mêmes 46 valeurs mais des étiquettes différentes. Comparer chaque flux à tous les autres serait trop long pour 1,2 million de flux. Nous calculons donc une « empreinte » (un hachage) de chaque flux : deux flux identiques ont la même empreinte. Il suffit ensuite de compter, pour chaque empreinte, le nombre d'étiquettes différentes.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{colonnes\_a\_retirer }\OperatorTok{=}\NormalTok{ [}\StringTok{"Unnamed: 0"}\NormalTok{, }\StringTok{"Seq"}\NormalTok{, }\StringTok{"Offset"}\NormalTok{, }\StringTok{"Label"}\NormalTok{, }\StringTok{"Attack Type"}\NormalTok{, }\StringTok{"Attack Tool"}\NormalTok{]}
+\NormalTok{X }\OperatorTok{=}\NormalTok{ df.drop(columns}\OperatorTok{=}\NormalTok{colonnes\_a\_retirer)}
+\NormalTok{y }\OperatorTok{=}\NormalTok{ df[}\StringTok{"Attack Type"}\NormalTok{]}
+\CommentTok{\# Une « empreinte » par flux, calculée à partir de ses 46 valeurs}
+\NormalTok{empreinte }\OperatorTok{=}\NormalTok{ pd.util.hash\_pandas\_object(X.astype(}\BuiltInTok{str}\NormalTok{), index}\OperatorTok{=}\VariableTok{False}\NormalTok{)}
+\CommentTok{\# Pour chaque empreinte, combien d\textquotesingle{}étiquettes différentes ?}
+\NormalTok{nb\_etiquettes }\OperatorTok{=}\NormalTok{ y.groupby(empreinte.values).nunique()}
+\NormalTok{contradictoire }\OperatorTok{=}\NormalTok{ empreinte.}\BuiltInTok{map}\NormalTok{(nb\_etiquettes).values }\OperatorTok{\textgreater{}} \DecValTok{1}
+\NormalTok{X\_propre, y\_propre }\OperatorTok{=}\NormalTok{ X[}\OperatorTok{\textasciitilde{}}\NormalTok{contradictoire], y[}\OperatorTok{\textasciitilde{}}\NormalTok{contradictoire]}
+\end{Highlighting}
+\end{Shaded}
+
+Cette cellule affiche 632 391 flux contradictoires et 583 499 flux restants. La conversion en texte (\texttt{astype(str)}) garantit que deux valeurs manquantes sont considérées comme égales, ce qui n'est pas le cas des valeurs flottantes manquantes (NaN) en Python.
+
+\textbf{Sélectionner les caractéristiques sans fuite.} La sélection est faite uniquement sur le jeu d'entraînement, pour que le jeu de test reste inconnu à toutes les étapes. Le score F d'ANOVA classe les caractéristiques par pouvoir discriminant ; on parcourt ce classement et on écarte toute caractéristique trop corrélée (plus de 0,90 en valeur absolue) à une caractéristique déjà retenue :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{F, \_ }\OperatorTok{=}\NormalTok{ f\_classif(X\_train, y\_train)}
+\NormalTok{ordre }\OperatorTok{=}\NormalTok{ np.argsort(}\OperatorTok{{-}}\NormalTok{np.nan\_to\_num(F))}
+\NormalTok{corr }\OperatorTok{=}\NormalTok{ np.corrcoef(X\_train.values.T)}
+\NormalTok{choisies }\OperatorTok{=}\NormalTok{ []}
+\ControlFlowTok{for}\NormalTok{ j }\KeywordTok{in}\NormalTok{ ordre:}
+    \ControlFlowTok{if} \BuiltInTok{all}\NormalTok{(}\BuiltInTok{abs}\NormalTok{(corr[j, k]) }\OperatorTok{\textless{}=} \FloatTok{0.90} \ControlFlowTok{for}\NormalTok{ k }\KeywordTok{in}\NormalTok{ choisies):}
+\NormalTok{        choisies.append(j)}
+    \ControlFlowTok{if} \BuiltInTok{len}\NormalTok{(choisies) }\OperatorTok{==} \DecValTok{10}\NormalTok{:}
+        \ControlFlowTok{break}
+\NormalTok{features }\OperatorTok{=}\NormalTok{ [Xn.columns[j] }\ControlFlowTok{for}\NormalTok{ j }\KeywordTok{in}\NormalTok{ choisies]}
+\end{Highlighting}
+\end{Shaded}
+
+La normalisation (moyenne et écart-type) est elle aussi calculée sur l'entraînement seulement, puis appliquée telle quelle aux clients, au jeu de référence du serveur et au jeu de test.
+
+\hypertarget{moduxe8le-et-apprentissage-fuxe9duxe9ruxe9}{%
+\subsection{Modèle et apprentissage fédéré}\label{moduxe8le-et-apprentissage-fuxe9duxe9ruxe9}}
+
+Le modèle est un perceptron multicouche à deux couches cachées. La perte est une entropie croisée pondérée par classe : une classe rare (ICMP) pèse plus qu'une classe fréquente, dans la limite d'un poids de 10 pour éviter qu'une poignée d'exemples domine l'apprentissage.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{def}\NormalTok{ nouveau\_modele():}
+    \ControlFlowTok{return}\NormalTok{ nn.Sequential(nn.Linear(}\DecValTok{10}\NormalTok{, }\DecValTok{64}\NormalTok{), nn.ReLU(),}
+\NormalTok{                         nn.Linear(}\DecValTok{64}\NormalTok{, }\DecValTok{32}\NormalTok{), nn.ReLU(),}
+\NormalTok{                         nn.Linear(}\DecValTok{32}\NormalTok{, }\DecValTok{9}\NormalTok{))}
+
+\NormalTok{comptes }\OperatorTok{=}\NormalTok{ torch.bincount(yc, minlength}\OperatorTok{=}\DecValTok{9}\NormalTok{).}\BuiltInTok{float}\NormalTok{()}
+\NormalTok{poids\_classes }\OperatorTok{=}\NormalTok{ torch.clamp(}\BuiltInTok{len}\NormalTok{(yc) }\OperatorTok{/}\NormalTok{ (}\DecValTok{9} \OperatorTok{*}\NormalTok{ comptes), }\BuiltInTok{max}\OperatorTok{=}\DecValTok{10}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{La répartition de Dirichlet.} Pour chaque classe, on mélange ses flux, on tire des proportions selon une loi de Dirichlet et on découpe la liste en 10 morceaux de ces tailles :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{def}\NormalTok{ repartir\_dirichlet(y, K}\OperatorTok{=}\DecValTok{10}\NormalTok{, beta}\OperatorTok{=}\FloatTok{0.5}\NormalTok{, graine}\OperatorTok{=}\DecValTok{0}\NormalTok{):}
+\NormalTok{    rng }\OperatorTok{=}\NormalTok{ np.random.default\_rng(graine)}
+\NormalTok{    parts }\OperatorTok{=}\NormalTok{ [[] }\ControlFlowTok{for}\NormalTok{ \_ }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(K)]}
+    \ControlFlowTok{for}\NormalTok{ c }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(}\DecValTok{9}\NormalTok{):}
+\NormalTok{        idx }\OperatorTok{=}\NormalTok{ rng.permutation(np.where(y.numpy() }\OperatorTok{==}\NormalTok{ c)[}\DecValTok{0}\NormalTok{])}
+\NormalTok{        prop }\OperatorTok{=}\NormalTok{ rng.dirichlet(np.full(K, beta))}
+\NormalTok{        coupes }\OperatorTok{=}\NormalTok{ (np.cumsum(prop) }\OperatorTok{*} \BuiltInTok{len}\NormalTok{(idx)).astype(}\BuiltInTok{int}\NormalTok{)[:}\OperatorTok{{-}}\DecValTok{1}\NormalTok{]}
+        \ControlFlowTok{for}\NormalTok{ k, morceau }\KeywordTok{in} \BuiltInTok{enumerate}\NormalTok{(np.split(idx, coupes)):}
+\NormalTok{            parts[k] }\OperatorTok{+=}\NormalTok{ morceau.tolist()}
+    \ControlFlowTok{return}\NormalTok{ [torch.tensor(p, dtype}\OperatorTok{=}\NormalTok{torch.}\BuiltInTok{long}\NormalTok{) }\ControlFlowTok{for}\NormalTok{ p }\KeywordTok{in}\NormalTok{ parts]}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Une seule fonction pour toutes les expériences.} La fonction \texttt{simulation} déroule 20 tours d'apprentissage fédéré pour une méthode d'agrégation, une proportion d'attaquants et une graine donnée. Les poids de chaque modèle sont mis bout à bout dans un vecteur (fonction \texttt{vecteur}), ce qui permet d'écrire toutes les agrégations comme des opérations sur une matrice W de taille 10 × 3 081 (une ligne par client, une colonne par paramètre du MLP). Le cœur de la boucle est le suivant :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{for}\NormalTok{ k, p }\KeywordTok{in} \BuiltInTok{enumerate}\NormalTok{(parts):}
+\NormalTok{    yk }\OperatorTok{=}\NormalTok{ yc[p].clone()}
+    \ControlFlowTok{if}\NormalTok{ k }\KeywordTok{in}\NormalTok{ malveillants:}
+\NormalTok{        yk[yk }\OperatorTok{!=} \DecValTok{0}\NormalTok{] }\OperatorTok{=} \DecValTok{0}                  \CommentTok{\# inversion d\textquotesingle{}étiquettes : attaques {-}\textgreater{} "Benign"}
+        \ControlFlowTok{if}\NormalTok{ lam }\OperatorTok{\textgreater{}} \DecValTok{0}\NormalTok{:                      }\CommentTok{\# attaquant furtif}
+\NormalTok{            W.append(vecteur(entrainer\_furtif(copy.deepcopy(g), Xc[p], yk, yc[p], lam)))}
+            \ControlFlowTok{continue}
+\NormalTok{    W.append(vecteur(entrainer(copy.deepcopy(g), Xc[p], yk)))}
+\NormalTok{W }\OperatorTok{=}\NormalTok{ torch.stack(W)}
+\ControlFlowTok{if}\NormalTok{ methode }\OperatorTok{==} \StringTok{"fedavg"}\NormalTok{:}
+\NormalTok{    nouveau }\OperatorTok{=}\NormalTok{ (W }\OperatorTok{*}\NormalTok{ (n }\OperatorTok{/}\NormalTok{ n.}\BuiltInTok{sum}\NormalTok{())[:, }\VariableTok{None}\NormalTok{]).}\BuiltInTok{sum}\NormalTok{(}\DecValTok{0}\NormalTok{)}
+\ControlFlowTok{elif}\NormalTok{ methode }\OperatorTok{==} \StringTok{"mediane"}\NormalTok{:}
+\NormalTok{    nouveau }\OperatorTok{=}\NormalTok{ W.median(}\DecValTok{0}\NormalTok{).values}
+\ControlFlowTok{elif}\NormalTok{ methode }\OperatorTok{==} \StringTok{"krum"}\NormalTok{:}
+\NormalTok{    D }\OperatorTok{=}\NormalTok{ torch.cdist(W }\OperatorTok{{-}}\NormalTok{ vg, W }\OperatorTok{{-}}\NormalTok{ vg) }\OperatorTok{**} \DecValTok{2}
+\NormalTok{    scores }\OperatorTok{=}\NormalTok{ torch.stack([torch.sort(D[i][torch.arange(K) }\OperatorTok{!=}\NormalTok{ i]).values[:K }\OperatorTok{{-}}\NormalTok{ f }\OperatorTok{{-}} \DecValTok{2}\NormalTok{].}\BuiltInTok{sum}\NormalTok{()}
+                          \ControlFlowTok{for}\NormalTok{ i }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(K)])}
+\NormalTok{    nouveau }\OperatorTok{=}\NormalTok{ W[}\BuiltInTok{int}\NormalTok{(torch.argmin(scores))]}
+\ControlFlowTok{elif}\NormalTok{ methode }\KeywordTok{in}\NormalTok{ (}\StringTok{"shap"}\NormalTok{, }\StringTok{"hybride"}\NormalTok{):}
+\NormalTok{    nouveau, exclus }\OperatorTok{=}\NormalTok{ filtre(g, W, n, methode)}
+\end{Highlighting}
+\end{Shaded}
+
+Les clients malveillants sont tirés avec le même générateur que la répartition, à partir de la graine : pour une graine donnée, toutes les méthodes affrontent exactement les mêmes clients malveillants et la même répartition des données. Les comparaisons entre méthodes sont donc appariées.
+
+\hypertarget{valeurs-de-shapley-exactes}{%
+\subsection{Valeurs de Shapley exactes}\label{valeurs-de-shapley-exactes}}
+
+Avec 10 caractéristiques, on peut énumérer les 1 024 coalitions. Chaque coalition est un vecteur de 0 et de 1 : 1 si la caractéristique est présente, 0 si elle est remplacée par sa moyenne (0 après normalisation). Multiplier un flux par ce vecteur donne directement le flux « avec seulement les caractéristiques de la coalition ». On évalue le modèle sur les 1 024 versions de chaque flux en un seul passage, puis on applique la formule de Shapley :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{M }\OperatorTok{=}\NormalTok{ torch.tensor(}\BuiltInTok{list}\NormalTok{(product([}\DecValTok{0}\NormalTok{, }\DecValTok{1}\NormalTok{], repeat}\OperatorTok{=}\NormalTok{d)), dtype}\OperatorTok{=}\NormalTok{torch.float32)  }\CommentTok{\# 1024 x 10}
+\NormalTok{taille }\OperatorTok{=}\NormalTok{ M.}\BuiltInTok{sum}\NormalTok{(}\DecValTok{1}\NormalTok{)}
+\NormalTok{poids\_shap }\OperatorTok{=}\NormalTok{ torch.tensor([factorial(}\BuiltInTok{int}\NormalTok{(s)) }\OperatorTok{*}\NormalTok{ factorial(d }\OperatorTok{{-}} \BuiltInTok{int}\NormalTok{(s) }\OperatorTok{{-}} \DecValTok{1}\NormalTok{) }\OperatorTok{/}\NormalTok{ factorial(d)}
+                           \ControlFlowTok{if}\NormalTok{ s }\OperatorTok{\textless{}}\NormalTok{ d }\ControlFlowTok{else} \FloatTok{0.0} \ControlFlowTok{for}\NormalTok{ s }\KeywordTok{in}\NormalTok{ taille])}
+
+\KeywordTok{def}\NormalTok{ valeurs\_shap(modele, X, y):}
+\NormalTok{    n }\OperatorTok{=} \BuiltInTok{len}\NormalTok{(X)}
+\NormalTok{    Z }\OperatorTok{=}\NormalTok{ (M[:, }\VariableTok{None}\NormalTok{, :] }\OperatorTok{*}\NormalTok{ X[}\VariableTok{None}\NormalTok{, :, :]).reshape(}\OperatorTok{{-}}\DecValTok{1}\NormalTok{, d)}
+    \ControlFlowTok{with}\NormalTok{ torch.no\_grad():}
+\NormalTok{        P }\OperatorTok{=}\NormalTok{ torch.softmax(modele(Z), }\DecValTok{1}\NormalTok{).reshape(}\BuiltInTok{len}\NormalTok{(M), n, }\OperatorTok{{-}}\DecValTok{1}\NormalTok{)}
+\NormalTok{    v }\OperatorTok{=}\NormalTok{ P[:, torch.arange(n), y]                  }\CommentTok{\# valeur de chaque coalition}
+\NormalTok{    phi }\OperatorTok{=}\NormalTok{ torch.zeros(n, d)}
+    \ControlFlowTok{for}\NormalTok{ i }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(d):}
+\NormalTok{        sans\_i }\OperatorTok{=}\NormalTok{ torch.where(M[:, i] }\OperatorTok{==} \DecValTok{0}\NormalTok{)[}\DecValTok{0}\NormalTok{]     }\CommentTok{\# coalitions sans la caractéristique i}
+\NormalTok{        avec\_i }\OperatorTok{=}\NormalTok{ sans\_i }\OperatorTok{+} \DecValTok{2} \OperatorTok{**}\NormalTok{ (d }\OperatorTok{{-}} \DecValTok{1} \OperatorTok{{-}}\NormalTok{ i)        }\CommentTok{\# les mêmes, avec i en plus}
+\NormalTok{        phi[:, i] }\OperatorTok{=}\NormalTok{ (poids\_shap[sans\_i][:, }\VariableTok{None}\NormalTok{] }\OperatorTok{*}\NormalTok{ (v[avec\_i] }\OperatorTok{{-}}\NormalTok{ v[sans\_i])).}\BuiltInTok{sum}\NormalTok{(}\DecValTok{0}\NormalTok{)}
+    \ControlFlowTok{return}\NormalTok{ phi}
+\end{Highlighting}
+\end{Shaded}
+
+L'astuce de la ligne \texttt{avec\_i\ =\ sans\_i\ +\ 2\ **\ (d\ -\ 1\ -\ i)} tient à l'ordre des coalitions produit par \texttt{product} : la caractéristique i correspond au bit de poids \(2^{d-1-i}\). Ajouter ce nombre à l'indice d'une coalition sans i donne l'indice de la même coalition avec i.
+
+\textbf{Vérification de l'exactitude.} La propriété d'efficacité (section 3.2) permet de vérifier le calcul : la somme des 10 valeurs de Shapley d'un flux doit être égale à la probabilité prédite moins la probabilité de référence (flux entièrement remplacé par la moyenne). Le notebook fait ce test sur cinq flux de test :
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Flux
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Somme des valeurs SHAP
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Probabilité prédite − probabilité de référence
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & −0,0904 & −0,0904 \\
+2 & 0,8415 & 0,8415 \\
+3 & −0,1585 & −0,1585 \\
+4 & −0,1535 & −0,1535 \\
+5 & 0,8415 & 0,8415 \\
+\end{longtable}
+\endgroup
+
+Les deux colonnes sont identiques au dix-millième près : les valeurs calculées sont bien les valeurs de Shapley exactes, et non une approximation.
+
+\textbf{La signature d'un modèle.} Le serveur calcule les valeurs SHAP de la vraie classe sur 10 flux par classe de son jeu de référence, puis la moyenne des valeurs absolues par classe. On obtient une matrice 9 × 10 (9 classes, 10 caractéristiques), aplatie en un vecteur de 90 valeurs :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{idx\_shap }\OperatorTok{=}\NormalTok{ torch.cat([torch.where(yr }\OperatorTok{==}\NormalTok{ c)[}\DecValTok{0}\NormalTok{][:}\DecValTok{10}\NormalTok{] }\ControlFlowTok{for}\NormalTok{ c }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(}\DecValTok{9}\NormalTok{)])}
+\NormalTok{Xs, ys }\OperatorTok{=}\NormalTok{ Xr[idx\_shap], yr[idx\_shap]}
+
+\KeywordTok{def}\NormalTok{ signature(modele):}
+\NormalTok{    phi }\OperatorTok{=}\NormalTok{ valeurs\_shap(modele, Xs, ys).}\BuiltInTok{abs}\NormalTok{()}
+    \ControlFlowTok{return}\NormalTok{ torch.stack([phi[ys }\OperatorTok{==}\NormalTok{ c].mean(}\DecValTok{0}\NormalTok{) }\ControlFlowTok{for}\NormalTok{ c }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(}\DecValTok{9}\NormalTok{)]).flatten()}
+\end{Highlighting}
+\end{Shaded}
+
+\hypertarget{filtrage-shap-et-score-hybride}{%
+\subsection{Filtrage SHAP et score hybride}\label{filtrage-shap-et-score-hybride}}
+
+La fonction \texttt{filtre\_shap} reçoit les 10 modèles des clients sous forme de vecteurs. Elle reconstruit chaque modèle, calcule sa signature, mesure sa distance à la signature médiane et transforme ces distances en z-scores robustes :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{def}\NormalTok{ z\_robuste(x):}
+\NormalTok{    med }\OperatorTok{=}\NormalTok{ x.median()}
+\NormalTok{    mad }\OperatorTok{=} \FloatTok{1.4826} \OperatorTok{*}\NormalTok{ (x }\OperatorTok{{-}}\NormalTok{ med).}\BuiltInTok{abs}\NormalTok{().median()}
+\NormalTok{    mad }\OperatorTok{=} \BuiltInTok{max}\NormalTok{(mad.item(), }\FloatTok{0.1} \OperatorTok{*} \BuiltInTok{abs}\NormalTok{(med.item()), }\FloatTok{1e{-}12}\NormalTok{)}
+    \ControlFlowTok{return}\NormalTok{ (x }\OperatorTok{{-}}\NormalTok{ med) }\OperatorTok{/}\NormalTok{ mad}
+
+\KeywordTok{def}\NormalTok{ filtre\_shap(g, W, n, methode, tau}\OperatorTok{=}\FloatTok{2.5}\NormalTok{, alpha}\OperatorTok{=}\FloatTok{0.5}\NormalTok{):}
+\NormalTok{    K }\OperatorTok{=} \BuiltInTok{len}\NormalTok{(W)}
+\NormalTok{    vg }\OperatorTok{=}\NormalTok{ vecteur(g)}
+\NormalTok{    S }\OperatorTok{=}\NormalTok{ torch.stack([signature(modele\_de(w)) }\ControlFlowTok{for}\NormalTok{ w }\KeywordTok{in}\NormalTok{ W])   }\CommentTok{\# 10 x 90}
+\NormalTok{    d\_xai }\OperatorTok{=}\NormalTok{ (S }\OperatorTok{{-}}\NormalTok{ S.median(}\DecValTok{0}\NormalTok{).values).norm(dim}\OperatorTok{=}\DecValTok{1}\NormalTok{)            }\CommentTok{\# signal 1 : explications}
+\NormalTok{    score }\OperatorTok{=}\NormalTok{ z\_robuste(d\_xai)}
+    \ControlFlowTok{if}\NormalTok{ methode }\OperatorTok{==} \StringTok{"hybride"}\NormalTok{:                                }\CommentTok{\# signal 2 : direction}
+\NormalTok{        d0 }\OperatorTok{=}\NormalTok{ vecteur(entrainer(copy.deepcopy(g), Xr, yr)) }\OperatorTok{{-}}\NormalTok{ vg}
+\NormalTok{        d\_upd }\OperatorTok{=} \DecValTok{1} \OperatorTok{{-}}\NormalTok{ Fn.cosine\_similarity(W }\OperatorTok{{-}}\NormalTok{ vg, d0[}\VariableTok{None}\NormalTok{], dim}\OperatorTok{=}\DecValTok{1}\NormalTok{)}
+\NormalTok{        score }\OperatorTok{=}\NormalTok{ alpha }\OperatorTok{*}\NormalTok{ score }\OperatorTok{+}\NormalTok{ (}\DecValTok{1} \OperatorTok{{-}}\NormalTok{ alpha) }\OperatorTok{*}\NormalTok{ z\_robuste(d\_upd)}
+\NormalTok{    ordre }\OperatorTok{=}\NormalTok{ torch.argsort(score, descending}\OperatorTok{=}\VariableTok{True}\NormalTok{)}
+\NormalTok{    exclus }\OperatorTok{=}\NormalTok{ [}\BuiltInTok{int}\NormalTok{(k) }\ControlFlowTok{for}\NormalTok{ k }\KeywordTok{in}\NormalTok{ ordre[:(K }\OperatorTok{{-}} \DecValTok{1}\NormalTok{) }\OperatorTok{//} \DecValTok{2}\NormalTok{] }\ControlFlowTok{if}\NormalTok{ score[k] }\OperatorTok{\textgreater{}}\NormalTok{ tau]}
+\NormalTok{    garde }\OperatorTok{=}\NormalTok{ [k }\ControlFlowTok{for}\NormalTok{ k }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(K) }\ControlFlowTok{if}\NormalTok{ k }\KeywordTok{not} \KeywordTok{in}\NormalTok{ exclus]}
+\NormalTok{    poids }\OperatorTok{=}\NormalTok{ n[garde] }\OperatorTok{/}\NormalTok{ n[garde].}\BuiltInTok{sum}\NormalTok{()}
+    \ControlFlowTok{return}\NormalTok{ (W[garde] }\OperatorTok{*}\NormalTok{ poids[:, }\VariableTok{None}\NormalTok{]).}\BuiltInTok{sum}\NormalTok{(}\DecValTok{0}\NormalTok{), exclus}
+\end{Highlighting}
+\end{Shaded}
+
+(Dans le notebook, la reconstruction du modèle \texttt{modele\_de(w)} est écrite en trois lignes : création d'un modèle vide puis chargement du vecteur.)
+
+Trois choix méritent d'être expliqués :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Le facteur 1,4826} rend l'écart absolu médian (MAD) comparable à un écart-type quand les données suivent une loi normale. Un z-score de 2,5 a donc le sens habituel d'une valeur « à 2,5 écarts-types ».
+\item
+  \textbf{Le plancher de 10 \% de la médiane} évite qu'une dispersion presque nulle (tous les clients honnêtes très semblables) transforme une petite différence en un z-score énorme.
+\item
+  \textbf{La limite de (K − 1) / 2 = 4 exclusions} garantit que la majorité des clients est toujours agrégée, même si les scores sont mal calibrés.
+\end{itemize}
+
+\hypertarget{attaquant-furtif}{%
+\subsection{Attaquant furtif}\label{attaquant-furtif}}
+
+L'attaquant furtif garde l'inversion d'étiquettes, mais ajoute à sa perte un terme qui rapproche ses attributions de celles du modèle global qu'il a reçu. L'attribution par occultation est différentiable : PyTorch peut donc calculer le gradient de ce terme et l'optimiser comme le reste de la perte.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{def}\NormalTok{ attribution\_occlusion(modele, X, y):}
+\NormalTok{    p }\OperatorTok{=}\NormalTok{ Fn.softmax(modele(X), }\DecValTok{1}\NormalTok{).gather(}\DecValTok{1}\NormalTok{, y[:, }\VariableTok{None}\NormalTok{]).squeeze(}\DecValTok{1}\NormalTok{)}
+\NormalTok{    A }\OperatorTok{=}\NormalTok{ []}
+    \ControlFlowTok{for}\NormalTok{ j }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(X.shape[}\DecValTok{1}\NormalTok{]):}
+\NormalTok{        Xj }\OperatorTok{=}\NormalTok{ X.clone()}
+\NormalTok{        Xj[:, j] }\OperatorTok{=} \DecValTok{0}                                  \CommentTok{\# caractéristique j {-}\textgreater{} moyenne}
+\NormalTok{        pj }\OperatorTok{=}\NormalTok{ Fn.softmax(modele(Xj), }\DecValTok{1}\NormalTok{).gather(}\DecValTok{1}\NormalTok{, y[:, }\VariableTok{None}\NormalTok{]).squeeze(}\DecValTok{1}\NormalTok{)}
+\NormalTok{        A.append(p }\OperatorTok{{-}}\NormalTok{ pj)}
+    \ControlFlowTok{return}\NormalTok{ torch.stack(A, }\DecValTok{1}\NormalTok{).}\BuiltInTok{abs}\NormalTok{()}
+
+\KeywordTok{def}\NormalTok{ entrainer\_furtif(modele, X, y\_faux, y\_vrai, lam, epoques}\OperatorTok{=}\DecValTok{2}\NormalTok{):}
+\NormalTok{    ref }\OperatorTok{=}\NormalTok{ copy.deepcopy(modele)                       }\CommentTok{\# modèle global = ce qu\textquotesingle{}il faut imiter}
+\NormalTok{    ...}
+\NormalTok{            loss }\OperatorTok{=}\NormalTok{ perte(modele(X[b]), y\_faux[b])               }\CommentTok{\# l\textquotesingle{}attaque}
+\NormalTok{            s }\OperatorTok{=}\NormalTok{ signature\_occ(modele, X[b], y\_vrai[b])}
+            \ControlFlowTok{with}\NormalTok{ torch.no\_grad():}
+\NormalTok{                s0 }\OperatorTok{=}\NormalTok{ signature\_occ(ref, X[b], y\_vrai[b])}
+\NormalTok{            loss }\OperatorTok{=}\NormalTok{ loss }\OperatorTok{+}\NormalTok{ lam }\OperatorTok{*}\NormalTok{ ((s }\OperatorTok{{-}}\NormalTok{ s0) }\OperatorTok{**} \DecValTok{2}\NormalTok{).}\BuiltInTok{sum}\NormalTok{()           }\CommentTok{\# le camouflage}
+\end{Highlighting}
+\end{Shaded}
+
+Les attributions sont calculées avec les \textbf{vraies} étiquettes : c'est ce que fait le serveur quand il calcule une signature sur son jeu de référence. L'attaquant cherche donc à ce que son modèle « explique » les vraies attaques comme le modèle global, tout en apprenant à les classer comme bénignes. C'est cette contradiction qui rend le camouflage coûteux (section 8.4).
+
+\hypertarget{volet-client-attaque-pgd-et-duxe9tecteur}{%
+\subsection{Volet client : attaque PGD et détecteur}\label{volet-client-attaque-pgd-et-duxe9tecteur}}
+
+\textbf{L'attaque.} Le masque limite la perturbation aux 5 caractéristiques contrôlables ; la projection garde la perturbation dans la boule de rayon ε et dans les bornes observées à l'entraînement :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{def}\NormalTok{ pgd(modele, X, eps, pas}\OperatorTok{=}\DecValTok{60}\NormalTok{, lam}\OperatorTok{=}\FloatTok{0.0}\NormalTok{, cible\_attr}\OperatorTok{=}\VariableTok{None}\NormalTok{):}
+\NormalTok{    alpha }\OperatorTok{=} \FloatTok{2.5} \OperatorTok{*}\NormalTok{ eps }\OperatorTok{/}\NormalTok{ pas}
+\NormalTok{    cible }\OperatorTok{=}\NormalTok{ torch.zeros(}\BuiltInTok{len}\NormalTok{(X), dtype}\OperatorTok{=}\NormalTok{torch.}\BuiltInTok{long}\NormalTok{)    }\CommentTok{\# classe visée : "Benign"}
+\NormalTok{    Xa }\OperatorTok{=}\NormalTok{ X.clone()}
+    \ControlFlowTok{for}\NormalTok{ \_ }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(pas):}
+\NormalTok{        Xa.requires\_grad\_(}\VariableTok{True}\NormalTok{)}
+\NormalTok{        loss }\OperatorTok{=}\NormalTok{ Fn.cross\_entropy(modele(Xa), cible)}
+        \ControlFlowTok{if}\NormalTok{ lam }\OperatorTok{\textgreater{}} \DecValTok{0}\NormalTok{:                                  }\CommentTok{\# attaquant adaptatif}
+\NormalTok{            A }\OperatorTok{=}\NormalTok{ attribution\_occlusion(modele, Xa, cible)}
+\NormalTok{            loss }\OperatorTok{=}\NormalTok{ loss }\OperatorTok{+}\NormalTok{ lam }\OperatorTok{*}\NormalTok{ ((A }\OperatorTok{{-}}\NormalTok{ cible\_attr) }\OperatorTok{**} \DecValTok{2}\NormalTok{).}\BuiltInTok{sum}\NormalTok{(}\DecValTok{1}\NormalTok{).mean()}
+\NormalTok{        grad, }\OperatorTok{=}\NormalTok{ torch.autograd.grad(loss, Xa)}
+        \ControlFlowTok{with}\NormalTok{ torch.no\_grad():}
+\NormalTok{            Xa }\OperatorTok{=}\NormalTok{ Xa }\OperatorTok{{-}}\NormalTok{ alpha }\OperatorTok{*}\NormalTok{ grad.sign() }\OperatorTok{*}\NormalTok{ masque}
+\NormalTok{            Xa }\OperatorTok{=}\NormalTok{ X }\OperatorTok{+}\NormalTok{ (Xa }\OperatorTok{{-}}\NormalTok{ X).clamp(}\OperatorTok{{-}}\NormalTok{eps, eps)}
+\NormalTok{            Xa }\OperatorTok{=}\NormalTok{ torch.}\BuiltInTok{max}\NormalTok{(torch.}\BuiltInTok{min}\NormalTok{(Xa, haut), bas)}
+    \ControlFlowTok{return}\NormalTok{ Xa.detach()}
+\end{Highlighting}
+\end{Shaded}
+
+Le pas de 2,5 ε / 60 suit une règle courante pour PGD (Madry et al., 2018) : la somme des pas vaut 2,5 fois ε, ce qui permet d'atteindre le bord de la boule en moins de la moitié des itérations tout en l'explorant finement.
+
+\textbf{Le détecteur.} Le détecteur ne connaît que du trafic bénin. Il mesure, pour chaque flux, la distance moyenne à ses 10 plus proches voisins parmi 2 000 flux bénins de référence, et fixe le seuil d'alerte au 95ᵉ centile de ces distances sur 1 000 autres flux bénins :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{def}\NormalTok{ detecteur(ref, val, k}\OperatorTok{=}\DecValTok{10}\NormalTok{):}
+\NormalTok{    knn }\OperatorTok{=}\NormalTok{ NearestNeighbors(n\_neighbors}\OperatorTok{=}\NormalTok{k).fit(ref.numpy())}
+\NormalTok{    score }\OperatorTok{=} \KeywordTok{lambda}\NormalTok{ Z: knn.kneighbors(Z.numpy())[}\DecValTok{0}\NormalTok{].mean(}\DecValTok{1}\NormalTok{)}
+\NormalTok{    seuil }\OperatorTok{=}\NormalTok{ np.percentile(score(val), }\DecValTok{95}\NormalTok{)}
+    \ControlFlowTok{return} \KeywordTok{lambda}\NormalTok{ Z: score(Z) }\OperatorTok{\textgreater{}}\NormalTok{ seuil}
+
+\NormalTok{det\_shap }\OperatorTok{=}\NormalTok{ detecteur(shap\_exact(g, Xc[ref\_idx]), shap\_exact(g, Xc[val\_idx]))}
+\NormalTok{det\_brut }\OperatorTok{=}\NormalTok{ detecteur(Xc[ref\_idx], Xc[val\_idx])}
+\end{Highlighting}
+\end{Shaded}
+
+Le même code sert aux deux détecteurs : seule change la représentation des flux, soit leurs 10 valeurs SHAP pour la classe « bénin », soit leurs 10 caractéristiques normalisées. La comparaison est donc équitable.
+
+\hypertarget{reproductibilituxe9-et-sauvegarde-des-ruxe9sultats}{%
+\subsection{Reproductibilité et sauvegarde des résultats}\label{reproductibilituxe9-et-sauvegarde-des-ruxe9sultats}}
+
+Trois précautions rendent les expériences reproductibles et robustes aux coupures de Colab :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Des graines fixées.} Chaque simulation fixe la graine de PyTorch et celle de NumPy à partir de son numéro. Relancer la même configuration redonne les mêmes clients malveillants, la même répartition et les mêmes résultats : en relançant entièrement le notebook, nous avons retrouvé exactement les mêmes valeurs (par exemple, une importance totale divisée par 15,7 et les mêmes distances 1,436 à 1,473 pour les clients malveillants).
+\item
+  \textbf{Une sauvegarde après chaque simulation.} Chaque résultat est ajouté à un fichier CSV sur Google Drive dès qu'il est calculé. Une session Colab peut s'interrompre (inactivité, limite de temps) : les résultats déjà obtenus ne sont pas perdus.
+\item
+  \textbf{Une reprise automatique.} Au démarrage, chaque boucle relit le fichier CSV et saute les configurations déjà calculées :
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{lignes }\OperatorTok{=}\NormalTok{ pd.read\_csv(fichier).to\_dict(}\StringTok{"records"}\NormalTok{) }\ControlFlowTok{if}\NormalTok{ os.path.exists(fichier) }\ControlFlowTok{else}\NormalTok{ []}
+\NormalTok{deja }\OperatorTok{=}\NormalTok{ \{(l[}\StringTok{"methode"}\NormalTok{], l[}\StringTok{"frac"}\NormalTok{], l[}\StringTok{"graine"}\NormalTok{]) }\ControlFlowTok{for}\NormalTok{ l }\KeywordTok{in}\NormalTok{ lignes\}}
+\ControlFlowTok{for}\NormalTok{ graine }\KeywordTok{in} \BuiltInTok{range}\NormalTok{(}\DecValTok{10}\NormalTok{):}
+    \ControlFlowTok{for}\NormalTok{ m, frac }\KeywordTok{in}\NormalTok{ configs:}
+        \ControlFlowTok{if}\NormalTok{ (m, frac, graine) }\KeywordTok{in}\NormalTok{ deja:}
+            \ControlFlowTok{continue}                      \CommentTok{\# déjà calculé : on saute}
+\NormalTok{        r, malv, hist }\OperatorTok{=}\NormalTok{ simulation(m, frac}\OperatorTok{=}\NormalTok{frac, graine}\OperatorTok{=}\NormalTok{graine, filtre}\OperatorTok{=}\NormalTok{filtre\_shap)}
+\NormalTok{        ...}
+\NormalTok{        lignes.append(r)}
+\NormalTok{        pd.DataFrame(lignes).to\_csv(fichier, index}\OperatorTok{=}\VariableTok{False}\NormalTok{)   }\CommentTok{\# sauvegarde à chaque résultat}
+\end{Highlighting}
+\end{Shaded}
+
+Les intervalles de confiance sont calculés par une petite fonction qui applique la loi de Student au nombre de graines disponibles :
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{def}\NormalTok{ ic95(x):}
+\NormalTok{    x }\OperatorTok{=}\NormalTok{ x.dropna()}
+    \ControlFlowTok{return}\NormalTok{ stats.t.ppf(}\FloatTok{0.975}\NormalTok{, }\BuiltInTok{len}\NormalTok{(x) }\OperatorTok{{-}} \DecValTok{1}\NormalTok{) }\OperatorTok{*}\NormalTok{ x.std(ddof}\OperatorTok{=}\DecValTok{1}\NormalTok{) }\OperatorTok{/}\NormalTok{ np.sqrt(}\BuiltInTok{len}\NormalTok{(x))}
+\end{Highlighting}
+\end{Shaded}
+
+Les trois fichiers de résultats (\texttt{resultats\_serveur.csv}, \texttt{resultats\_furtif.csv} et \texttt{resultats\_client.csv}) sont publiés dans le dépôt GitHub avec le notebook ; l'annexe B reproduit leur contenu.
+
+\hypertarget{ruxe9sultats}{%
+\section{Résultats}\label{ruxe9sultats}}
+
+Toutes les valeurs de cette section sont produites par le notebook joint. Sauf mention contraire, ce sont des moyennes sur 10 graines, suivies de la demi-largeur de l'intervalle de confiance à 95 \% (« ± »), mesurées sur les 50 061 flux de test. Deux méthodes dont les intervalles se chevauchent largement ne peuvent pas être départagées.
+
+\hypertarget{un-constat-pruxe9alable-une-fuite-de-donnuxe9es-dans-5g-nidd}{%
+\subsection{Un constat préalable : une fuite de données dans 5G-NIDD}\label{un-constat-pruxe9alable-une-fuite-de-donnuxe9es-dans-5g-nidd}}
+
+Avant toute expérience fédérée, nous avons vérifié ce que le jeu de données permet réellement d'apprendre. Nous avons entraîné une forêt aléatoire (100 arbres) sur un échantillon plafonné à 25 000 flux par classe, avec le même découpage 70/30.
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Données utilisées
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+F1 macro (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Exactitude (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Flux bénins classés comme attaque (\%)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Toutes les caractéristiques, avec Seq et Offset & 99,85 & 99,84 & 0,03 \\
+Toutes les caractéristiques, sans Seq ni Offset & 92,81 & 90,52 & 44,53 \\
+Après retrait des enregistrements contradictoires, 10 caractéristiques retenues & 98,29 & 98,39 & 0,04 \\
+\end{longtable}
+\endgroup
+
+Deux faits ressortent :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Les colonnes Seq et Offset suffisent à obtenir des scores quasi parfaits.} Elles décrivent l'ordre et la position des flux dans la capture, et donc indirectement la période où chaque attaque a été jouée. Un modèle qui les utilise reconnaît le moment de l'enregistrement, pas le comportement du trafic : c'est une fuite de données.
+\item
+  \textbf{Sans ces colonnes, une grande partie du trafic bénin est indiscernable de l'inondation UDP.} 52 \% des flux du fichier (632 391) partagent exactement leur vecteur de caractéristiques avec un flux d'une autre classe, dont 281 529 flux bénins. Le trafic bénin comprend en effet beaucoup de flux UDP courts, identiques, au niveau des statistiques Argus, à ceux de l'outil d'inondation.
+\end{itemize}
+
+Ce constat justifie notre prétraitement (section 6.2). Il invite aussi à la prudence face aux exactitudes de 99 \% souvent rapportées sur ce jeu de données : il faut vérifier que ces colonnes ont bien été exclues.
+
+\hypertarget{performances-sans-attaque}{%
+\subsection{Performances sans attaque}\label{performances-sans-attaque}}
+
+Sans client malveillant, l'apprentissage fédéré (FedAvg, 10 clients non-IID) atteint un F1 macro de \textbf{96,50 ± 0,38 \%} et détecte \textbf{99,56 ± 0,16 \%} des flux d'attaque ; seuls \textbf{0,44 ± 0,16 \%} des flux d'attaque sont classés « bénin ». Cette dernière valeur sert de référence pour la colonne « Attaques non détectées » de la suite.
+
+Le taux de faux positifs est en revanche très variable : \textbf{3,55 ± 4,35 \%}. Huit graines sur dix restent entre 0,3 et 1,4 \%, mais deux (les graines 5 et 8) montent à 13,9 \% et 16,1 \%. Pour ces deux répartitions des données entre clients, l'entraînement fédéré lui-même devient instable, avant toute attaque et toute défense. Cette instabilité se retrouve dans les méthodes à base de SHAP (section 8.3).
+
+\hypertarget{sec:naive}{%
+\subsection{Attaque naïve par inversion d'étiquettes}\label{sec:naive}}
+
+Trois clients sur dix sont malveillants (30 \%).
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Méthode
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+F1 macro (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Détection (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Faux positifs (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Attaques non détectées (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Clients malveillants exclus (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Clients honnêtes exclus (\%)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+FedAvg, sans attaque (référence) & 96,50 ± 0,38 & 99,56 ± 0,16 & 3,55 ± 4,35 & 0,44 ± 0,16 & sans objet & sans objet \\
+FedAvg & 92,81 ± 2,23 & 93,38 ± 3,95 & 0,68 ± 0,39 & 6,62 ± 3,95 & sans objet & sans objet \\
+Médiane & 95,24 ± 1,45 & 97,83 ± 1,69 & 0,74 ± 0,39 & 2,17 ± 1,69 & sans objet & sans objet \\
+Krum & 73,09 ± 20,05 & 86,27 ± 22,23 & 12,74 ± 5,78 & 13,73 ± 22,23 & sans objet & sans objet \\
+FLTrust & 86,86 ± 1,43 & 99,91 ± 0,12 & 24,80 ± 3,92 & 0,09 ± 0,12 & sans objet & sans objet \\
+SHAP seul & 94,94 ± 1,47 & 99,09 ± 1,11 & 6,12 ± 5,91 & 0,92 ± 1,11 & 59,83 ± 16,45 & 7,50 ± 7,39 \\
+Score hybride & 95,27 ± 1,34 & 99,22 ± 0,81 & 5,44 ± 5,63 & 0,78 ± 0,81 & 78,33 ± 16,65 & 1,21 ± 1,43 \\
+\end{longtable}
+\endgroup
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Sans défense, l'empoisonnement fonctionne.} FedAvg laisse passer 6,62 ± 3,95 \% des attaques, quinze fois plus que sans attaque, et son F1 macro chute de 96,50 \% à 92,81 \%.
+\item
+  \textbf{Le filtrage SHAP neutralise l'essentiel de l'attaque.} Les attaques non détectées retombent à 0,92 \% avec SHAP seul et à 0,78 \% avec le score hybride, près de la référence (0,44 \%).
+\item
+  \textbf{Le score hybride est le filtre le plus fiable.} Il exclut 78 \% des clients malveillants pour seulement 1,2 \% de clients honnêtes, contre 60 \% et 7,5 \% pour SHAP seul. L'écart sur les clients honnêtes est net : pour les graines 3 et 9, SHAP seul exclut à tort 20 \% et 31 \% des clients honnêtes, contre 6 \% et 1 \% pour le score hybride. Le second signal (direction de la mise à jour) corrige donc les fausses alarmes du premier.
+\item
+  \textbf{En F1, le score hybride et la médiane sont à égalité} (95,27 \% et 95,24 \%, intervalles qui se chevauchent). La médiane laisse passer davantage d'attaques (2,17 \%) mais produit moins de faux positifs (0,74 \%). L'intérêt du score hybride est ailleurs : il désigne les clients suspects et peut justifier chaque exclusion par leur signature SHAP, ce que la médiane ne permet pas.
+\item
+  \textbf{Krum et FLTrust ne conviennent pas à ce cas.} Krum, qui ne retient qu'un client par tour, est instable : à 30 \% d'attaquants, il s'effondre pour la graine 3 (F1 de 2,9 \%, toutes les attaques classées « bénin ») et descend à environ 60 \% pour les graines 7 et 8. FLTrust bloque l'attaque (0,09 \%) mais classe 24,8 \% du trafic bénin comme attaque, ce qui le rend inutilisable pour un IDS.
+\end{itemize}
+
+Les résultats de chaque graine sont donnés en annexe B.1. Les figures C.1 à C.3 de l'annexe C les représentent : elles montrent en particulier l'instabilité de Krum et le fait que le score hybride exclut davantage de clients malveillants que SHAP seul pour 9 graines sur 10.
+
+\textbf{Exclure un client, c'est aussi perdre ses données honnêtes.} Les faux positifs des filtres SHAP (environ 5 à 6 \%) viennent de deux sources. La première est l'instabilité déjà observée sans attaque (graines 5 et 8). La seconde apparaît avec la graine 0 : les trois clients malveillants (5, 6 et 9) détiennent à eux seuls 59,8 \% de tout le trafic bénin des clients (32,8 \%, 24,2 \% et 2,8 \%). Les filtres les excluent correctement (85 \% et 93 \% des tours, aucun client honnête exclu), mais le modèle global perd alors la majorité des exemples bénins et classe 13 \% du trafic bénin comme attaque. Ce cas montre une limite propre au filtrage de clients : un attaquant qui détient une part importante d'une classe la retire du modèle en se faisant exclure.
+
+\textbf{Effet de la proportion d'attaquants.} Nous avons répété l'expérience avec 1 et 2 clients malveillants sur 10 (10 \% et 20 \%). Le tableau ci-dessous donne les principaux résultats ; le tableau précédent correspond à 30 \%.
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Méthode
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Part d'attaquants
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+F1 macro (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Attaques non détectées (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Clients malveillants exclus (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Clients honnêtes exclus (\%)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+FedAvg & 10 \% & 96,42 ± 0,27 & 0,85 ± 0,24 & sans objet & sans objet \\
+FedAvg & 20 \% & 94,00 ± 3,43 & 2,81 ± 3,33 & sans objet & sans objet \\
+Médiane & 10 \% & 96,40 ± 0,31 & 0,53 ± 0,12 & sans objet & sans objet \\
+Médiane & 20 \% & 96,58 ± 0,14 & 0,65 ± 0,12 & sans objet & sans objet \\
+Krum & 10 \% & 94,43 ± 2,37 & 0,53 ± 0,37 & sans objet & sans objet \\
+Krum & 20 \% & 93,55 ± 2,92 & 0,55 ± 0,39 & sans objet & sans objet \\
+FLTrust & 10 \% & 86,20 ± 1,38 & 0,12 ± 0,18 & sans objet & sans objet \\
+FLTrust & 20 \% & 87,82 ± 2,02 & 0,03 ± 0,02 & sans objet & sans objet \\
+SHAP seul & 10 \% & 96,33 ± 0,47 & 0,45 ± 0,16 & 90,00 ± 3,37 & 5,00 ± 2,89 \\
+SHAP seul & 20 \% & 95,03 ± 3,01 & 0,39 ± 0,19 & 86,50 ± 2,94 & 3,44 ± 1,80 \\
+Score hybride & 10 \% & 96,44 ± 0,44 & 0,45 ± 0,16 & 97,00 ± 1,85 & 2,28 ± 1,72 \\
+Score hybride & 20 \% & 95,16 ± 2,95 & 0,44 ± 0,16 & 96,50 ± 1,73 & 1,06 ± 0,92 \\
+\end{longtable}
+\endgroup
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{L'attaque gagne en force avec le nombre d'attaquants.} Sans défense, les attaques non détectées passent de 0,85 \% (10 \%) à 2,81 \% (20 \%) puis 6,62 \% (30 \%).
+\item
+  \textbf{Jusqu'à 20 \% d'attaquants, les deux filtres SHAP restent au niveau sans attaque} (0,39 à 0,45 \%, contre 0,44 \% de référence). Le score hybride exclut alors 97 \% des clients malveillants pour 1 à 2 \% de clients honnêtes. Les filtres ne faiblissent qu'à 30 \%.
+\item
+  \textbf{Krum dépend fortement du nombre d'attaquants.} Il résiste à 10 et 20 \% (0,53 et 0,55 \% d'attaques non détectées), mais s'effondre à 30 \%. FLTrust, lui, classe environ 25 \% du trafic bénin comme attaque quelle que soit la proportion d'attaquants.
+\item
+  Avec 20 \% d'attaquants, la graine 7 fait chuter le F1 macro à environ 83 \% pour FedAvg, SHAP et le score hybride. Les attaques non détectées et les faux positifs restent pourtant faibles : la perte vient d'une confusion entre classes d'attaque, ce qui explique les intervalles plus larges à 20 \%.
+\end{itemize}
+
+\hypertarget{attaquant-furtif-1}{%
+\subsection{Attaquant furtif}\label{attaquant-furtif-1}}
+
+Trois clients sur dix sont malveillants et ajoutent à leur perte le terme de camouflage de la section 5.4, avec un poids λ croissant. Cette expérience porte sur 10 graines (0 à 9) ; λ = 0 correspond à l'attaque naïve à 30 \% pour ces mêmes graines.
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Méthode
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+λ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+F1 macro (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Attaques non détectées (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Clients malveillants exclus (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Clients honnêtes exclus (\%)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+SHAP seul & 0 (naïf) & 94,94 ± 1,47 & 0,92 ± 1,11 & 59,83 ± 16,45 & 7,50 ± 7,39 \\
+SHAP seul & 0,03 & 95,00 ± 1,41 & 0,89 ± 1,05 & 57,50 ± 19,81 & 7,43 ± 7,37 \\
+SHAP seul & 0,1 & 94,96 ± 1,52 & 1,18 ± 1,69 & 55,17 ± 18,23 & 7,57 ± 7,30 \\
+SHAP seul & 0,3 & 94,88 ± 1,67 & 0,96 ± 0,98 & 27,67 ± 16,49 & 8,07 ± 6,75 \\
+SHAP seul & 1 & 94,99 ± 1,79 & 0,45 ± 0,26 & 10,17 ± 11,81 & 7,57 ± 4,30 \\
+Score hybride & 0 (naïf) & 95,27 ± 1,34 & 0,78 ± 0,81 & 78,33 ± 16,65 & 1,21 ± 1,43 \\
+Score hybride & 0,03 & 95,52 ± 1,39 & 0,50 ± 0,21 & 76,00 ± 17,74 & 1,07 ± 1,58 \\
+Score hybride & 0,1 & 95,23 ± 1,54 & 1,43 ± 1,51 & 69,50 ± 20,02 & 1,07 ± 1,58 \\
+Score hybride & 0,3 & 95,30 ± 1,62 & 0,74 ± 0,38 & 46,34 ± 22,90 & 1,00 ± 1,58 \\
+Score hybride & 1 & 95,35 ± 1,82 & 0,52 ± 0,25 & 24,00 ± 16,36 & 0,57 ± 0,53 \\
+\end{longtable}
+\endgroup
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2, vertical sep=2.1cm},
+  width=0.95\textwidth, height=5.4cm, xmin=-0.35, xmax=4.35,
+  xtick={0,...,4}, xticklabels={naïf (0),{0{,}03},{0{,}1},{0{,}3},1},
+  ymajorgrids, grid style={gray!20}, tick label style={font=\footnotesize}, label style={font=\small},
+  legend style={draw=none, fill=none, font=\footnotesize, at={(0.5,1.03)}, anchor=south},
+  /pgf/number format/use comma]
+\nextgroupplot[ylabel={Clients malveillants exclus (\%)}, ymin=0, ymax=100, legend columns=2]
+\addplot+[blue!70!black, very thick, mark=*, mark options={fill=blue!70!black}] coordinates {(0,59.83) (1,57.50) (2,55.17) (3,27.67) (4,10.17)};
+\addlegendentry{SHAP seul}
+\addplot+[red!70!black, thick, dashed, mark=square*, mark options={solid, fill=red!70!black}] coordinates {(0,78.33) (1,76.00) (2,69.50) (3,46.34) (4,24.00)};
+\addlegendentry{Score hybride}
+\nextgroupplot[ylabel={Attaques non détectées (\%)}, ymin=0, ymax=8, legend columns=2,
+  xlabel={$\lambda$ : poids du camouflage dans la perte de l'attaquant}]
+\addplot+[blue!70!black, very thick, mark=*, mark options={fill=blue!70!black}] coordinates {(0,0.92) (1,0.89) (2,1.18) (3,0.96) (4,0.45)};
+\addlegendentry{SHAP seul}
+\addplot+[red!70!black, thick, dashed, mark=square*, mark options={solid, fill=red!70!black}] coordinates {(0,0.78) (1,0.50) (2,1.43) (3,0.74) (4,0.52)};
+\addlegendentry{Score hybride}
+\addplot[gray, thick, dashdotted, domain=-0.35:4.35, samples=2] {6.62};
+\addlegendentry{FedAvg, attaque naïve (6,62 \%)}
+\addplot[black, dotted, thick, domain=-0.35:4.35, samples=2] {0.44};
+\addlegendentry{Sans attaque (0,44 \%)}
+\end{groupplot}
+\end{tikzpicture}
+\caption{Expérience 3 : le camouflage trompe les deux filtres (en haut), mais l'attaque perd alors son effet (en bas). 30 \% de clients malveillants, non-IID ($\beta = 0{,}5$), moyenne sur 10 graines ; les intervalles de confiance sont donnés dans le tableau.}
+\label{fig:furtif}
+\end{figure}
+
+La figure se lit en deux temps :
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Le camouflage trompe les deux filtres.} Plus λ augmente, moins les attaquants sont exclus : de 60 \% à 10 \% pour SHAP seul, de 78 \% à 24 \% pour le score hybride. Un attaquant qui connaît la défense peut donc échapper au filtrage fondé sur les explications. Le score hybride exclut un peu plus d'attaquants que SHAP seul pour chaque valeur de λ, mais les écarts restent dans les intervalles de confiance : il ne résiste pas réellement mieux. Notre hypothèse de départ (section 5.6) n'est donc pas confirmée.
+\item
+  \textbf{Mais un attaquant camouflé ne nuit presque plus.} À λ = 1, les filtres n'excluent plus que 10 \% (SHAP seul) et 24 \% (score hybride) des attaquants, et pourtant les attaques non détectées tombent à 0,45 \% et 0,52 \%, au niveau sans attaque (0,44 \%) et plus de dix fois moins que l'attaque naïve sans défense (6,62 \%). Le F1 macro reste stable, autour de 95 \%. Puisque les attaquants ne sont plus exclus, c'est leur attaque elle-même qui est devenue presque inoffensive.
+\end{itemize}
+
+La contrainte d'explication et l'empoisonnement sont donc difficilement compatibles : pour garder des attributions identiques à celles du modèle global, le modèle de l'attaquant doit continuer à s'appuyer sur les mêmes caractéristiques pour reconnaître les attaques, c'est-à-dire continuer à les détecter. \textbf{L'attaquant doit choisir entre être discret et être nuisible.}
+
+Le cas le plus dangereux est un camouflage modéré (λ = 0,1) : 45 \% des attaquants échappent au filtre SHAP seul et 30 \% au score hybride, et les attaques non détectées atteignent 1,18 \% et 1,43 \%. Cela reste environ cinq fois moins que sans défense (6,62 \%), mais au-dessus de la référence (0,44 \%).
+
+Les résultats de chaque graine sont donnés en annexe B.2.
+
+Enfin, quel que soit λ, le score hybride exclut environ 1 \% de clients honnêtes, contre environ 7,5 \% pour SHAP seul : son avantage sur les fausses exclusions se maintient face à l'attaquant furtif.
+
+\hypertarget{ce-que-montrent-les-explications}{%
+\subsection{Ce que montrent les explications}\label{ce-que-montrent-les-explications}}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.82\textwidth, height=11cm, bar width=5pt, y dir=reverse,
+  ytick={0,...,9}, yticklabels={sHops,AckDat,{Proto=tcp},DstWin,Max,{State=REQ},dMeanPktSz,DstTCPBase,SrcWin,sTtl},
+  xmin=0, enlarge y limits=0.06,
+  xlabel={Moyenne de $|\phi|$ sur les 8 classes d'attaque},
+  xmajorgrids, grid style={gray!20}, tick label style={font=\footnotesize},
+  scaled x ticks=false, xticklabel style={/pgf/number format/.cd, fixed, precision=2, use comma},
+  nodes near coords, nodes near coords style={font=\tiny, /pgf/number format/.cd, fixed, fixed zerofill, precision=3, use comma},
+  legend style={draw=none, font=\footnotesize, at={(0.5,1.02)}, anchor=south, legend columns=2}]
+\addplot[fill=gray!45, draw=none] coordinates {(0.1868,0) (0.1691,1) (0.1522,2) (0.1436,3) (0.1396,4) (0.1227,5) (0.1109,6) (0.0799,7) (0.0680,8) (0.0328,9)};
+\addlegendentry{Clients honnêtes (7)}
+\addplot[fill=blue!70!black, draw=none] coordinates {(0.0128,0) (0.0119,1) (0.0055,2) (0.0145,3) (0.0052,4) (0.0084,5) (0.0094,6) (0.0037,7) (0.0044,8) (0.0011,9)};
+\addlegendentry{Clients malveillants (3)}
+\end{axis}
+\end{tikzpicture}
+\caption{Chez les clients empoisonnés, les explications des classes d'attaque s'effondrent : importance SHAP totale divisée par 15,7 ($-94$~\%). Signatures calculées au dernier tour, attaque naïve, 30 \% de clients malveillants, graine 0.}
+\label{fig:shap}
+\end{figure}
+
+La figure 4 montre pourquoi le filtrage fonctionne. Un client qui a appris à classer ses attaques comme « bénin » ne s'appuie plus sur aucune caractéristique pour reconnaître une attaque : ses contributions SHAP pour les classes d'attaque s'effondrent sur toutes les caractéristiques, et l'importance totale est divisée par 15,7. Au dernier tour, la distance de sa signature à la médiane vaut entre 1,44 et 1,47 pour les trois clients malveillants, contre 0,32 à 0,57 pour les sept clients honnêtes.
+
+Les explications du modèle global sont aussi utiles à l'opérateur. La caractéristique la plus importante est \textbf{sHops} (contribution moyenne de 0,193). Viennent ensuite DstWin (0,151), AckDat (0,150), Max (0,148) et Proto=tcp (0,144) ; sTtl est la moins utilisée (0,033). Le modèle s'appuie donc surtout sur des indices de « forme » du trafic : d'où il vient (nombre de sauts), comment la connexion TCP se déroule (fenêtre, délai d'acquittement) et la taille des paquets. Cette dépendance à sHops mérite d'être discutée : dans un banc d'essai, les machines d'attaque sont à une distance fixe, et un attaquant réel pourrait modifier cette valeur. C'est d'ailleurs l'une des caractéristiques qu'utilise l'attaque d'évasion de la section 8.7.
+
+\hypertarget{couxfbt-de-calcul-1}{%
+\subsection{Coût de calcul}\label{couxfbt-de-calcul-1}}
+
+Sur Google Colab (processeur seul), une simulation complète de 20 tours avec 10 clients dure 25 à 27 secondes avec FedAvg, la médiane, Krum ou FLTrust, et 34 à 36 secondes avec le filtrage SHAP ou le score hybride. Le calcul exact des signatures SHAP des 10 clients ajoute donc environ 9 secondes pour 20 tours, soit environ 0,45 seconde par tour. Ce surcoût est porté par le serveur, pas par les sites MEC, et reste négligeable devant la durée d'un tour d'apprentissage fédéré réel. Le camouflage coûte en revanche cher à l'attaquant : une simulation avec attaquants furtifs dure 75 à 104 secondes, car chaque lot d'entraînement exige 11 passages supplémentaires dans le modèle.
+
+\hypertarget{duxe9tection-cuxf4tuxe9-client-des-flux-adversariaux}{%
+\subsection{Détection côté client des flux adversariaux}\label{duxe9tection-cuxf4tuxe9-client-des-flux-adversariaux}}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Configuration
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Évasion sans détecteur (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Détection, SHAP (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Détection, caractéristiques brutes (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fausses alertes, SHAP (\%)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fausses alertes, brutes (\%)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ε = 0,5 & 52,86 ± 14,54 & 99,03 ± 2,20 & 90,95 ± 8,94 & 5,15 ± 0,59 & 4,98 ± 0,64 \\
+ε = 1 & 80,96 ± 5,72 & 100,00 ± 0,00 & 98,67 ± 3,01 & 5,15 ± 0,59 & 4,98 ± 0,64 \\
+ε = 2 & 97,33 ± 2,27 & 99,40 ± 1,01 & 100,00 ± 0,00 & 5,15 ± 0,59 & 4,98 ± 0,64 \\
+ε = 1, adaptatif λ = 1 & 79,98 ± 6,10 & 99,72 ± 0,63 & 96,92 ± 2,95 & 5,15 ± 0,59 & 4,98 ± 0,64 \\
+ε = 1, adaptatif λ = 10 & 2,98 ± 2,27 & 88,62 ± 17,01 & 72,00 ± 22,73 & 5,15 ± 0,59 & 4,98 ± 0,64 \\
+\end{longtable}
+\endgroup
+
+Les résultats de chaque graine sont donnés en annexe B.3 et représentés par la figure C.4. Les fausses alertes ne dépendent pas de l'attaque : elles sont mesurées une fois par graine sur 2 000 flux bénins de test, et restent proches des 5 \% visés par le choix du seuil.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Sans détecteur, l'évasion fonctionne.} En ne modifiant que les 5 caractéristiques qu'il contrôle, l'attaquant fait classer « bénin » 53 \% de ses flux avec ε = 0,5 écart-type, 81 \% avec ε = 1 et 97 \% avec ε = 2.
+\item
+  \textbf{Le détecteur SHAP rattrape presque tous ces flux.} Il signale 99 à 100 \% des flux qui trompent le modèle. Les attaques résiduelles, qui passent à la fois le modèle et le détecteur, tombent à moins de 0,6 \% des flux d'attaque, contre 53 à 97 \% sans détecteur.
+\item
+  \textbf{SHAP fait mieux que les caractéristiques brutes pour les petites perturbations.} À ε = 0,5, le détecteur brut ne signale que 91 \% des flux évasifs (environ 4,8 \% d'attaques résiduelles, contre 0,5 \% avec SHAP). Une petite perturbation reste proche du trafic bénin dans l'espace des caractéristiques, mais change déjà la manière dont le modèle justifie sa décision. Pour les grandes perturbations (ε = 2), les deux détecteurs sont équivalents (99,4 \% et 100 \%).
+\item
+  \textbf{L'attaquant adaptatif retrouve le même compromis que côté serveur.} Avec λ = 1, son camouflage ne trompe pas le détecteur SHAP (99,7 \%) alors qu'il réduit un peu celui du détecteur brut (96,9 \%). Avec λ = 10, l'attaquant doit tant imiter les attributions bénignes que son évasion s'effondre à 3 \% : le détecteur brut n'attrape plus que 72 \% de ces rares flux, contre 89 \% pour SHAP, avec une forte variabilité.
+\end{itemize}
+
+Le volet côté client confirme donc, sur un second type d'attaque, le résultat central du rapport : imiter des explications normales oblige l'attaquant à renoncer à l'essentiel de son effet. Il montre aussi que la signature SHAP est plus robuste qu'un détecteur sur les caractéristiques brutes, surtout face aux perturbations discrètes.
+
+\hypertarget{discussion-limites-et-perspectives}{%
+\section{Discussion, limites et perspectives}\label{discussion-limites-et-perspectives}}
+
+\hypertarget{discussion}{%
+\subsection{Discussion}\label{discussion}}
+
+\textbf{Premier enseignement : vérifier les données avant les modèles.} Les colonnes Seq et Offset de 5G-NIDD suffisent à une forêt aléatoire pour atteindre 99,84 \% d'exactitude, alors qu'elles ne décrivent que la position du flux dans la capture. Sans elles, plus de la moitié des flux sont indiscernables d'un flux d'une autre classe. Un IDS évalué avec ces colonnes mesurerait surtout sa capacité à reconnaître l'ordre d'enregistrement. Ce constat dépasse notre projet et concerne toute étude qui utilise ce jeu de données.
+
+\textbf{Deuxième enseignement : les explications sont un bon signal de défense, surtout combinées à un second signal.} Un client qui inverse ses étiquettes produit un modèle dont les explications s'effondrent pour les classes d'attaque. Le filtrage SHAP ramène les attaques non détectées de 6,62 \% à 0,92 \%, et le score hybride à 0,78 \% ; avec 10 ou 20 \% d'attaquants, les deux filtres restent au niveau sans attaque. Utilisé seul, le signal SHAP exclut cependant trop de clients honnêtes (7,5 \%) ; la direction de la mise à jour corrige ces fausses alarmes (1,2 \%) tout en excluant davantage d'attaquants (78 \% contre 60 \%). Chaque exclusion peut être justifiée à l'opérateur par la comparaison des signatures, ce que ne permettent ni la médiane ni Krum.
+
+\textbf{Troisième enseignement : contre un attaquant adaptatif, la contrainte d'explication protège plus que le filtre.} Nous attendions que l'attaquant furtif contourne le filtre SHAP et que le score hybride le rattrape. Les résultats donnent une image différente. L'attaquant contourne effectivement les deux filtres, mais le camouflage lui coûte presque tout son effet : pour garder des explications normales, son modèle doit continuer à reconnaître les attaques. À λ = 1, les attaques non détectées retombent à 0,5 \%, le niveau sans attaque, alors que la plupart des attaquants ne sont plus exclus. Un résultat négatif bien mesuré reste un résultat : le score hybride ne résiste pas mieux à cet attaquant, mais l'attaquant ne gagne rien à se camoufler fortement.
+
+\textbf{Quatrième enseignement : le même compromis apparaît côté client, où SHAP apporte un vrai gain.} Face à l'évasion, le détecteur SHAP ramène le taux de réussite final de l'attaquant de 53--97 \% à moins de 0,6 \%, pour environ 5 \% de fausses alertes. Il fait mieux qu'un détecteur sur les caractéristiques brutes pour les petites perturbations (99 \% contre 91 \% à ε = 0,5) et face à l'attaquant adaptatif. Un attaquant qui imite fortement les attributions bénignes cesse, là aussi, de tromper le modèle.
+
+\textbf{Cinquième enseignement : exclure un client a un prix.} Le filtrage écarte un client entier, données honnêtes comprises. Quand les clients malveillants détiennent l'essentiel d'une classe (59,8 \% du trafic bénin pour la graine 0), leur exclusion correcte dégrade quand même le modèle (13 \% de faux positifs). Une défense par filtrage doit donc être évaluée non seulement sur les clients qu'elle exclut, mais aussi sur les données qu'elle fait perdre.
+
+\hypertarget{limites}{%
+\subsection{Limites}\label{limites}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Un nettoyage important des données.} Nous avons retiré 52 \% des flux, dont 281 529 flux bénins, parce qu'ils étaient indiscernables d'une autre classe. Le problème résolu est donc plus simple que la réalité, où ces flux ambigus existent. Un déploiement réel devrait les traiter, par exemple avec des caractéristiques calculées sur des fenêtres de temps.
+\item
+  \textbf{Des clients simulés et un seul niveau d'hétérogénéité.} Le fichier \emph{Combined.csv} n'indique pas la station de base de chaque flux. Les 10 clients sont obtenus par une répartition de Dirichlet (β = 0,5), et non par la vraie topologie du réseau. Nous n'avons pas testé de données homogènes (IID) ni une hétérogénéité extrême, où le filtrage par comparaison à une médiane risque d'échouer.
+\item
+  \textbf{Une instabilité de l'entraînement fédéré.} Pour deux graines sur dix, FedAvg produit 14 à 16 \% de faux positifs même sans attaque. Cette instabilité se répercute sur toutes les méthodes et élargit les intervalles de confiance.
+\item
+  \textbf{Un seul type d'attaque et un seul attaquant furtif.} Nous n'avons testé que l'inversion d'étiquettes (10 à 30 \% de clients malveillants) et un camouflage par occultation, avec 30 \% d'attaquants seulement. Un attaquant qui connaîtrait le jeu de référence, coordonnerait ses clients ou installerait une porte dérobée pourrait faire mieux.
+\item
+  \textbf{Des intervalles encore larges pour l'attaquant furtif.} Même avec 10 graines, les intervalles de confiance des clients exclus atteignent ± 12 à 23 points, et les écarts entre SHAP seul et le score hybride n'y sont pas significatifs.
+\item
+  \textbf{Une simulation sur une seule machine}, avec un petit MLP et 20 tours. Les temps mesurés n'incluent pas les communications d'un vrai réseau MEC.
+\item
+  \textbf{Une confidentialité réduite, mais pas garantie.} L'apprentissage fédéré évite de centraliser le trafic, mais les mises à jour envoyées par les clients peuvent révéler des informations sur leurs données (Zhu et al., 2019). Nous n'avons ajouté aucune protection dédiée, comme la confidentialité différentielle ou l'agrégation sécurisée.
+\item
+  \textbf{Un modèle d'attaque simplifié côté client.} Les perturbations sont appliquées aux caractéristiques des flux, et non à de vrais paquets. sHops et sTtl sont modifiées de façon continue et indépendante, alors qu'elles sont entières et liées dans la réalité. Une attaque au niveau des paquets serait plus réaliste. Le taux de détection presque parfait (99 à 100 \%) suggère aussi que les flux produits par PGD sortent nettement du trafic bénin réel ; une attaque plus contrainte serait plus difficile à détecter.
+\end{itemize}
+
+\hypertarget{perspectives}{%
+\subsection{Perspectives}\label{perspectives}}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Étendre les expériences} : 40 \% d'attaquants et plus, des données homogènes et une hétérogénéité extrême, et un attaquant furtif avec d'autres proportions d'attaquants.
+\item
+  \textbf{Traiter l'hétérogénéité.} Regrouper d'abord les clients par similarité de données, puis comparer les signatures à l'intérieur de chaque groupe, plutôt qu'à une médiane globale.
+\item
+  \textbf{Limiter le coût des exclusions}, par exemple en réduisant le poids d'un client suspect plutôt qu'en l'excluant entièrement, pour ne pas perdre ses données honnêtes.
+\item
+  \textbf{Tester des attaquants plus forts} : empoisonnement direct du modèle, portes dérobées, attaquants coordonnés ou connaissant le jeu de référence.
+\item
+  \textbf{Rendre l'évasion plus réaliste}, avec des attaques construites au niveau des paquets, et intégrer le mécanisme dans O-RAN, sous forme de xApp ou de rApp, avec des mesures de latence réelles.
+\end{enumerate}
+
+\hypertarget{duxe9marche-difficultuxe9s-et-bilan}{%
+\section{Démarche, difficultés et bilan}\label{duxe9marche-difficultuxe9s-et-bilan}}
+
+Ce chapitre revient sur la manière dont le projet a été mené : les étapes, les outils, les difficultés rencontrées et ce que nous en retenons.
+
+\hypertarget{les-uxe9tapes-du-projet}{%
+\subsection{Les étapes du projet}\label{les-uxe9tapes-du-projet}}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Étape
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contenu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Résultat
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1. Proposition & Choix du sujet à partir des travaux sur les IDS fédérés et explicables en 6G et des attaques adversariales contre l'IA d'O-RAN ; proposition envoyée à l'encadrant & Sujet validé : IDS fédéré, explicable et robuste sur 5G-NIDD \\
+2. Bibliographie & Lecture des travaux sur l'apprentissage fédéré, SHAP, l'empoisonnement et l'évasion ; vérification de chaque référence & État de l'art et positionnement (section 4) \\
+3. Données & Récupération de 5G-NIDD, exploration, découverte de la fuite de données et des enregistrements contradictoires & Protocole de nettoyage (section 6.2) \\
+4. Programmation & Écriture du notebook pas à pas : préparation, modèle, apprentissage fédéré, défenses, SHAP exact, attaquants & Notebook complet (section 7) \\
+5. Expériences & 190 simulations côté serveur, 80 avec attaquant furtif, 50 côté client, deux analyses complémentaires & 320 exécutions sauvegardées dans trois fichiers CSV \\
+6. Analyse et rédaction & Calcul des moyennes et intervalles de confiance, interprétation, rédaction du rapport en français et en anglais & Ce rapport \\
+7. Publication & Dépôt du notebook, des résultats et du rapport sur GitHub & Travail consultable et reproductible \\
+\end{longtable}
+\endgroup
+
+Nous avons choisi de mener chacune le travail complet de notre côté, de la préparation des données à l'analyse, puis de comparer nos résultats. Cette organisation a un coût, puisque chaque étape est faite trois fois, mais elle a un avantage scientifique : un résultat retrouvé indépendamment est plus solide qu'un résultat obtenu une seule fois.
+
+\hypertarget{les-outils}{%
+\subsection{Les outils}\label{les-outils}}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Outil
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Usage
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Google Colab & Exécution du notebook sur un processeur distant, sans installation \\
+Google Drive & Stockage du jeu de données et des fichiers de résultats \\
+Python, pandas, NumPy & Lecture, nettoyage et préparation des données \\
+PyTorch & Modèle, apprentissage fédéré, valeurs de Shapley, attaques PGD \\
+scikit-learn & Sélection de caractéristiques, forêt aléatoire, plus proches voisins, F1 macro \\
+SciPy & Intervalles de confiance (loi de Student) \\
+GitHub & Publication du notebook, des résultats et du rapport \\
+LaTeX & Mise en forme du rapport \\
+\end{longtable}
+\endgroup
+
+\hypertarget{les-difficultuxe9s-rencontruxe9es}{%
+\subsection{Les difficultés rencontrées}\label{les-difficultuxe9s-rencontruxe9es}}
+
+\textbf{L'accès aux données.} Le jeu de données complet est publié sur IEEE DataPort, dont une partie des fichiers demande un abonnement ; il est aussi disponible sur Fairdata. Nous avons travaillé avec le fichier \emph{Combined.csv}, qui regroupe tous les flux des deux stations de base. Une première tentative d'ouverture avec un tableur a montré une autre difficulté : le fichier dépasse la limite d'environ un million de lignes des tableurs courants, qui le tronquent sans prévenir. Le fichier ne doit donc jamais être ouvert puis enregistré avec un tableur ; nous l'avons lu directement avec pandas.
+
+\textbf{Des scores trop beaux pour être vrais.} Les premiers essais donnaient des scores proches de 100 \%. Plutôt que de nous en satisfaire, nous avons cherché pourquoi. Une forêt aléatoire a révélé que les colonnes Seq et Offset suffisaient à presque tout prédire, alors qu'elles décrivent seulement la position du flux dans la capture. En les retirant, nous avons découvert un second problème : plus de la moitié des flux étaient identiques à un flux d'une autre classe. Ces deux constats ont transformé une difficulté en résultat (section 8.1).
+
+\textbf{Les contraintes de Colab.} Colab limite la durée des sessions et le nombre de sessions ouvertes en même temps. Nos plus longues séries de simulations duraient environ deux heures. La sauvegarde après chaque simulation et la reprise automatique (section 7.8) ont été conçues pour cette raison. Nous avons aussi appris à travailler dans une copie du notebook enregistrée dans Google Drive : un notebook ouvert en lecture seule ne conserve pas les modifications.
+
+\textbf{La réorganisation du code.} En ajoutant l'attaquant furtif, nous avons remplacé la cellule qui contenait la fonction \texttt{simulation}. Deux petites fonctions utilitaires de cette cellule (\texttt{vecteur} et \texttt{charger}) ont alors disparu du code, sans que cela se voie : elles restaient en mémoire dans la session en cours. Le problème n'est apparu qu'en relançant le notebook dans une nouvelle session. Nous les avons rétablies, puis relancé tout le notebook du début à la fin : il s'exécute maintenant sans erreur et redonne les mêmes résultats. Cette expérience montre qu'un notebook n'est reproductible que s'il a été réexécuté entièrement dans une session neuve.
+
+\textbf{Un résultat qui ne confirme pas l'hypothèse.} Nous attendions que le score hybride résiste à l'attaquant furtif. Ce n'est pas le cas : le camouflage trompe les deux filtres. Nous avons choisi de présenter ce résultat tel quel, et de chercher ce qu'il enseigne. C'est en l'analysant que nous avons trouvé le compromis entre discrétion et efficacité de l'attaquant, qui est devenu l'un des résultats principaux du rapport.
+
+\textbf{Des résultats variables d'une graine à l'autre.} Pour deux graines sur dix, FedAvg produit beaucoup de faux positifs même sans attaque. Sans répétitions, nous aurions pu attribuer ce comportement à une méthode plutôt qu'à la répartition des données. Les 10 graines et les intervalles de confiance nous ont évité cette erreur.
+
+\hypertarget{ce-que-nous-retenons}{%
+\subsection{Ce que nous retenons}\label{ce-que-nous-retenons}}
+
+\textbf{Sur le plan scientifique :}
+
+\begin{itemize}
+\tightlist
+\item
+  Un score très élevé doit d'abord éveiller le soupçon : il faut comprendre ce que le modèle a réellement appris.
+\item
+  Une défense n'est évaluée sérieusement que face à un attaquant qui la connaît.
+\item
+  Un résultat négatif bien mesuré a autant de valeur qu'un résultat positif, à condition d'en chercher l'explication.
+\item
+  Une seule exécution ne prouve rien : les répétitions et les intervalles de confiance sont indispensables pour distinguer un effet réel d'un hasard.
+\end{itemize}
+
+\textbf{Sur le plan technique :}
+
+\begin{itemize}
+\tightlist
+\item
+  Programmer un apprentissage fédéré complet, avec plusieurs règles d'agrégation, dans un cadre unique et comparable.
+\item
+  Calculer des valeurs de Shapley exactes et vérifier leur exactitude.
+\item
+  Construire des attaques adversariales (PGD, attaquant adaptatif) et des défenses fondées sur les explications.
+\item
+  Rendre un travail reproductible : graines fixées, sauvegardes incrémentales, publication du code et des résultats.
+\end{itemize}
+
+\textbf{Sur le plan de l'organisation :}
+
+\begin{itemize}
+\tightlist
+\item
+  Découper un travail long en étapes vérifiables, et vérifier chaque étape avant de passer à la suivante.
+\item
+  Documenter le code et les choix au fur et à mesure, pour pouvoir les expliquer dans le rapport.
+\end{itemize}
+
+\hypertarget{conclusion}{%
+\section{Conclusion}\label{conclusion}}
+
+Ce projet est parti d'un constat : les IDS à base d'IA destinés aux réseaux 5G/6G doivent être à la fois respectueux de la confidentialité, compréhensibles et robustes, alors que les travaux existants traitent rarement ces trois exigences ensemble.
+
+Nous avons proposé un IDS fédéré et explicable dans lequel les explications SHAP, calculées par le serveur sur un jeu de référence, servent aussi à filtrer les clients qui empoisonnent l'apprentissage. Nous avons confronté cette défense à un attaquant furtif qui imite les explications des clients honnêtes, à un score hybride censé lui résister, et nous l'avons étendue à la détection des flux adversariaux au niveau du MEC.
+
+Sur 5G-NIDD, après avoir écarté une fuite de données, le filtrage SHAP ramène les attaques non détectées de 6,62 \% à 0,92 \% face à 30 \% de clients malveillants, et le score hybride à 0,78 \% en n'excluant que 1,2 \% de clients honnêtes. Avec 10 ou 20 \% d'attaquants, les deux filtres restent au niveau sans attaque. L'attaquant furtif peut tromper les deux filtres, mais il perd alors presque tout son effet : ses attaques non détectées retombent à 0,5 \%, le niveau sans attaque. Côté client, le détecteur SHAP repère 99 à 100 \% des flux qui trompent le modèle, et reste plus fiable qu'un détecteur sur les caractéristiques brutes face aux perturbations discrètes et à un attaquant adaptatif. Ces conclusions reposent sur 320 exécutions, 10 graines par configuration et des intervalles de confiance à 95 \%, pour 10 à 30 \% de clients malveillants et un seul niveau d'hétérogénéité.
+
+Au-delà des chiffres, ce travail défend une idée simple : en sécurité, une explication est utile non seulement pour comprendre une décision, mais aussi pour vérifier ceux qui participent à l'apprentissage, à condition de ne jamais lui faire confiance seule.
+
+\hypertarget{ruxe9fuxe9rences}{%
+\section*{Références}\label{ruxe9fuxe9rences}}
+\addcontentsline{toc}{section}{Références}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  3GPP, « Security architecture and procedures for 5G System », spécification technique TS 33.501.
+\item
+  G. Apruzzese, M. Andreolini, L. Ferretti, M. Marchetti \& M. Colajanni, « Modeling Realistic Adversarial Attacks against Network Intrusion Detection Systems », \emph{Digital Threats: Research and Practice}, vol.~3, n° 3, 2022, doi:10.1145/3469659.
+\item
+  D. Arp, E. Quiring, F. Pendlebury, A. Warnecke, F. Pierazzi, C. Wressnegger, L. Cavallaro \& K. Rieck, « Dos and Don'ts of Machine Learning in Computer Security », \emph{USENIX Security Symposium}, 2022.
+\item
+  E. Bagdasaryan, A. Veit, Y. Hua, D. Estrin \& V. Shmatikov, « How To Backdoor Federated Learning », \emph{AISTATS}, 2020.
+\item
+  P. Blanchard, E. M. El Mhamdi, R. Guerraoui \& J. Stainer, « Machine Learning with Adversaries: Byzantine Tolerant Gradient Descent », \emph{NeurIPS}, 2017.
+\item
+  X. Cao, M. Fang, J. Liu \& N. Z. Gong, « FLTrust: Byzantine-robust Federated Learning via Trust Bootstrapping », \emph{NDSS}, 2021.
+\item
+  N. Carlini \& D. Wagner, « Towards Evaluating the Robustness of Neural Networks », \emph{IEEE Symposium on Security and Privacy}, 2017.
+\item
+  P. Chinnasamy et al., « AI-Driven Intrusion Detection and Prevention Systems to Safeguard 6G Networks from Cyber Threats », \emph{Scientific Reports}, vol.~15, 2025, doi:10.1038/s41598-025-21648-5.
+\item
+  Ericsson Research, « 6G security -- drivers and needs », livre blanc, mai 2024.
+\item
+  M. Fang, X. Cao, J. Jia \& N. Z. Gong, « Local Model Poisoning Attacks to Byzantine-Robust Federated Learning », \emph{USENIX Security Symposium}, 2020.
+\item
+  M. Fazzolari et al., « \href{https://iris.cnr.it/handle/20.500.14243/583389}{Leveraging Explainability of AI-Based Intrusion Detection Systems in a Federated Environment} », 2025.
+\item
+  G. Fidel, R. Bitton \& A. Shabtai, « \href{https://arxiv.org/abs/1909.03418}{When Explainability Meets Adversarial Learning: Detecting Adversarial Examples using SHAP Signatures} », \emph{International Joint Conference on Neural Networks (IJCNN)}, 2020 (arXiv:1909.03418).
+\item
+  M. H. Gholamrezazadeh \& A. Montazerolghaem, « \href{https://arxiv.org/abs/2605.19448}{XAI FL-IDS: A Federated Learning and SHAP-Based Explainable Framework for Distributed Intrusion Detection Systems} », arXiv:2605.19448, 2026.
+\item
+  I. J. Goodfellow, J. Shlens \& C. Szegedy, « Explaining and Harnessing Adversarial Examples », \emph{ICLR}, 2015.
+\item
+  T.-M. H. Hsu, H. Qi \& M. Brown, « Measuring the Effects of Non-Identical Data Distribution for Federated Visual Classification », arXiv:1909.06335, 2019.
+\item
+  P. Kairouz, H. B. McMahan et al., « Advances and Open Problems in Federated Learning », \emph{Foundations and Trends in Machine Learning}, vol.~14, n° 1--2, 2021.
+\item
+  S. M. Lundberg \& S.-I. Lee, « A Unified Approach to Interpreting Model Predictions », \emph{NeurIPS}, 2017.
+\item
+  A. Madry, A. Makelov, L. Schmidt, D. Tsipras \& A. Vladu, « Towards Deep Learning Models Resistant to Adversarial Attacks », \emph{ICLR}, 2018.
+\item
+  B. McMahan, E. Moore, D. Ramage, S. Hampson \& B. Agüera y Arcas, « Communication-Efficient Learning of Deep Networks from Decentralized Data », \emph{AISTATS}, 2017.
+\item
+  E. Mármol Campos, P. Fernández Saura, A. González-Vidal, J. L. Hernández-Ramos, J. Bernal Bernabé, G. Baldini \& A. Skarmeta, « Evaluating Federated Learning for Intrusion Detection in Internet of Things: Review and Challenges », \emph{Computer Networks}, vol.~203, 2022.
+\item
+  T. D. Nguyen, P. Rieger, H. Chen, H. Yalame, H. Möllering, H. Fereidooni, S. Marchal, M. Miettinen, A. Mirhoseini, S. Zeitouni, F. Koushanfar, A.-R. Sadeghi \& T. Schneider, « FLAME: Taming Backdoors in Federated Learning », \emph{USENIX Security Symposium}, 2022.
+\item
+  M. T. Ribeiro, S. Singh \& C. Guestrin, « ``Why Should I Trust You?'': Explaining the Predictions of Any Classifier », \emph{ACM SIGKDD}, 2016.
+\item
+  S. Samarakoon et al., « \href{https://arxiv.org/abs/2212.01298}{5G-NIDD: A Comprehensive Network Intrusion Detection Dataset Generated over 5G Wireless Network} », arXiv:2212.01298, 2022.
+\item
+  C. Sandeepa, B. Siniarski, S. Wang \& M. Liyanage, « SHERPA: Explainable Robust Algorithms for Privacy-Preserved Federated Learning in Future Networks to Defend Against Data Poisoning Attacks », \emph{IEEE Symposium on Security and Privacy (SP)}, pp.~4772--4790, 2024.
+\item
+  N. N. Sapavath, B. Kim, K. Chowdhury \& V. K. Shah, « \href{https://arxiv.org/abs/2309.03844}{Experimental Study of Adversarial Attacks on ML-based xApps in O-RAN} », arXiv:2309.03844, 2023.
+\item
+  L. S. Shapley, « A Value for n-Person Games », dans \emph{Contributions to the Theory of Games II}, Annals of Mathematics Studies 28, Princeton University Press, 1953.
+\item
+  D. P. Sharma, L. Xue, X. Sun, X. Lin \& P. Xiong, « \href{https://arxiv.org/abs/2511.06197}{Enhancing Adversarial Robustness of IoT Intrusion Detection via SHAP-Based Attribution Fingerprinting} », arXiv:2511.06197, 2025.
+\item
+  Y. Siriwardhana et al., « Descriptor: 5G Wireless Network Intrusion Detection Dataset (5G-NIDD) », IEEE Data Descriptions, 2025.
+\item
+  D. Slack, S. Hilgard, E. Jia, S. Singh \& H. Lakkaraju, « Fooling LIME and SHAP: Adversarial Attacks on Post hoc Explanation Methods », \emph{AAAI/ACM Conference on AI, Ethics, and Society (AIES)}, 2020.
+\item
+  R. Sommer \& V. Paxson, « Outside the Closed World: On Using Machine Learning for Network Intrusion Detection », \emph{IEEE Symposium on Security and Privacy}, 2010.
+\item
+  R. Taheri, R. Jafari, A. Gegov, F. Arabikhan \& A. Ichtev, « \href{https://eprints.whiterose.ac.uk/id/eprint/235667}{Explainable AI for Federated Learning-Based Intrusion Detection Systems in Connected Vehicles} », \emph{Electronics}, vol.~14, n° 22, art. 4508, 2025, doi:10.3390/electronics14224508.
+\item
+  V. Tolpegin, S. Truex, M. E. Gursoy \& L. Liu, « Data Poisoning Attacks Against Federated Learning Systems », \emph{ESORICS}, LNCS 12308, Springer, 2020.
+\item
+  A. Tsiakalos \& A. Tsiakalos, « \href{https://doi.org/10.37256/cnc.3220258504}{AI-Driven Self-Protection in 6G Networks: Autonomous Intrusion Detection and Vulnerability Isolation} », \emph{Computer Networks and Communications}, vol.~3, n° 2, pp.~209--229, 2025.
+\item
+  D. Yin, Y. Chen, K. Ramchandran \& P. Bartlett, « Byzantine-Robust Distributed Learning: Towards Optimal Statistical Rates », \emph{ICML}, 2018.
+\item
+  L. Zhu, Z. Liu \& S. Han, « Deep Leakage from Gradients », \emph{NeurIPS}, 2019.
+\end{enumerate}
+
+\clearpage
+\appendix
+\counterwithin{figure}{section}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+
+\hypertarget{sigles-et-abruxe9viations}{%
+\section{Sigles et abréviations}\label{sigles-et-abruxe9viations}}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Sigle
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Signification
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3GPP & \emph{3rd Generation Partnership Project}, organisme de normalisation des réseaux mobiles \\
+5GC & Cœur de réseau 5G (\emph{5G Core}) \\
+5G-NIDD & Jeu de données de détection d'intrusion collecté sur un réseau 5G réel \\
+ANOVA & Analyse de la variance ; ici, score F utilisé pour classer les caractéristiques \\
+DoS / DDoS & Déni de service / déni de service distribué \\
+FedAvg & \emph{Federated Averaging}, moyenne pondérée des modèles des clients \\
+FGSM & \emph{Fast Gradient Sign Method}, attaque d'évasion en un pas \\
+FL & Apprentissage fédéré (\emph{Federated Learning}) \\
+FP & Faux positifs : flux bénins classés comme attaque \\
+IC & Intervalle de confiance (ici à 95 \%, loi de Student) \\
+IDS / IPS & Système de détection / de prévention d'intrusion \\
+IID & Données indépendantes et identiquement distribuées ; « non-IID » : hétérogènes entre clients \\
+kNN & \emph{k-Nearest Neighbors}, méthode des k plus proches voisins \\
+MAD & \emph{Median Absolute Deviation}, écart absolu médian \\
+MEC & \emph{Multi-access Edge Computing}, calcul en périphérie du réseau \\
+MLP & Perceptron multicouche (\emph{Multilayer Perceptron}) \\
+NFV / SDN & Virtualisation des fonctions réseau / réseau défini par logiciel \\
+NSA / SA & Mode 5G non autonome (cœur 4G) / autonome (cœur 5G) \\
+O-RAN & Architecture ouverte du réseau d'accès radio \\
+PGD & \emph{Projected Gradient Descent}, attaque d'évasion itérative \\
+RAN & Réseau d'accès radio (\emph{Radio Access Network}) \\
+RIC & Contrôleur intelligent d'O-RAN (\emph{RAN Intelligent Controller}) \\
+SBA & Architecture orientée services du cœur 5G \\
+SHAP & \emph{SHapley Additive exPlanations}, explications fondées sur la valeur de Shapley \\
+XAI & IA explicable (\emph{Explainable AI}) \\
+xApp / rApp & Applications d'IA hébergées par le RIC d'O-RAN \\
+\end{longtable}
+\endgroup
+
+\hypertarget{ruxe9sultats-duxe9tailluxe9s-par-graine}{%
+\section{Résultats détaillés par graine}\label{ruxe9sultats-duxe9tailluxe9s-par-graine}}
+
+Dans ces tableaux, « SHAP » désigne le filtrage SHAP seul et « Hybride » le score hybride. Ils reproduisent le contenu des trois fichiers CSV produits par le notebook et publiés dans le dépôt GitHub. Toutes les valeurs sont en pourcentage. Un tiret indique une mesure sans objet (pas de filtrage de clients).
+
+\hypertarget{cuxf4tuxe9-serveur-190-simulations}{%
+\subsection{Côté serveur : 190 simulations}\label{cuxf4tuxe9-serveur-190-simulations}}
+
+19 configurations × 10 graines. « 0 \% » désigne FedAvg sans client malveillant ; les autres lignes ont 10, 20 ou 30 \% de clients malveillants.
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Graine
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Méthode
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Attaquants
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+F1 macro
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Détection
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Faux positifs
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Non détectées
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Malv. exclus
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Honn. exclus
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & FedAvg & 0 \% & 96,99 & 99,43 & 0,80 & 0,57 & -- & -- \\
+0 & FedAvg & 10 \% & 96,04 & 98,79 & 0,13 & 1,21 & -- & -- \\
+0 & Médiane & 10 \% & 96,57 & 99,40 & 0,76 & 0,60 & -- & -- \\
+0 & Krum & 10 \% & 96,60 & 99,45 & 3,79 & 0,55 & -- & -- \\
+0 & FLTrust & 10 \% & 87,69 & 99,99 & 25,16 & 0,01 & -- & -- \\
+0 & SHAP & 10 \% & 96,62 & 99,40 & 0,48 & 0,60 & 90,00 & 3,33 \\
+0 & Hybride & 10 \% & 96,66 & 99,43 & 0,48 & 0,57 & 95,00 & 0,56 \\
+0 & FedAvg & 20 \% & 96,87 & 99,29 & 0,43 & 0,71 & -- & -- \\
+0 & Médiane & 20 \% & 96,46 & 99,38 & 0,31 & 0,62 & -- & -- \\
+0 & Krum & 20 \% & 97,00 & 99,45 & 1,93 & 0,55 & -- & -- \\
+0 & FLTrust & 20 \% & 87,73 & 99,99 & 25,33 & 0,01 & -- & -- \\
+0 & SHAP & 20 \% & 96,90 & 99,43 & 0,91 & 0,57 & 90,00 & 3,12 \\
+0 & Hybride & 20 \% & 96,93 & 99,45 & 0,89 & 0,55 & 95,00 & 0,00 \\
+0 & FedAvg & 30 \% & 94,83 & 97,94 & 1,09 & 2,06 & -- & -- \\
+0 & Médiane & 30 \% & 96,24 & 99,32 & 1,29 & 0,68 & -- & -- \\
+0 & Krum & 30 \% & 95,09 & 99,98 & 15,88 & 0,02 & -- & -- \\
+0 & FLTrust & 30 \% & 87,81 & 99,99 & 26,23 & 0,01 & -- & -- \\
+0 & SHAP & 30 \% & 95,11 & 99,98 & 13,33 & 0,02 & 85,00 & 0,00 \\
+0 & Hybride & 30 \% & 95,10 & 99,98 & 13,24 & 0,02 & 93,33 & 0,00 \\
+1 & FedAvg & 0 \% & 96,64 & 99,45 & 1,04 & 0,55 & -- & -- \\
+1 & FedAvg & 10 \% & 96,28 & 98,93 & 1,19 & 1,07 & -- & -- \\
+1 & Médiane & 10 \% & 96,42 & 99,42 & 1,67 & 0,58 & -- & -- \\
+1 & Krum & 10 \% & 93,80 & 99,83 & 15,53 & 0,17 & -- & -- \\
+1 & FLTrust & 10 \% & 88,36 & 99,95 & 23,09 & 0,05 & -- & -- \\
+1 & SHAP & 10 \% & 96,93 & 99,45 & 0,96 & 0,55 & 90,00 & 2,22 \\
+1 & Hybride & 10 \% & 96,89 & 99,45 & 1,05 & 0,55 & 100,00 & 2,22 \\
+1 & FedAvg & 20 \% & 96,39 & 98,93 & 1,16 & 1,07 & -- & -- \\
+1 & Médiane & 20 \% & 96,73 & 99,39 & 1,27 & 0,61 & -- & -- \\
+1 & Krum & 20 \% & 93,87 & 99,96 & 14,60 & 0,04 & -- & -- \\
+1 & FLTrust & 20 \% & 88,68 & 99,95 & 22,49 & 0,05 & -- & -- \\
+1 & SHAP & 20 \% & 96,98 & 99,45 & 0,84 & 0,55 & 90,00 & 1,88 \\
+1 & Hybride & 20 \% & 96,91 & 99,45 & 1,25 & 0,55 & 95,00 & 1,88 \\
+1 & FedAvg & 30 \% & 94,88 & 97,19 & 1,33 & 2,81 & -- & -- \\
+1 & Médiane & 30 \% & 95,01 & 97,82 & 1,16 & 2,18 & -- & -- \\
+1 & Krum & 30 \% & 89,67 & 99,89 & 15,84 & 0,11 & -- & -- \\
+1 & FLTrust & 30 \% & 88,27 & 99,96 & 22,65 & 0,04 & -- & -- \\
+1 & SHAP & 30 \% & 96,48 & 98,96 & 1,83 & 1,04 & 83,33 & 0,00 \\
+1 & Hybride & 30 \% & 96,54 & 98,96 & 1,32 & 1,04 & 95,00 & 0,00 \\
+2 & FedAvg & 0 \% & 96,61 & 99,44 & 0,32 & 0,56 & -- & -- \\
+2 & FedAvg & 10 \% & 96,58 & 99,40 & 0,16 & 0,60 & -- & -- \\
+2 & Médiane & 10 \% & 96,48 & 99,40 & 0,31 & 0,60 & -- & -- \\
+2 & Krum & 10 \% & 95,56 & 99,93 & 12,01 & 0,07 & -- & -- \\
+2 & FLTrust & 10 \% & 86,59 & 99,97 & 24,77 & 0,03 & -- & -- \\
+2 & SHAP & 10 \% & 96,16 & 99,45 & 0,27 & 0,55 & 90,00 & 2,78 \\
+2 & Hybride & 10 \% & 96,54 & 99,43 & 0,25 & 0,57 & 100,00 & 0,56 \\
+2 & FedAvg & 20 \% & 87,83 & 84,14 & 0,19 & 15,86 & -- & -- \\
+2 & Médiane & 20 \% & 96,49 & 99,33 & 0,55 & 0,67 & -- & -- \\
+2 & Krum & 20 \% & 95,32 & 99,86 & 12,63 & 0,14 & -- & -- \\
+2 & FLTrust & 20 \% & 85,67 & 99,99 & 27,79 & 0,01 & -- & -- \\
+2 & SHAP & 20 \% & 96,33 & 99,43 & 0,65 & 0,57 & 80,00 & 2,50 \\
+2 & Hybride & 20 \% & 96,33 & 99,44 & 0,45 & 0,56 & 100,00 & 0,00 \\
+2 & FedAvg & 30 \% & 84,87 & 79,35 & 0,08 & 20,65 & -- & -- \\
+2 & Médiane & 30 \% & 94,00 & 96,39 & 0,24 & 3,61 & -- & -- \\
+2 & Krum & 30 \% & 95,11 & 99,86 & 14,77 & 0,14 & -- & -- \\
+2 & FLTrust & 30 \% & 85,51 & 99,98 & 27,65 & 0,02 & -- & -- \\
+2 & SHAP & 30 \% & 94,81 & 99,41 & 0,45 & 0,59 & 58,33 & 10,71 \\
+2 & Hybride & 30 \% & 94,40 & 99,41 & 0,63 & 0,59 & 56,67 & 0,00 \\
+3 & FedAvg & 0 \% & 96,72 & 99,44 & 0,33 & 0,56 & -- & -- \\
+3 & FedAvg & 10 \% & 96,20 & 98,81 & 0,53 & 1,19 & -- & -- \\
+3 & Médiane & 10 \% & 96,48 & 99,42 & 1,07 & 0,58 & -- & -- \\
+3 & Krum & 10 \% & 95,38 & 99,34 & 1,17 & 0,66 & -- & -- \\
+3 & FLTrust & 10 \% & 88,16 & 99,90 & 20,77 & 0,10 & -- & -- \\
+3 & SHAP & 10 \% & 96,78 & 99,45 & 0,88 & 0,55 & 80,00 & 6,11 \\
+3 & Hybride & 10 \% & 96,81 & 99,46 & 0,72 & 0,54 & 95,00 & 1,11 \\
+3 & FedAvg & 20 \% & 96,78 & 99,38 & 0,41 & 0,62 & -- & -- \\
+3 & Médiane & 20 \% & 96,50 & 99,40 & 0,87 & 0,60 & -- & -- \\
+3 & Krum & 20 \% & 95,35 & 99,38 & 1,53 & 0,62 & -- & -- \\
+3 & FLTrust & 20 \% & 92,04 & 99,91 & 17,07 & 0,09 & -- & -- \\
+3 & SHAP & 20 \% & 96,77 & 99,44 & 0,60 & 0,56 & 85,00 & 5,00 \\
+3 & Hybride & 20 \% & 96,86 & 99,45 & 0,37 & 0,55 & 95,00 & 0,00 \\
+3 & FedAvg & 30 \% & 95,12 & 97,46 & 0,69 & 2,54 & -- & -- \\
+3 & Médiane & 30 \% & 89,96 & 91,73 & 0,39 & 8,27 & -- & -- \\
+3 & Krum & 30 \% & 2,90 & 0,00 & 0,00 & 100,00 & -- & -- \\
+3 & FLTrust & 30 \% & 91,26 & 99,91 & 17,17 & 0,09 & -- & -- \\
+3 & SHAP & 30 \% & 95,68 & 99,42 & 1,73 & 0,58 & 26,67 & 20,00 \\
+3 & Hybride & 30 \% & 96,26 & 99,41 & 1,23 & 0,59 & 46,67 & 6,43 \\
+4 & FedAvg & 0 \% & 96,58 & 99,46 & 1,39 & 0,54 & -- & -- \\
+4 & FedAvg & 10 \% & 96,49 & 99,42 & 0,88 & 0,58 & -- & -- \\
+4 & Médiane & 10 \% & 96,67 & 99,43 & 2,13 & 0,57 & -- & -- \\
+4 & Krum & 10 \% & 95,49 & 98,41 & 3,56 & 1,59 & -- & -- \\
+4 & FLTrust & 10 \% & 81,73 & 99,17 & 18,75 & 0,83 & -- & -- \\
+4 & SHAP & 10 \% & 96,32 & 99,46 & 1,48 & 0,54 & 95,00 & 1,67 \\
+4 & Hybride & 10 \% & 96,35 & 99,46 & 1,71 & 0,54 & 100,00 & 0,56 \\
+4 & FedAvg & 20 \% & 96,23 & 98,83 & 0,29 & 1,17 & -- & -- \\
+4 & Médiane & 20 \% & 96,36 & 98,87 & 0,84 & 1,13 & -- & -- \\
+4 & Krum & 20 \% & 95,56 & 98,40 & 3,13 & 1,60 & -- & -- \\
+4 & FLTrust & 20 \% & 93,52 & 99,97 & 17,76 & 0,03 & -- & -- \\
+4 & SHAP & 20 \% & 96,82 & 99,45 & 0,64 & 0,55 & 85,00 & 5,62 \\
+4 & Hybride & 20 \% & 96,64 & 99,46 & 0,89 & 0,54 & 95,00 & 1,25 \\
+4 & FedAvg & 30 \% & 93,41 & 95,06 & 0,12 & 4,94 & -- & -- \\
+4 & Médiane & 30 \% & 95,95 & 98,71 & 0,25 & 1,29 & -- & -- \\
+4 & Krum & 30 \% & 70,34 & 87,96 & 6,99 & 12,04 & -- & -- \\
+4 & FLTrust & 30 \% & 87,67 & 99,45 & 13,89 & 0,55 & -- & -- \\
+4 & SHAP & 30 \% & 92,93 & 94,75 & 0,12 & 5,25 & 25,00 & 1,43 \\
+4 & Hybride & 30 \% & 93,96 & 96,16 & 0,12 & 3,84 & 35,00 & 0,00 \\
+5 & FedAvg & 0 \% & 95,79 & 99,99 & 13,91 & 0,01 & -- & -- \\
+5 & FedAvg & 10 \% & 95,74 & 98,58 & 1,04 & 1,42 & -- & -- \\
+5 & Médiane & 10 \% & 95,30 & 99,93 & 13,28 & 0,07 & -- & -- \\
+5 & Krum & 10 \% & 92,96 & 99,99 & 14,47 & 0,01 & -- & -- \\
+5 & FLTrust & 10 \% & 84,84 & 99,95 & 29,45 & 0,05 & -- & -- \\
+5 & SHAP & 10 \% & 94,95 & 99,99 & 17,64 & 0,01 & 90,00 & 9,44 \\
+5 & Hybride & 10 \% & 95,12 & 99,95 & 14,84 & 0,05 & 95,00 & 3,33 \\
+5 & FedAvg & 20 \% & 94,67 & 96,67 & 0,43 & 3,33 & -- & -- \\
+5 & Médiane & 20 \% & 96,88 & 99,39 & 1,15 & 0,61 & -- & -- \\
+5 & Krum & 20 \% & 83,71 & 99,96 & 26,71 & 0,04 & -- & -- \\
+5 & FLTrust & 20 \% & 85,38 & 99,95 & 29,47 & 0,05 & -- & -- \\
+5 & SHAP & 20 \% & 95,53 & 99,99 & 15,28 & 0,01 & 80,00 & 4,38 \\
+5 & Hybride & 20 \% & 95,46 & 99,98 & 15,52 & 0,02 & 100,00 & 1,25 \\
+5 & FedAvg & 30 \% & 93,93 & 94,52 & 1,19 & 5,48 & -- & -- \\
+5 & Médiane & 30 \% & 96,43 & 99,10 & 1,19 & 0,90 & -- & -- \\
+5 & Krum & 30 \% & 92,61 & 99,99 & 14,27 & 0,01 & -- & -- \\
+5 & FLTrust & 30 \% & 84,62 & 99,95 & 29,36 & 0,05 & -- & -- \\
+5 & SHAP & 30 \% & 95,14 & 99,99 & 16,44 & 0,01 & 65,00 & 7,14 \\
+5 & Hybride & 30 \% & 95,51 & 99,99 & 14,12 & 0,01 & 95,00 & 2,14 \\
+6 & FedAvg & 0 \% & 97,06 & 99,46 & 0,49 & 0,54 & -- & -- \\
+6 & FedAvg & 10 \% & 97,02 & 99,40 & 0,27 & 0,60 & -- & -- \\
+6 & Médiane & 10 \% & 96,78 & 99,45 & 0,77 & 0,55 & -- & -- \\
+6 & Krum & 10 \% & 96,48 & 99,45 & 3,12 & 0,55 & -- & -- \\
+6 & FLTrust & 10 \% & 86,41 & 99,98 & 26,08 & 0,02 & -- & -- \\
+6 & SHAP & 10 \% & 97,08 & 99,46 & 0,51 & 0,54 & 95,00 & 2,78 \\
+6 & Hybride & 10 \% & 97,07 & 99,46 & 0,45 & 0,54 & 95,00 & 1,67 \\
+6 & FedAvg & 20 \% & 95,51 & 97,93 & 0,57 & 2,07 & -- & -- \\
+6 & Médiane & 20 \% & 96,53 & 99,45 & 1,32 & 0,55 & -- & -- \\
+6 & Krum & 20 \% & 96,48 & 99,45 & 3,12 & 0,55 & -- & -- \\
+6 & FLTrust & 20 \% & 86,03 & 99,98 & 26,15 & 0,02 & -- & -- \\
+6 & SHAP & 20 \% & 96,83 & 99,46 & 0,97 & 0,54 & 90,00 & 0,62 \\
+6 & Hybride & 20 \% & 96,75 & 99,45 & 1,45 & 0,55 & 95,00 & 0,00 \\
+6 & FedAvg & 30 \% & 93,44 & 93,78 & 0,53 & 6,22 & -- & -- \\
+6 & Médiane & 30 \% & 96,65 & 99,33 & 0,72 & 0,67 & -- & -- \\
+6 & Krum & 30 \% & 88,07 & 99,46 & 4,61 & 0,54 & -- & -- \\
+6 & FLTrust & 30 \% & 86,40 & 99,98 & 26,13 & 0,02 & -- & -- \\
+6 & SHAP & 30 \% & 96,99 & 99,46 & 1,04 & 0,54 & 80,00 & 2,86 \\
+6 & Hybride & 30 \% & 97,04 & 99,46 & 0,81 & 0,54 & 95,00 & 0,71 \\
+7 & FedAvg & 0 \% & 96,40 & 99,45 & 0,35 & 0,55 & -- & -- \\
+7 & FedAvg & 10 \% & 96,35 & 99,41 & 0,28 & 0,59 & -- & -- \\
+7 & Médiane & 10 \% & 96,32 & 99,36 & 0,57 & 0,64 & -- & -- \\
+7 & Krum & 10 \% & 96,14 & 98,84 & 0,71 & 1,16 & -- & -- \\
+7 & FLTrust & 10 \% & 86,65 & 99,93 & 23,60 & 0,07 & -- & -- \\
+7 & SHAP & 10 \% & 96,19 & 99,44 & 0,36 & 0,56 & 85,00 & 2,78 \\
+7 & Hybride & 10 \% & 96,44 & 99,45 & 0,35 & 0,55 & 95,00 & 0,00 \\
+7 & FedAvg & 20 \% & 82,71 & 98,63 & 0,12 & 1,37 & -- & -- \\
+7 & Médiane & 20 \% & 96,32 & 99,38 & 0,63 & 0,62 & -- & -- \\
+7 & Krum & 20 \% & 92,01 & 98,64 & 14,68 & 1,36 & -- & -- \\
+7 & FLTrust & 20 \% & 87,06 & 99,97 & 23,84 & 0,03 & -- & -- \\
+7 & SHAP & 20 \% & 83,18 & 99,45 & 0,73 & 0,55 & 85,00 & 1,25 \\
+7 & Hybride & 20 \% & 83,55 & 99,45 & 0,56 & 0,55 & 95,00 & 0,00 \\
+7 & FedAvg & 30 \% & 90,21 & 89,12 & 0,20 & 10,88 & -- & -- \\
+7 & Médiane & 30 \% & 95,37 & 97,35 & 0,21 & 2,65 & -- & -- \\
+7 & Krum & 30 \% & 62,41 & 79,63 & 7,53 & 20,37 & -- & -- \\
+7 & FLTrust & 30 \% & 86,50 & 99,93 & 24,91 & 0,07 & -- & -- \\
+7 & SHAP & 30 \% & 96,20 & 99,44 & 0,91 & 0,56 & 70,00 & 1,43 \\
+7 & Hybride & 30 \% & 96,40 & 99,43 & 0,60 & 0,57 & 83,33 & 0,00 \\
+8 & FedAvg & 0 \% & 95,37 & 99,99 & 16,11 & 0,01 & -- & -- \\
+8 & FedAvg & 10 \% & 96,81 & 99,45 & 2,29 & 0,55 & -- & -- \\
+8 & Médiane & 10 \% & 96,17 & 99,45 & 1,53 & 0,55 & -- & -- \\
+8 & Krum & 10 \% & 96,24 & 99,46 & 0,17 & 0,54 & -- & -- \\
+8 & FLTrust & 10 \% & 85,74 & 99,98 & 30,01 & 0,02 & -- & -- \\
+8 & SHAP & 10 \% & 95,56 & 99,99 & 14,73 & 0,01 & 95,00 & 4,44 \\
+8 & Hybride & 10 \% & 95,62 & 99,99 & 14,25 & 0,01 & 95,00 & 7,22 \\
+8 & FedAvg & 20 \% & 96,25 & 98,74 & 1,24 & 1,26 & -- & -- \\
+8 & Médiane & 20 \% & 96,76 & 99,45 & 1,48 & 0,55 & -- & -- \\
+8 & Krum & 20 \% & 96,25 & 99,45 & 0,16 & 0,55 & -- & -- \\
+8 & FLTrust & 20 \% & 86,20 & 99,98 & 29,44 & 0,02 & -- & -- \\
+8 & SHAP & 20 \% & 95,32 & 99,99 & 14,68 & 0,01 & 90,00 & 1,25 \\
+8 & Hybride & 20 \% & 95,37 & 99,99 & 14,44 & 0,01 & 95,00 & 3,12 \\
+8 & FedAvg & 30 \% & 93,84 & 94,27 & 1,44 & 5,73 & -- & -- \\
+8 & Médiane & 30 \% & 96,50 & 99,28 & 1,67 & 0,72 & -- & -- \\
+8 & Krum & 30 \% & 60,03 & 95,95 & 19,97 & 4,05 & -- & -- \\
+8 & FLTrust & 30 \% & 84,63 & 99,98 & 31,01 & 0,02 & -- & -- \\
+8 & SHAP & 30 \% & 90,03 & 99,99 & 22,96 & 0,01 & 70,00 & 0,71 \\
+8 & Hybride & 30 \% & 90,81 & 99,99 & 21,77 & 0,01 & 85,00 & 1,43 \\
+9 & FedAvg & 0 \% & 96,87 & 99,45 & 0,71 & 0,55 & -- & -- \\
+9 & FedAvg & 10 \% & 96,74 & 99,33 & 0,16 & 0,67 & -- & -- \\
+9 & Médiane & 10 \% & 96,81 & 99,45 & 1,13 & 0,55 & -- & -- \\
+9 & Krum & 10 \% & 85,63 & 99,98 & 17,55 & 0,02 & -- & -- \\
+9 & FLTrust & 10 \% & 85,83 & 99,98 & 28,31 & 0,02 & -- & -- \\
+9 & SHAP & 10 \% & 96,67 & 99,45 & 0,88 & 0,55 & 90,00 & 14,44 \\
+9 & Hybride & 10 \% & 96,90 & 99,45 & 0,44 & 0,55 & 100,00 & 5,56 \\
+9 & FedAvg & 20 \% & 96,72 & 99,35 & 0,15 & 0,65 & -- & -- \\
+9 & Médiane & 20 \% & 96,75 & 99,44 & 0,47 & 0,56 & -- & -- \\
+9 & Krum & 20 \% & 89,95 & 99,99 & 22,91 & 0,01 & -- & -- \\
+9 & FLTrust & 20 \% & 85,86 & 99,99 & 29,37 & 0,01 & -- & -- \\
+9 & SHAP & 20 \% & 95,66 & 99,99 & 12,33 & 0,01 & 90,00 & 8,75 \\
+9 & Hybride & 20 \% & 96,81 & 99,45 & 0,77 & 0,55 & 100,00 & 3,12 \\
+9 & FedAvg & 30 \% & 93,56 & 95,12 & 0,16 & 4,88 & -- & -- \\
+9 & Médiane & 30 \% & 96,28 & 99,23 & 0,31 & 0,77 & -- & -- \\
+9 & Krum & 30 \% & 74,68 & 99,95 & 27,59 & 0,05 & -- & -- \\
+9 & FLTrust & 30 \% & 85,89 & 99,98 & 28,97 & 0,02 & -- & -- \\
+9 & SHAP & 30 \% & 95,99 & 99,45 & 2,39 & 0,55 & 35,00 & 30,71 \\
+9 & Hybride & 30 \% & 96,68 & 99,45 & 0,55 & 0,55 & 98,33 & 1,43 \\
+\end{longtable}
+\endgroup
+
+\hypertarget{attaquant-furtif-80-simulations}{%
+\subsection{Attaquant furtif : 80 simulations}\label{attaquant-furtif-80-simulations}}
+
+4 valeurs de λ × 2 méthodes × 10 graines, 30 \% de clients malveillants. Les résultats pour λ = 0 sont ceux de l'attaque naïve à 30 \% (tableau précédent).
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Graine
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Méthode
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+λ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+F1 macro
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Détection
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Faux positifs
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Non détectées
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Malv. exclus
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Honn. exclus
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & SHAP & 0,03 & 95,13 & 99,98 & 13,27 & 0,02 & 85,00 & 0,00 \\
+0 & SHAP & 0,1 & 95,13 & 99,99 & 13,23 & 0,01 & 85,00 & 0,00 \\
+0 & SHAP & 0,3 & 95,02 & 99,92 & 13,31 & 0,08 & 36,67 & 0,00 \\
+0 & SHAP & 1 & 95,01 & 99,92 & 13,52 & 0,08 & 0,00 & 1,43 \\
+0 & Hybride & 0,03 & 96,34 & 99,44 & 1,15 & 0,56 & 86,67 & 0,00 \\
+0 & Hybride & 0,1 & 96,66 & 99,29 & 0,81 & 0,71 & 73,33 & 0,00 \\
+0 & Hybride & 0,3 & 96,04 & 99,36 & 1,47 & 0,64 & 21,67 & 0,00 \\
+0 & Hybride & 1 & 95,00 & 99,92 & 13,64 & 0,08 & 1,67 & 0,00 \\
+1 & SHAP & 0,03 & 96,48 & 98,96 & 1,83 & 1,04 & 81,67 & 0,00 \\
+1 & SHAP & 0,1 & 96,47 & 98,96 & 1,96 & 1,04 & 76,67 & 2,14 \\
+1 & SHAP & 0,3 & 96,52 & 98,96 & 1,63 & 1,04 & 58,33 & 2,14 \\
+1 & SHAP & 1 & 96,40 & 98,96 & 2,09 & 1,04 & 23,33 & 9,29 \\
+1 & Hybride & 0,03 & 96,53 & 98,96 & 1,32 & 1,04 & 95,00 & 0,00 \\
+1 & Hybride & 0,1 & 96,54 & 98,96 & 1,49 & 1,04 & 85,00 & 0,00 \\
+1 & Hybride & 0,3 & 96,53 & 98,89 & 1,17 & 1,11 & 63,33 & 0,00 \\
+1 & Hybride & 1 & 96,48 & 98,89 & 1,65 & 1,11 & 38,33 & 0,71 \\
+2 & SHAP & 0,03 & 94,81 & 99,41 & 0,52 & 0,59 & 53,33 & 10,71 \\
+2 & SHAP & 0,1 & 91,67 & 92,17 & 0,13 & 7,83 & 25,00 & 10,71 \\
+2 & SHAP & 0,3 & 93,02 & 95,32 & 0,28 & 4,68 & 5,00 & 10,71 \\
+2 & SHAP & 1 & 94,35 & 99,32 & 0,52 & 0,68 & 8,33 & 9,29 \\
+2 & Hybride & 0,03 & 94,44 & 99,40 & 0,64 & 0,60 & 53,33 & 0,00 \\
+2 & Hybride & 0,1 & 92,74 & 93,32 & 0,13 & 6,68 & 28,33 & 0,00 \\
+2 & Hybride & 0,3 & 94,24 & 98,18 & 0,23 & 1,82 & 15,00 & 0,00 \\
+2 & Hybride & 1 & 95,59 & 99,30 & 0,45 & 0,70 & 6,67 & 0,00 \\
+3 & SHAP & 0,03 & 95,54 & 99,42 & 2,43 & 0,58 & 18,33 & 20,00 \\
+3 & SHAP & 0,1 & 95,71 & 99,35 & 1,60 & 0,65 & 23,33 & 20,00 \\
+3 & SHAP & 0,3 & 95,92 & 99,34 & 1,52 & 0,66 & 16,67 & 19,29 \\
+3 & SHAP & 1 & 96,06 & 99,34 & 1,44 & 0,66 & 0,00 & 17,14 \\
+3 & Hybride & 0,03 & 96,15 & 99,41 & 1,31 & 0,59 & 38,33 & 7,14 \\
+3 & Hybride & 0,1 & 96,17 & 99,40 & 1,20 & 0,60 & 38,33 & 7,14 \\
+3 & Hybride & 0,3 & 95,73 & 98,82 & 1,29 & 1,18 & 20,00 & 7,14 \\
+3 & Hybride & 1 & 96,38 & 99,31 & 0,95 & 0,69 & 13,33 & 1,43 \\
+4 & SHAP & 0,03 & 93,22 & 95,05 & 0,12 & 4,95 & 8,33 & 2,14 \\
+4 & SHAP & 0,1 & 95,53 & 99,46 & 1,49 & 0,54 & 23,33 & 2,14 \\
+4 & SHAP & 0,3 & 95,64 & 98,71 & 0,55 & 1,29 & 0,00 & 2,86 \\
+4 & SHAP & 1 & 96,17 & 99,37 & 1,27 & 0,63 & 0,00 & 0,00 \\
+4 & Hybride & 0,03 & 95,71 & 99,46 & 1,48 & 0,54 & 33,33 & 0,00 \\
+4 & Hybride & 0,1 & 94,12 & 96,40 & 0,12 & 3,60 & 26,67 & 0,00 \\
+4 & Hybride & 0,3 & 96,23 & 99,27 & 0,72 & 0,73 & 6,67 & 0,00 \\
+4 & Hybride & 1 & 96,39 & 99,37 & 1,29 & 0,63 & 5,00 & 0,00 \\
+5 & SHAP & 0,03 & 95,44 & 99,99 & 14,89 & 0,01 & 75,00 & 5,71 \\
+5 & SHAP & 0,1 & 95,40 & 99,99 & 15,11 & 0,01 & 71,67 & 5,71 \\
+5 & SHAP & 0,3 & 95,00 & 99,96 & 16,71 & 0,04 & 31,67 & 8,57 \\
+5 & SHAP & 1 & 95,28 & 99,93 & 14,53 & 0,07 & 0,00 & 8,57 \\
+5 & Hybride & 0,03 & 95,48 & 99,99 & 14,29 & 0,01 & 95,00 & 1,43 \\
+5 & Hybride & 0,1 & 95,49 & 99,99 & 14,29 & 0,01 & 95,00 & 1,43 \\
+5 & Hybride & 0,3 & 95,32 & 99,99 & 15,55 & 0,01 & 91,67 & 0,71 \\
+5 & Hybride & 1 & 95,45 & 99,95 & 14,29 & 0,05 & 53,33 & 0,71 \\
+6 & SHAP & 0,03 & 97,00 & 99,46 & 1,04 & 0,54 & 80,00 & 2,86 \\
+6 & SHAP & 0,1 & 97,00 & 99,46 & 1,04 & 0,54 & 80,00 & 2,86 \\
+6 & SHAP & 0,3 & 96,97 & 99,46 & 1,21 & 0,54 & 71,67 & 2,86 \\
+6 & SHAP & 1 & 96,89 & 99,35 & 1,03 & 0,65 & 51,67 & 2,86 \\
+6 & Hybride & 0,03 & 97,04 & 99,46 & 0,80 & 0,54 & 95,00 & 0,71 \\
+6 & Hybride & 0,1 & 97,04 & 99,46 & 0,80 & 0,54 & 95,00 & 0,71 \\
+6 & Hybride & 0,3 & 96,85 & 99,40 & 0,65 & 0,60 & 86,67 & 0,71 \\
+6 & Hybride & 1 & 96,97 & 99,34 & 0,73 & 0,66 & 70,00 & 0,71 \\
+7 & SHAP & 0,03 & 96,20 & 99,44 & 0,91 & 0,56 & 68,33 & 1,43 \\
+7 & SHAP & 0,1 & 96,20 & 99,42 & 1,05 & 0,58 & 61,67 & 1,43 \\
+7 & SHAP & 0,3 & 96,15 & 99,40 & 1,45 & 0,60 & 21,67 & 2,86 \\
+7 & SHAP & 1 & 96,22 & 99,38 & 1,00 & 0,62 & 5,00 & 3,57 \\
+7 & Hybride & 0,03 & 96,41 & 99,42 & 0,56 & 0,58 & 81,67 & 0,00 \\
+7 & Hybride & 0,1 & 96,40 & 99,42 & 0,56 & 0,58 & 73,33 & 0,00 \\
+7 & Hybride & 0,3 & 96,21 & 99,34 & 0,63 & 0,66 & 41,67 & 0,00 \\
+7 & Hybride & 1 & 96,32 & 99,34 & 0,55 & 0,66 & 16,67 & 0,00 \\
+8 & SHAP & 0,03 & 90,21 & 99,99 & 22,65 & 0,01 & 70,00 & 0,71 \\
+8 & SHAP & 0,1 & 90,53 & 99,99 & 22,09 & 0,01 & 70,00 & 0,00 \\
+8 & SHAP & 0,3 & 88,99 & 99,99 & 25,15 & 0,01 & 26,67 & 2,14 \\
+8 & SHAP & 1 & 88,21 & 99,99 & 28,27 & 0,01 & 13,33 & 6,43 \\
+8 & Hybride & 0,03 & 90,42 & 99,99 & 22,43 & 0,01 & 83,33 & 0,00 \\
+8 & Hybride & 0,1 & 90,45 & 99,99 & 22,44 & 0,01 & 81,67 & 0,00 \\
+8 & Hybride & 0,3 & 89,22 & 99,98 & 24,64 & 0,02 & 35,00 & 0,00 \\
+8 & Hybride & 1 & 88,32 & 99,97 & 27,07 & 0,03 & 10,00 & 0,00 \\
+9 & SHAP & 0,03 & 95,96 & 99,45 & 2,45 & 0,55 & 35,00 & 30,71 \\
+9 & SHAP & 0,1 & 95,97 & 99,45 & 2,40 & 0,55 & 35,00 & 30,71 \\
+9 & SHAP & 0,3 & 95,53 & 99,30 & 1,95 & 0,70 & 8,33 & 29,29 \\
+9 & SHAP & 1 & 95,31 & 99,93 & 12,96 & 0,07 & 0,00 & 17,14 \\
+9 & Hybride & 0,03 & 96,69 & 99,46 & 0,77 & 0,54 & 98,33 & 1,43 \\
+9 & Hybride & 0,1 & 96,70 & 99,46 & 0,77 & 0,54 & 98,33 & 1,43 \\
+9 & Hybride & 0,3 & 96,68 & 99,39 & 0,77 & 0,61 & 81,67 & 1,43 \\
+9 & Hybride & 1 & 96,58 & 99,38 & 1,23 & 0,62 & 25,00 & 2,14 \\
+\end{longtable}
+\endgroup
+
+\hypertarget{cuxf4tuxe9-client-50-expuxe9riences}{%
+\subsection{Côté client : 50 expériences}\label{cuxf4tuxe9-client-50-expuxe9riences}}
+
+5 configurations × 10 graines. Les fausses alertes sont mesurées une fois par graine et ne dépendent donc pas de la configuration.
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Graine
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ε
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+λ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Évasion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Détection SHAP
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Détection brute
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fausses alertes SHAP
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Fausses alertes brutes
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 0,5 & 0 & 71,40 & 100,00 & 100,00 & 5,90 & 5,60 \\
+0 & 1 & 0 & 85,05 & 100,00 & 100,00 & 5,90 & 5,60 \\
+0 & 1 & 1 & 84,70 & 100,00 & 100,00 & 5,90 & 5,60 \\
+0 & 1 & 10 & 5,55 & 100,00 & 82,88 & 5,90 & 5,60 \\
+0 & 2 & 0 & 98,10 & 100,00 & 100,00 & 5,90 & 5,60 \\
+1 & 0,5 & 0 & 57,65 & 100,00 & 97,40 & 5,60 & 5,90 \\
+1 & 1 & 0 & 83,15 & 100,00 & 100,00 & 5,60 & 5,90 \\
+1 & 1 & 1 & 82,85 & 100,00 & 95,41 & 5,60 & 5,90 \\
+1 & 1 & 10 & 0,05 & 100,00 & 100,00 & 5,60 & 5,90 \\
+1 & 2 & 0 & 95,05 & 100,00 & 100,00 & 5,60 & 5,90 \\
+2 & 0,5 & 0 & 77,75 & 100,00 & 98,14 & 5,75 & 4,95 \\
+2 & 1 & 0 & 85,65 & 100,00 & 100,00 & 5,75 & 4,95 \\
+2 & 1 & 1 & 83,75 & 100,00 & 99,22 & 5,75 & 4,95 \\
+2 & 1 & 10 & 1,50 & 100,00 & 80,00 & 5,75 & 4,95 \\
+2 & 2 & 0 & 100,00 & 100,00 & 100,00 & 5,75 & 4,95 \\
+3 & 0,5 & 0 & 57,95 & 100,00 & 92,75 & 4,55 & 5,00 \\
+3 & 1 & 0 & 84,15 & 100,00 & 100,00 & 4,55 & 5,00 \\
+3 & 1 & 1 & 82,30 & 100,00 & 97,69 & 4,55 & 5,00 \\
+3 & 1 & 10 & 0,40 & 25,00 & 25,00 & 4,55 & 5,00 \\
+3 & 2 & 0 & 98,90 & 100,00 & 100,00 & 4,55 & 5,00 \\
+4 & 0,5 & 0 & 46,80 & 90,28 & 63,35 & 4,00 & 4,00 \\
+4 & 1 & 0 & 83,35 & 100,00 & 86,68 & 4,00 & 4,00 \\
+4 & 1 & 1 & 82,85 & 97,22 & 87,63 & 4,00 & 4,00 \\
+4 & 1 & 10 & 7,80 & 78,85 & 71,79 & 4,00 & 4,00 \\
+4 & 2 & 0 & 90,80 & 95,65 & 100,00 & 4,00 & 4,00 \\
+5 & 0,5 & 0 & 23,60 & 100,00 & 100,00 & 5,75 & 5,75 \\
+5 & 1 & 0 & 77,45 & 100,00 & 100,00 & 5,75 & 5,75 \\
+5 & 1 & 1 & 75,00 & 100,00 & 92,13 & 5,75 & 5,75 \\
+5 & 1 & 10 & 2,25 & 100,00 & 100,00 & 5,75 & 5,75 \\
+5 & 2 & 0 & 97,65 & 98,36 & 100,00 & 5,75 & 5,75 \\
+6 & 0,5 & 0 & 58,55 & 100,00 & 97,27 & 6,10 & 5,85 \\
+6 & 1 & 0 & 80,15 & 100,00 & 100,00 & 6,10 & 5,85 \\
+6 & 1 & 1 & 79,95 & 100,00 & 99,87 & 6,10 & 5,85 \\
+6 & 1 & 10 & 0,55 & 100,00 & 100,00 & 6,10 & 5,85 \\
+6 & 2 & 0 & 100,00 & 100,00 & 100,00 & 6,10 & 5,85 \\
+7 & 0,5 & 0 & 60,60 & 100,00 & 94,47 & 5,15 & 5,25 \\
+7 & 1 & 0 & 86,35 & 100,00 & 100,00 & 5,15 & 5,25 \\
+7 & 1 & 1 & 86,30 & 100,00 & 97,68 & 5,15 & 5,25 \\
+7 & 1 & 10 & 8,55 & 100,00 & 100,00 & 5,15 & 5,25 \\
+7 & 2 & 0 & 93,50 & 100,00 & 100,00 & 5,15 & 5,25 \\
+8 & 0,5 & 0 & 12,35 & 100,00 & 72,87 & 3,70 & 3,15 \\
+8 & 1 & 0 & 59,55 & 100,00 & 100,00 & 3,70 & 3,15 \\
+8 & 1 & 1 & 57,40 & 100,00 & 100,00 & 3,70 & 3,15 \\
+8 & 1 & 10 & 0,60 & 100,00 & 25,00 & 3,70 & 3,15 \\
+8 & 2 & 0 & 99,25 & 100,00 & 100,00 & 3,70 & 3,15 \\
+9 & 0,5 & 0 & 61,90 & 100,00 & 93,21 & 5,00 & 4,40 \\
+9 & 1 & 0 & 84,80 & 100,00 & 100,00 & 5,00 & 4,40 \\
+9 & 1 & 1 & 84,70 & 100,00 & 99,59 & 5,00 & 4,40 \\
+9 & 1 & 10 & 2,55 & 82,35 & 35,29 & 5,00 & 4,40 \\
+9 & 2 & 0 & 100,00 & 100,00 & 100,00 & 5,00 & 4,40 \\
+\end{longtable}
+\endgroup
+
+\hypertarget{figures-compluxe9mentaires}{%
+\section{Figures complémentaires}\label{figures-compluxe9mentaires}}
+
+Ces figures montrent les résultats graine par graine, que les moyennes des chapitres précédents résument.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.95\textwidth, height=7.2cm, xmin=-0.4, xmax=9.4, xtick={0,...,9}, ymin=0, ymax=100, xlabel={Graine}, ylabel={F1 macro (\%)}, ymajorgrids, grid style={gray!20}, tick label style={font=\footnotesize}, legend style={font=\scriptsize, at={(0.5,1.02)}, anchor=south, legend columns=4, draw=none}, /pgf/number format/use comma]
+\addplot+[black, dotted, thick, mark=o] coordinates {(0,96.99) (1,96.64) (2,96.61) (3,96.72) (4,96.58) (5,95.79) (6,97.06) (7,96.40) (8,95.37) (9,96.87)};
+\addlegendentry{FedAvg sans attaque}
+\addplot+[gray, thick, mark=x] coordinates {(0,94.83) (1,94.88) (2,84.87) (3,95.12) (4,93.41) (5,93.93) (6,93.44) (7,90.21) (8,93.84) (9,93.56)};
+\addlegendentry{FedAvg}
+\addplot+[teal, thick, mark=diamond*] coordinates {(0,96.24) (1,95.01) (2,94.00) (3,89.96) (4,95.95) (5,96.43) (6,96.65) (7,95.37) (8,96.50) (9,96.28)};
+\addlegendentry{Médiane}
+\addplot+[orange!80!black, thick, mark=triangle*] coordinates {(0,95.09) (1,89.67) (2,95.11) (3,2.90) (4,70.34) (5,92.61) (6,88.07) (7,62.41) (8,60.03) (9,74.68)};
+\addlegendentry{Krum}
+\addplot+[violet, thick, mark=pentagon*] coordinates {(0,87.81) (1,88.27) (2,85.51) (3,91.26) (4,87.67) (5,84.62) (6,86.40) (7,86.50) (8,84.63) (9,85.89)};
+\addlegendentry{FLTrust}
+\addplot+[blue!70!black, very thick, mark=*] coordinates {(0,95.11) (1,96.48) (2,94.81) (3,95.68) (4,92.93) (5,95.14) (6,96.99) (7,96.20) (8,90.03) (9,95.99)};
+\addlegendentry{SHAP seul}
+\addplot+[red!70!black, very thick, dashed, mark=square*] coordinates {(0,95.10) (1,96.54) (2,94.40) (3,96.26) (4,93.96) (5,95.51) (6,97.04) (7,96.40) (8,90.81) (9,96.68)};
+\addlegendentry{Score hybride}
+\end{axis}
+\end{tikzpicture}
+\caption{F1 macro de chaque méthode pour chacune des 10 graines (30 \% de clients malveillants, sauf la référence sans attaque). Krum est la seule méthode dont les résultats varient fortement d’une graine à l’autre, avec un effondrement pour la graine 3.}
+\label{fig:annexe-f1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.95\textwidth, height=7.2cm, xmin=-0.4, xmax=9.4, xtick={0,...,9}, ymin=0, ymax=32, xlabel={Graine}, ylabel={Faux positifs (\%)}, ymajorgrids, grid style={gray!20}, tick label style={font=\footnotesize}, legend style={font=\scriptsize, at={(0.5,1.02)}, anchor=south, legend columns=4, draw=none}, /pgf/number format/use comma]
+\addplot+[black, dotted, thick, mark=o] coordinates {(0,0.80) (1,1.04) (2,0.32) (3,0.33) (4,1.39) (5,13.91) (6,0.49) (7,0.35) (8,16.11) (9,0.71)};
+\addlegendentry{FedAvg sans attaque}
+\addplot+[gray, thick, mark=x] coordinates {(0,1.09) (1,1.33) (2,0.08) (3,0.69) (4,0.12) (5,1.19) (6,0.53) (7,0.20) (8,1.44) (9,0.16)};
+\addlegendentry{FedAvg}
+\addplot+[teal, thick, mark=diamond*] coordinates {(0,1.29) (1,1.16) (2,0.24) (3,0.39) (4,0.25) (5,1.19) (6,0.72) (7,0.21) (8,1.67) (9,0.31)};
+\addlegendentry{Médiane}
+\addplot+[orange!80!black, thick, mark=triangle*] coordinates {(0,15.88) (1,15.84) (2,14.77) (3,0.00) (4,6.99) (5,14.27) (6,4.61) (7,7.53) (8,19.97) (9,27.59)};
+\addlegendentry{Krum}
+\addplot+[violet, thick, mark=pentagon*] coordinates {(0,26.23) (1,22.65) (2,27.65) (3,17.17) (4,13.89) (5,29.36) (6,26.13) (7,24.91) (8,31.01) (9,28.97)};
+\addlegendentry{FLTrust}
+\addplot+[blue!70!black, very thick, mark=*] coordinates {(0,13.33) (1,1.83) (2,0.45) (3,1.73) (4,0.12) (5,16.44) (6,1.04) (7,0.91) (8,22.96) (9,2.39)};
+\addlegendentry{SHAP seul}
+\addplot+[red!70!black, very thick, dashed, mark=square*] coordinates {(0,13.24) (1,1.32) (2,0.63) (3,1.23) (4,0.12) (5,14.12) (6,0.81) (7,0.60) (8,21.77) (9,0.55)};
+\addlegendentry{Score hybride}
+\end{axis}
+\end{tikzpicture}
+\caption{Faux positifs par graine. Les graines 5 et 8 sont difficiles pour toutes les méthodes, y compris FedAvg sans aucune attaque : l’instabilité vient de la répartition des données entre clients, pas du filtrage.}
+\label{fig:annexe-fp}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2, vertical sep=1.6cm}, width=0.95\textwidth, height=5.4cm, ybar, /pgf/bar width=7pt, xmin=-0.6, xmax=9.6, xtick={0,...,9}, ymin=0, ymajorgrids, grid style={gray!20}, tick label style={font=\footnotesize}, legend style={font=\footnotesize, at={(0.5,1.03)}, anchor=south, legend columns=2, draw=none}, /pgf/number format/use comma]
+\nextgroupplot[ymax=105, ylabel={Malveillants exclus (\%)}]
+\addplot[fill=blue!70!black, draw=none] coordinates {(0,85.00) (1,83.33) (2,58.33) (3,26.67) (4,25.00) (5,65.00) (6,80.00) (7,70.00) (8,70.00) (9,35.00)};\addlegendentry{SHAP seul}
+\addplot[fill=red!60!black, draw=none] coordinates {(0,93.33) (1,95.00) (2,56.67) (3,46.67) (4,35.00) (5,95.00) (6,95.00) (7,83.33) (8,85.00) (9,98.33)};\addlegendentry{Score hybride}
+\nextgroupplot[ymax=35, ylabel={Honnêtes exclus (\%)}, xlabel={Graine}]
+\addplot[fill=blue!70!black, draw=none] coordinates {(0,0.00) (1,0.00) (2,10.71) (3,20.00) (4,1.43) (5,7.14) (6,2.86) (7,1.43) (8,0.71) (9,30.71)};
+\addplot[fill=red!60!black, draw=none] coordinates {(0,0.00) (1,0.00) (2,0.00) (3,6.43) (4,0.00) (5,2.14) (6,0.71) (7,0.00) (8,1.43) (9,1.43)};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Clients exclus par graine (30 \% de clients malveillants). En haut, part des clients malveillants exclus ; en bas, part des clients honnêtes exclus à tort. Le score hybride exclut davantage de clients malveillants pour 9 graines sur 10 et beaucoup moins de clients honnêtes, en particulier pour les graines 3 et 9.}
+\label{fig:annexe-exclus}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.95\textwidth, height=7cm, xmin=-0.4, xmax=9.4, xtick={0,...,9}, ymin=0, ymax=105, xlabel={Graine}, ylabel={Évasion (\%)}, ymajorgrids, grid style={gray!20}, tick label style={font=\footnotesize}, legend style={font=\footnotesize, at={(0.5,1.02)}, anchor=south, legend columns=5, draw=none}, /pgf/number format/use comma]
+\addplot+[teal, thick, mark=diamond*] coordinates {(0,71.40) (1,57.65) (2,77.75) (3,57.95) (4,46.80) (5,23.60) (6,58.55) (7,60.60) (8,12.35) (9,61.90)};
+\addlegendentry{$\varepsilon=0{,}5$}
+\addplot+[blue!70!black, very thick, mark=*] coordinates {(0,85.05) (1,83.15) (2,85.65) (3,84.15) (4,83.35) (5,77.45) (6,80.15) (7,86.35) (8,59.55) (9,84.80)};
+\addlegendentry{$\varepsilon=1$}
+\addplot+[black, thick, mark=triangle*] coordinates {(0,98.10) (1,95.05) (2,100.00) (3,98.90) (4,90.80) (5,97.65) (6,100.00) (7,93.50) (8,99.25) (9,100.00)};
+\addlegendentry{$\varepsilon=2$}
+\addplot+[orange!80!black, thick, dashed, mark=square*] coordinates {(0,84.70) (1,82.85) (2,83.75) (3,82.30) (4,82.85) (5,75.00) (6,79.95) (7,86.30) (8,57.40) (9,84.70)};
+\addlegendentry{$\varepsilon=1$, $\lambda=1$}
+\addplot+[red!70!black, thick, dotted, mark=o] coordinates {(0,5.55) (1,0.05) (2,1.50) (3,0.40) (4,7.80) (5,2.25) (6,0.55) (7,8.55) (8,0.60) (9,2.55)};
+\addlegendentry{$\varepsilon=1$, $\lambda=10$}
+\end{axis}
+\end{tikzpicture}
+\caption{Évasion par graine côté client : part des flux d’attaque modifiés que le modèle classe comme bénins. L’évasion augmente avec ε ; l’attaquant adaptatif avec λ = 10 n’arrive presque plus à tromper le modèle.}
+\label{fig:annexe-evasion}
+\end{figure}
+
+\clearpage
+
+\hypertarget{contenu-du-duxe9puxf4t-et-reproduction-des-expuxe9riences}{%
+\section{Contenu du dépôt et reproduction des expériences}\label{contenu-du-duxe9puxf4t-et-reproduction-des-expuxe9riences}}
+
+\begingroup\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Fichier
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contenu
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+IDS\_federe\_explicable\_5G.ipynb & Notebook complet, avec toutes les sorties \\
+resultats\_serveur.csv & 190 simulations côté serveur (annexe B.1) \\
+resultats\_furtif.csv & 80 simulations avec attaquant furtif (annexe B.2) \\
+resultats\_client.csv & 50 expériences côté client (annexe B.3) \\
+Rapport\_IDS\_federe\_5G.pdf / .tex & Rapport en français \\
+Report\_IDS\_federated\_5G\_EN.pdf / .tex & Rapport en anglais \\
+README.md & Présentation du projet et instructions \\
+\end{longtable}
+\endgroup
+
+Pour refaire toutes les expériences :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Télécharger le fichier \emph{Combined.csv} de 5G-NIDD depuis IEEE DataPort (doi:10.21227/xtep-hv36) et le déposer dans Google Drive, sans l'ouvrir ni l'enregistrer avec un tableur.
+\item
+  Ouvrir le notebook dans Google Colab (bouton « Open in Colab » du dépôt) et adapter le chemin du fichier dans la première cellule.
+\item
+  Lancer \textbf{Exécution → Tout exécuter}. Les résultats sont enregistrés au fur et à mesure dans trois fichiers CSV sur Google Drive ; si la session est interrompue, relancer reprend là où le calcul s'était arrêté.
+\item
+  La dernière cellule relit les trois fichiers CSV et affiche toutes les exécutions ainsi que les moyennes et intervalles de confiance des tableaux du chapitre 8.
+\end{enumerate}
+
+Sur Colab, avec un processeur seul, l'ensemble demande environ quatre heures, dont deux heures pour l'attaquant furtif.
+
+\end{document}
